@@ -1,0 +1,6 @@
+# Production runtime: versions verified in Python 3.10.9 on Windows.
+numpy==1.23.5
+pandas==1.5.3
+pyreadr==0.5.9
+pyarrow==25.0.1
+scipy==1.10.0

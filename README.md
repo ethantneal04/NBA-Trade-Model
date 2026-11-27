@@ -1,42 +1,7 @@
-# NBA Trade Model
+# NBA trade recommendation project
 
-## Data
+See [the recommender README](nba_trade_recommender/README.md) for the team-input Quick Start, methodologies, historical examples and consolidated validation results.
 
-NBA regular-season data for seasons ending in 2010 through 2026, collected from
-NBA and Basketball Reference sources using `hoopR`. The year refers to the end
-of the season: 2010 means 2009-10.
+The public candidate contains source code, tests, historical research and documentation. External datasets and caches are intentionally excluded pending redistribution review. See [local data setup and publication blockers](nba_trade_recommender/README.md#publication-and-local-data) before attempting to run the examples or publish this repository. The historical snapshot ends April 12, 2026.
 
-Trade records come from the included `data collection/NBA_Player_Movement.json`
-snapshot and cover July 2015 through September 2026. Rows without player IDs
-include draft picks and other assets.
-
-| Dataset | Contents | Rows |
-| --- | --- | ---: |
-| Player games | Box scores, previous-40-appearance stats, bios and prior-season metrics | 429,172 |
-| Team games | Team box scores, estimated ratings and previous-40-game stats | 40,696 |
-| Player stints | Consecutive spells with a team and validated advanced statistics | 10,034 |
-| Player-team seasons | Combined team-season records, including repeated spells with the same team | 10,025 |
-| Trade records | Dated NBA trade records, player/team identifiers, descriptions and verification status | 1,812 |
-
-### Get the data
-
-The finished CSVs are in [`data collection/datasets/`](data%20collection/datasets/).
-
-To generate the CSVs yourself, open R or RStudio with this project folder as your
-working directory:
-
-1. Install the required packages once:
-
-   ```r
-   install.packages(c("hoopR", "dplyr", "tibble", "jsonlite"))
-   ```
-
-2. Run the preprocessing script:
-
-   ```r
-   source("data collection/load_base_data_final.R", encoding = "UTF-8")
-   ```
-
-The script saves all five CSVs in `data collection/datasets/`, including
-`nba_traded_players.csv`. Keep `NBA_Player_Movement.json` beside the R script.
-The first run needs internet access for game data; later runs reuse the source cache.
+The retained R collection/preprocessing script is `data collection/load_base_data_final.R`. Production is Python; see `requirements.txt`, or `requirements-research.txt` for optional notebook/documentation dependencies. No software license has been selected.
