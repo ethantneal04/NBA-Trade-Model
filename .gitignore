@@ -16,3 +16,7 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Web app environment
+node_modules/
+dist/
