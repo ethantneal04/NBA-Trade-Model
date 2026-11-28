@@ -1,0 +1,51 @@
+{
+  "_note": "TEMPLATE ONLY: fictional players and teams. Replace with verified NBA data.",
+  "trade_date": "2026-11-27",
+  "window_verified_open": null,
+  "teams": [
+    {
+      "team_id": "DEMO_A",
+      "team_salary": 150000000,
+      "apron_salary": 150000000,
+      "roster_standard": 15,
+      "salary_verified": false,
+      "roster_verified": false,
+      "hard_caps_verified": false
+    },
+    {
+      "team_id": "DEMO_B",
+      "team_salary": 150000000,
+      "apron_salary": 150000000,
+      "roster_standard": 15,
+      "salary_verified": false,
+      "roster_verified": false,
+      "hard_caps_verified": false
+    }
+  ],
+  "players": [
+    {
+      "player_id": "DEMO_PLAYER_A",
+      "team_id": "DEMO_A",
+      "salary": 10000000,
+      "outgoing_trade_salary": 10000000,
+      "incoming_trade_salary": 10000000,
+      "signed_on": "2025-07-01",
+      "signing_type": "ordinary_fa",
+      "restricted_until": "2025-12-15",
+      "consent_required": false,
+      "verified": false
+    },
+    {
+      "player_id": "DEMO_PLAYER_B",
+      "team_id": "DEMO_B",
+      "salary": 10000000,
+      "outgoing_trade_salary": 10000000,
+      "incoming_trade_salary": 10000000,
+      "signed_on": "2025-07-01",
+      "signing_type": "ordinary_fa",
+      "restricted_until": "2025-12-15",
+      "consent_required": false,
+      "verified": false
+    }
+  ]
+}

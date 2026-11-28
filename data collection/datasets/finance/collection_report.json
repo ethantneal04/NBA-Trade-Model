@@ -1,0 +1,24 @@
+{
+  "source_repo": "Mr-Bridge/nba-salary-cap-contracts-2016-2026",
+  "source_snapshot": "2026-07-07",
+  "created_utc": "2026-11-27T19:45:08.226009+00:00",
+  "years_requested": [
+    2016,
+    2026
+  ],
+  "historical_player_rows": 6805,
+  "player_matching": {
+    "matched_name_team_season": 5721,
+    "unmatched": 804,
+    "name_matches_but_team_differs": 280
+  },
+  "team_payroll_rows": 330,
+  "cap_rows": 11,
+  "limitations": [
+    "Values are public-source snapshots, not date-specific verified NBA salary ledgers.",
+    "Player IDs only attached when name+team+season uniquely match source stints.",
+    "Team payroll is not equivalent to NBA apron salary or trade-date payroll.",
+    "Pre-2015-16 seasons are not provided by this source.",
+    "Do not set checker verified=true based only on these outputs."
+  ]
+}

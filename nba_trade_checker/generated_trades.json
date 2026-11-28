@@ -1,0 +1,307 @@
+{
+  "status": "HISTORICAL_CANDIDATES_ONLY",
+  "created_on": "2026-11-27",
+  "source_season_end_year": 2026,
+  "input_files": [
+    "nba_player_stints_2010_2026.csv",
+    "nba_player_team_seasons_2010_2026.csv"
+  ],
+  "player_count": 506,
+  "candidate_pool_size": 63087,
+  "requested": 10,
+  "returned": 10,
+  "eligible_trades": [],
+  "needs_review_trades": [
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1630256",
+        "name": "Jae'Sean Tate",
+        "team": "HOU",
+        "team_id": "1610612745",
+        "position": "SF",
+        "season_games": 46,
+        "season_bpm": -3.9,
+        "season_per": 10.7
+      },
+      "player_b": {
+        "player_id": "1630639",
+        "name": "A.J. Lawson",
+        "team": "TOR",
+        "team_id": "1610612761",
+        "position": "SG",
+        "season_games": 24,
+        "season_bpm": -1.0,
+        "season_per": 13.4
+      },
+      "performance_similarity_score": 0.256,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "203471",
+        "name": "Dennis Schr\u00f6der",
+        "team": "CLE",
+        "team_id": "1610612739",
+        "position": "PG",
+        "season_games": 70,
+        "season_bpm": -2.8,
+        "season_per": 11.8
+      },
+      "player_b": {
+        "player_id": "1630592",
+        "name": "Jalen Wilson",
+        "team": "BKN",
+        "team_id": "1610612751",
+        "position": "PF",
+        "season_games": 54,
+        "season_bpm": -5.6,
+        "season_per": 8.7
+      },
+      "performance_similarity_score": 0.263,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "201567",
+        "name": "Kevin Love",
+        "team": "UTA",
+        "team_id": "1610612762",
+        "position": "PF",
+        "season_games": 37,
+        "season_bpm": 0.2,
+        "season_per": 14.7
+      },
+      "player_b": {
+        "player_id": "1629651",
+        "name": "Nic Claxton",
+        "team": "BKN",
+        "team_id": "1610612751",
+        "position": "C",
+        "season_games": 69,
+        "season_bpm": 0.9,
+        "season_per": 17.6
+      },
+      "performance_similarity_score": 0.588,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1630644",
+        "name": "Mac McClung",
+        "team": "CHI",
+        "team_id": "1610612741",
+        "position": "SG",
+        "season_games": 11,
+        "season_bpm": -6.9,
+        "season_per": 9.6
+      },
+      "player_b": {
+        "player_id": "1631466",
+        "name": "Nate Williams",
+        "team": "GSW",
+        "team_id": "1610612744",
+        "position": "SG",
+        "season_games": 14,
+        "season_bpm": -5.0,
+        "season_per": 11.3
+      },
+      "performance_similarity_score": 0.345,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1627741",
+        "name": "Buddy Hield",
+        "team": "ATL",
+        "team_id": "1610612737",
+        "position": "SG",
+        "season_games": 51,
+        "season_bpm": -1.1,
+        "season_per": 16.5
+      },
+      "player_b": {
+        "player_id": "1631126",
+        "name": "Caleb Love",
+        "team": "POR",
+        "team_id": "1610612757",
+        "position": "SG",
+        "season_games": 49,
+        "season_bpm": -3.1,
+        "season_per": 10.7
+      },
+      "performance_similarity_score": 0.333,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1626171",
+        "name": "Bobby Portis Jr.",
+        "team": "MIL",
+        "team_id": "1610612749",
+        "position": "PF",
+        "season_games": 67,
+        "season_bpm": 0.0,
+        "season_per": 17.1
+      },
+      "player_b": {
+        "player_id": "1642349",
+        "name": "Ajay Mitchell",
+        "team": "OKC",
+        "team_id": "1610612760",
+        "position": "SG",
+        "season_games": 57,
+        "season_bpm": 1.9,
+        "season_per": 16.8
+      },
+      "performance_similarity_score": 0.345,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1626156",
+        "name": "D'Angelo Russell",
+        "team": "DAL",
+        "team_id": "1610612742",
+        "position": "PG",
+        "season_games": 26,
+        "season_bpm": -2.3,
+        "season_per": 12.3
+      },
+      "player_b": {
+        "player_id": "1642918",
+        "name": "Alijah Martin",
+        "team": "TOR",
+        "team_id": "1610612761",
+        "position": "SG",
+        "season_games": 23,
+        "season_bpm": -4.3,
+        "season_per": 9.2
+      },
+      "performance_similarity_score": 0.333,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "203501",
+        "name": "Tim Hardaway Jr.",
+        "team": "DEN",
+        "team_id": "1610612743",
+        "position": "SG",
+        "season_games": 80,
+        "season_bpm": -0.7,
+        "season_per": 13.5
+      },
+      "player_b": {
+        "player_id": "1641707",
+        "name": "Taylor Hendricks",
+        "team": "MEM",
+        "team_id": "1610612763",
+        "position": "PF",
+        "season_games": 59,
+        "season_bpm": -1.5,
+        "season_per": 13.7
+      },
+      "performance_similarity_score": 0.556,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "1630631",
+        "name": "Jose Alvarado",
+        "team": "NYK",
+        "team_id": "1610612752",
+        "position": "PG",
+        "season_games": 69,
+        "season_bpm": 0.9,
+        "season_per": 14.0
+      },
+      "player_b": {
+        "player_id": "1642349",
+        "name": "Ajay Mitchell",
+        "team": "OKC",
+        "team_id": "1610612760",
+        "position": "SG",
+        "season_games": 57,
+        "season_bpm": 1.9,
+        "season_per": 16.8
+      },
+      "performance_similarity_score": 0.5,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    },
+    {
+      "status": "NEEDS_REVIEW",
+      "player_a": {
+        "player_id": "203110",
+        "name": "Draymond Green",
+        "team": "GSW",
+        "team_id": "1610612744",
+        "position": "PF",
+        "season_games": 68,
+        "season_bpm": -1.4,
+        "season_per": 10.4
+      },
+      "player_b": {
+        "player_id": "1642396",
+        "name": "Blake Hinson",
+        "team": "UTA",
+        "team_id": "1610612762",
+        "position": "SF",
+        "season_games": 14,
+        "season_bpm": -0.6,
+        "season_per": 16.5
+      },
+      "performance_similarity_score": 0.556,
+      "reasons": [
+        "Team assignments are from 2025-26 historical games, not a verified current roster",
+        "No verified current contracts, trade salary, apron payroll, or signing restrictions",
+        "BPM-based similarity is not a CBA salary or trade-fairness check"
+      ]
+    }
+  ],
+  "note": "These CSVs contain no current contracts or CBA salaries; no trade can be certified eligible."
+}
