@@ -196,6 +196,10 @@ class TradeAssessmentEngine:
     Date granularity excludes *all* games on the assessment date.
     """
 
+    # Overridden by the standalone Model 1 entry point; retained research callers
+    # keep their original screening behavior.
+    minimum_bpm_difference = 0.0
+
     def __init__(self, as_of_date=None, root=None, data=None):
         start = time.perf_counter()
         self.data = data if data is not None else SnapshotData(root)
@@ -360,7 +364,7 @@ class TradeAssessmentEngine:
         player_b: str | int,
         include_lineups: bool = False,
     ) -> dict:
-        """Explain both M0 assessments using strictly pre-date data.
+        """Explain both teams' assessments using strictly pre-date data.
 
         Category comparisons expose signs and missingness; optional lineups
         use the same preferred method as direct simulator calls.
@@ -402,14 +406,14 @@ class TradeAssessmentEngine:
                     if r["favorable"]
                     else "Quality gate fails"
                     if not r["bpm_condition"]
-                    else "Needs alignment is not positive"
+                    else "Needs alignment criterion fails"
                 ),
             )
             sides.append(r)
         result = dict(
             as_of_date=self.as_of_date,
             season=self.season,
-            model="frozen_BPM_plus_needs",
+            model=getattr(self, "model_name", "Basketball screening"),
             sides=sides,
             category_comparisons=categories,
             financial_and_legal_feasibility="not_assessed",
@@ -490,7 +494,7 @@ class TradeAssessmentEngine:
     def generate_trades(
         self, team: str | int, outgoing_player: str | int | None = None, top_n: int | None = 20
     ) -> dict:
-        """Rank one-for-one M0 candidates; None returns every favorable pair.
+        """Rank one-for-one candidates; None returns every favorable pair.
 
         search_counts distinguishes the full observed-roster search from the
         returned page. Quality availability refers to prior-season BPM; needs
@@ -527,7 +531,7 @@ class TradeAssessmentEngine:
                 bpm = self.player_profile(incoming)["BPM"]
                 if np.isfinite(bpm):
                     quality_available += 1
-                if not np.isfinite(bpm) or bpm - quality < -1e-10:
+                if not np.isfinite(bpm) or bpm - quality < self.minimum_bpm_difference - 1e-10:
                     continue
                 gid = f"candidate_{len(metadata)}"
                 requests.append((gid, team_id, incoming, outgoing))

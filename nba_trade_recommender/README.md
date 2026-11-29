@@ -1,334 +1,332 @@
-# NBA one-for-one trade screening and rotation simulation
+# NBA trade recommendation system
 
-Teams need different skills. Acquiring talent need not address a weakness, and a trade redistributes playing time. Model 1 identifies pairs worth investigating; Model 2 describes their personnel rotation. M0 is an empirically evaluated screening heuristic, not a causal or probabilistic trade-impact model. S2_role stays preferred; S0 and S1_role remain alternatives. Financial/legal and CBA feasibility are unassessed.
+## Project overview
 
-## Quick start: input a team, then select a recommendation
+**Model 1 identifies potentially beneficial one-for-one player trades. Model 2 scores and ranks those recommendations using projected player minutes and prior-season BPM.** Model 2 retains negative predicted quality changes: it is not a mandatory positive-direction filter. Recommendations that cannot be scored remain separately available with their reasons.
 
-Historical snapshot: **Denver, February 13, 2017**. Run from the existing data root, or pass its absolute root and make the package importable. Neither backend needs notebook state.
+```mermaid
+flowchart LR
+ A[Team and historical date] --> B[Model 1: player quality and team needs]
+ B --> C[Recommended one-for-one exchanges]
+ C --> D[Model 2: projected minutes and BPM quality]
+ D --> E[Ranked recommendations including negative changes]
+ D --> F[Unscorable recommendations with reasons]
+```
+
+The historical snapshot ends **April 12, 2026**. This is a historical basketball-analysis backend, not a live roster service. Neither model assesses contracts, salaries, financial feasibility, CBA legality or the other team's willingness to accept a trade. Quality indices and observational validation do not establish causal trade effects or guaranteed net-rating gains.
+
+## Model 1 methodology
+
+A team receives a recommendation when both conditions hold:
+
+1. **Incoming BPM minus outgoing BPM >= -1.5.**
+2. **Overall needs alignment >= 0.**
+
+The numerical tolerance is `1e-10`. Missing required BPM or undefined alignment produces an **abstention**, rather than a favorable or unfavorable assessment. Each team is assessed independently: the trading partner need not receive a favorable assessment.
+
+![Model 1 inputs and two criteria](assets/figures/model_1_methodology.png)
+
+### Player profiles and quality
+
+BPM (Box Plus/Minus) is a box-score estimate of contribution per 100 possessions relative to a league-average player. It is sourced from the immediately preceding completed regular season, using validated NBA-player-ID mappings and at least 50 prior-season minutes. No current-season annual BPM or later-season information enters a recommendation.
+
+Skill profiles use a player's pooled current-season statistics strictly before the assessment date when at least 100 minutes are available. Otherwise, they use the preceding completed season, requiring at least 50 minutes. Missing measurements remain unknown; they are not replaced by zero. The two players can have different profile sources, which are returned explicitly.
+
+The BPM criterion permits up to 1.5 points of measured quality loss while requiring nonnegative alignment with team needs. A BPM difference is not a projected team net-rating change.
+
+### Team deficiencies and needs alignment
+
+Pool each team's preceding 20 regular-season games before calculating rates. Rank eligible teams in the same season and strictly before the assessment date. The favorable-direction percentile is `100 * (average rank - 0.5) / eligible teams`; ties receive the same percentile. A percentile strictly below 50 identifies a deficiency. Lower turnovers are better; the other six metrics favor higher values.
+
+| Category | Team metric | Player comparison |
+|---|---|---|
+| Three-point volume | 3PA / FGA | 3PA per 36 minutes |
+| Three-point accuracy | 3P% | 3P% |
+| Scoring efficiency | TS% | TS% |
+| Playmaking | Assists per 100 possessions | Assists per 36 minutes |
+| Ball security | Turnovers per 100 possessions | Turnovers per 36 minutes |
+| Offensive rebounding | OREB / (OREB + opponent DREB) | Offensive rebounds per 36 minutes |
+| Defensive rebounding | DREB / (DREB + opponent OREB) | Defensive rebounds per 36 minutes |
+
+For each defined deficient-category comparison, assign **+1** if the incoming player improves the statistic, **0** if equal within tolerance, or **-1** if worse. Reverse direction for turnovers. Needs alignment is the mean of those contributions. Nondeficiencies and undefined comparisons do not enter the denominator. No defined comparisons means abstention. A score of zero can reflect balanced improvements and regressions, rather than no change.
+
+TS% is `PTS / [2 * (FGA + 0.44 * FTA)]`. Per-possession team rates use aggregate points and estimated possessions, rather than averages of individual game rates.
+
+### Worked historical example
+
+Before the February 13, 2017 Denver-Portland exchange, Denver's ball security was its only identified deficiency: 14.075 turnovers per 100 possessions, at the 28.333 favorable percentile.
+
+| Focal team | Outgoing | Incoming | Outgoing BPM | Incoming BPM | BPM difference | Needs alignment | Model 1 |
+|---|---|---|---:|---:|---:|---|
+| Denver | Jusuf Nurkic | Mason Plumlee | -2.9 | 1.5 | +4.4 | +1.0 | Recommended |
+| Portland | Mason Plumlee | Jusuf Nurkic | 1.5 | -2.9 | -4.4 | -1.0 | Not recommended |
+
+Plumlee's 2.090 turnovers per 36 minutes improved on Nurkic's 3.612, giving Denver a +1 contribution and +1 alignment. Portland's result is computed independently. This illustrates the screening rule; it does not show that the exchange caused a later performance change.
+
+Model 1 inputs are a team, an assessment date, optionally an outgoing player and a result limit. It returns stable NBA IDs, player names and profiles, category comparisons, alignment contributions, recommendation statuses and warnings. Specified exchanges are assessed for both teams independently. Required inputs are historical player/team games, player mappings, verified transaction records and immediately prior-season BPM/profile caches; see local setup below.
+
+## Model 1 validation
+
+### Sample, windows and participation
+
+The verified registry contains 161 one-for-one events. Exclude the rescinded exchange, offseason events, incomplete windows, unavailable immediate-prior BPM and insufficient prior exposure. Require both sides to meet eligibility and retain undefined-alignment abstentions. The resulting sample is **65 completed in-season events and 130 team-side observations**, from December 18, 2010 through February 5, 2026. One-for-one describes the NBA player legs; nonplayer consideration may also be present in the verified records.
+
+Each team contributes its preceding 20 games strictly before the trade date and subsequent 20 games strictly after it, in the same regular season. Recommendation inputs exclude all transaction-date games. Raw NetRtg uses pooled points and estimated possessions. Model 1 has no fitted recommendation coefficients.
+
+| Population | Retrospective incoming participation over the 20 subsequent team games | Sides |
+|---|---|---:|
+| All eligible trade sides | All eligible sides, including zero minutes | 130 |
+| Incoming player played | Positive destination-team minutes | 99 |
+
+MPG equals total incoming minutes divided by **all 20 team games**, including DNPs. It is not minutes per appearance. Participation is exclusively a retrospective evaluation filter and never a recommendation criterion.
+
+### Elo outcome and game verification
+
+Elo measures results relative to opponent strength. Initialize every franchise at 1500 and process each regular-season game once in chronological order. With home advantage `H` (zero at neutral sites):
+
+```text
+P(home win) = 1 / (1 + 10 ** ((R_away - R_home - H) / 400))
+Winner advantage = winner's pregame rating advantage, including venue
+MOV multiplier = (abs(point margin) + 3) ** 0.8 / (7.5 + 0.006 * Winner advantage)
+Home update = 20 * MOV multiplier * (home win indicator - P(home win))
+Away update = -Home update
+New-season rating = 1500 + 0.75 * (previous rating - 1500)
+```
+
+The home advantage is fixed at **H = 100 Elo points**, with no home-court fitting or probability recalibration. All 20,348 unique regular-season games are processed; 124 are classified as neutral.
+
+The first retained season is a warmup for game-prediction evaluation. The constant home-only baseline uses the home-win fraction from games before July 1, 2023 after warmup, and 0.5 at neutral sites. Neutral-site handling reuses the validated local schedule and neutral-venue calendar, including the Orlando restart and neutral Cup semifinals. Playoffs are excluded. This is a specified regular-season Elo system, not an exact reproduction of a proprietary rating vintage. Elo is an evaluation metric, not a recommendation input.
+
+**Success means a strictly positive Elo change from the rating strictly before the trade date to the rating after the twentieth strictly post-trade game.** League-wide rating updates remain chronological. Transaction-date games are excluded from the 20-game pre/post performance windows but remain in the Elo rating path. Consequently, **48 of 130 sides span 21 game updates**, while 82 span 20. Actual intraday transaction times are unavailable, so a transaction-date game's relationship to the completed trade cannot be established. This timing limitation is retained in the Elo outcome; it is not interpreted as a causal trade effect.
+
+![Fixed Elo probability reliability and the historical rating path](assets/figures/model_1_elo.png)
+
+| Period                      | Method             |   Games | Accuracy   |   Brier |   Log loss | Mean predicted home wins   | Actual home wins   |   Calibration gap (pp) |
+|:----------------------------|:-------------------|--------:|:-----------|--------:|-----------:|:---------------------------|:-------------------|-----------------------:|
+| Full historical post-warmup | Elo                |   19118 | 65.72%     |  0.2147 |     0.6184 | 62.05%                     | 57.29%             |                 4.7634 |
+| Full historical post-warmup | Home-only baseline |   19118 | 57.29%     |  0.2447 |     0.6825 | 57.89%                     | 57.29%             |                 0.6006 |
+
+On the full post-warmup history, Elo improves accuracy, Brier score and log loss over the fixed home-only reference. Its mean home-win probability is 62.05%, versus 57.29% observed (+4.76 percentage points). These are descriptive, retrospective checks on the full history. The fixed probabilities are used without recalibration.
+
+### Reading the validation metrics
+
+A correct recommendation has positive post-window Elo change; an incorrect recommendation does not. A missed successful side has positive Elo change but was not recommended, including abstentions. Precision is correct / recommended; recall is correct / successful; F1 is `2 * correct / (recommended + successful)`. Coverage is recommended / eligible. The unconditional success rate is successful / eligible, and precision lift is precision minus that rate, in percentage points. Zero change is not a success.
+
+### Model 1 validation results
+
+![Model 1 recommendation outcomes across both participation populations](assets/figures/model_1_validation.png)
+
+| Period             | Population               |   Trades represented |   Sides |   Successful |   Recommended |   Correct |   Incorrect |   Successful missed |
+|:-------------------|:-------------------------|---------------------:|--------:|-------------:|--------------:|----------:|------------:|--------------------:|
+| Full historical    | All eligible trade sides |                   65 |     130 |           62 |            61 |        37 |          24 |                  25 |
+| Full historical    | Incoming player played   |                   63 |      99 |           47 |            50 |        32 |          18 |                  15 |
+
+| Period             | Population               | Precision   | Recall   |    F1 | Coverage   | Unconditional success   | Precision lift   |
+|:-------------------|:-------------------------|:------------|:---------|------:|:-----------|:------------------------|:-----------------|
+| Full historical    | All eligible trade sides | 60.7%       | 59.7%    | 0.602 | 46.9%      | 47.7%                   | +13.0 pp         |
+| Full historical    | Incoming player played   | 64.0%       | 68.1%    | 0.660 | 50.5%      | 47.5%                   | +16.5 pp         |
+
+| Period             | Population               |   Mean Elo change, recommended |   Median Elo change, recommended |
+|:-------------------|:-------------------------|-------------------------------:|---------------------------------:|
+| Full historical    | All eligible trade sides |                           1.46 |                             7.30 |
+| Full historical    | Incoming player played   |                           7.27 |                             8.92 |
+
+Full-history precision is 60.7% and 64.0% for all eligible trade sides and sides where the incoming player played, respectively; precision lift is +13.0 and +16.5 percentage points. These are retrospective descriptive results on previously examined observations, not independent prospective validation. **Model 1 is an interpretable candidate screen, not a demonstrated predictor of successful trades or a causal trade-effect model.**
+
+### Supplementary success definitions
+
+The same fixed recommendations are also compared with positive raw NetRtg change, opponent-and-venue-adjusted NetRtg change, win-percentage change and post-window wins above expectation. Adjusted NetRtg reuses the existing chronological pregame efficiency estimates: 20 team prior-game equivalents, 200 home prior-game equivalents, 0.5 offseason strength carry and initial 3-point home prior. The focal team's Elo is frozen strictly before the trade date when calculating expected wins over the 20 strictly post-date games; opponent ratings are their strictly pregame values. Wins above expectation is `100 * (actual wins - expected wins) / 20`, a post-window level in percentage points, not a pre/post change. These are supplementary descriptions, not additional recommendation inputs.
+
+| Period             | Population               | Positive outcome                   | Correct/recommended   | Precision   | Recall   |
+|:-------------------|:-------------------------|:-----------------------------------|:----------------------|:------------|:---------|
+| Full historical    | All eligible trade sides | Raw NetRtg change                  | 32/61                 | 52.5%       | 49.2%    |
+| Full historical    | All eligible trade sides | Adjusted NetRtg change             | 30/61                 | 49.2%       | 50.8%    |
+| Full historical    | All eligible trade sides | Win-percentage change              | 32/61                 | 52.5%       | 51.6%    |
+| Full historical    | All eligible trade sides | Post-window wins above expectation | 34/61                 | 55.7%       | 61.8%    |
+| Full historical    | Incoming player played   | Raw NetRtg change                  | 27/50                 | 54.0%       | 58.7%    |
+| Full historical    | Incoming player played   | Adjusted NetRtg change             | 25/50                 | 50.0%       | 59.5%    |
+| Full historical    | Incoming player played   | Win-percentage change              | 27/50                 | 54.0%       | 61.4%    |
+| Full historical    | Incoming player played   | Post-window wins above expectation | 30/50                 | 60.0%       | 69.8%    |
+
+Complete supplementary counts, F1, coverage, baseline rates and change summaries are also available in `results["supplementary_validation"]`.
+
+## Model 2 methodology
+
+Model 2 receives Model 1 recommendations and their assessment date, team IDs and exchanged player IDs. Construct the existing rotation from appearances in the preceding 20 regular-season team games, strictly before that date. Normalize to 240 player-minutes, accounting for overtime. Remove the outgoing player and assign the incoming player their historical source-team minutes across its preceding 20 games, including DNPs and regulation normalization.
+
+Redistribute remaining minutes among role-compatible teammates. Compare three-point attempts, assists, offensive rebounds and defensive rebounds per 36, scaled by pre-date league interquartile ranges. Use Euclidean distances and the closest half of eligible players, with at least two candidates; break ties by existing minutes, then player ID. Increased incoming minutes come from these players; reduced incoming minutes go to them subject to individual 48-minute caps. If the target cannot be reached, return the closest feasible allocation with a warning. Total player minutes stay at 240, each between zero and 48. These are marginal player-minute projections; five-player lineup data is not required.
+
+```text
+Team quality = sum(measured prior-season BPM * player MPG)
+               / sum(MPG with measured BPM)
+Predicted quality change = simulated post-trade quality - pre-trade quality
+```
+
+Require **85% minutes-weighted BPM coverage in both rotations**. Missing BPM is never set to zero. Scores average supported minutes, and the before/after coverage fractions are explicit. Unsupported recommendations remain in `unscorable` with exclusion reasons; the existing `ranked` table also retains their status and missing rank. Supported recommendations are ordered by descending predicted quality change, including negative changes. No scoring model is fitted. A quality-score change is not an Elo or net-rating prediction and not a probability of success.
+
+### Worked example
+
+Computed Model 1 candidates for Denver on February 8, 2024, ranked by Model 2:
+
+|   Rank | Outgoing        | Incoming      | Partner   |   Pre quality |   Post quality |   Change |   Pre coverage |   Post coverage |
+|-------:|:----------------|:--------------|:----------|--------------:|---------------:|---------:|---------------:|----------------:|
+|      1 | Reggie Jackson  | Stephen Curry | GSW       |        1.1968 |         2.4651 |   1.2684 |         0.9720 |          0.9857 |
+|      2 | Peyton Watson   | Luka Dončić   | DAL       |        1.1968 |         2.4375 |   1.2407 |         0.9720 |          0.9720 |
+|      3 | Zeke Nnaji      | Luka Dončić   | DAL       |        1.1968 |         2.1738 |   0.9770 |         0.9720 |          0.9720 |
+|      4 | Christian Braun | Joel Embiid   | PHI       |        1.1968 |         1.9426 |   0.7458 |         0.9720 |          0.9720 |
+|      5 | Zeke Nnaji      | Joel Embiid   | PHI       |        1.1968 |         1.2429 |   0.0461 |         0.9720 |          0.9720 |
+
+These are hypothetical basketball candidates, not claims of realistic trade feasibility. In the leading Reggie Jackson-Stephen Curry example, quality changes from **1.1968 to 2.4651**, or **+1.2684**. BPM coverage is **97.20% before** and **98.57% after**. The changed minutes are:
+
+| player           |   Pre MPG |      BPM |   Post MPG |
+|:-----------------|----------:|---------:|-----------:|
+| Stephen Curry    |    0.0000 |   7.5000 |    31.1772 |
+| Reggie Jackson   |   20.4667 |  -3.9000 |     0.0000 |
+| Jamal Murray     |   33.8208 |   1.3000 |    26.4053 |
+| Julian Strawther |    3.2950 | Unknown |     0.0000 |
+
+Other players retain their minutes. Full rotations total 240 player-minutes. All simulated rotations, individual MPG/BPM availability and quality scores remain accessible in `details`.
+
+## Model 2 validation
+
+Begin with all **99 historical sides whose incoming player played positive destination-team minutes**, whether or not Model 1 recommended the exchange. Actual post-trade participation is solely a retrospective eligibility filter; scoring and minutes projection use pre-trade information. Elo uses exactly the Model 1 calculations and transaction-date convention.
+
+| Sample filtering | Sides |
+|---|---:|
+| Positive incoming participation | 99 |
+| Excluded: BPM coverage below 85% | 33 |
+| Evaluated | 66 |
+
+Predicted improvement means quality change **> 0**. Actual improvement means observed Elo change **> 0**. Zero is no improvement. Directional prediction is primary; rank correlation is supplementary.
+
+| Metric                         | Result   |
+|:-------------------------------|:---------|
+| N                              | 66       |
+| Actual improvements            | 37       |
+| Predicted improvements         | 33       |
+| Correct improvements           | 24       |
+| Incorrect improvements         | 9        |
+| Missed improvements            | 13       |
+| Correct non-improvements       | 20       |
+| Accuracy                       | 66.7%    |
+| Precision                      | 72.7%    |
+| Recall                         | 64.9%    |
+| F1                             | 0.686    |
+| Specificity                    | 69.0%    |
+| Unconditional improvement rate | 56.1%    |
+| Majority baseline accuracy     | 56.1%    |
+| Precision lift                 | +16.7 pp |
+
+**72.7% precision means 24 correct improvements among 33 positive predictions. Overall accuracy is 66.7%: 44 correct directional predictions among 66 evaluated sides.** Majority-class baseline accuracy is 56.1%.
+
+![Model 2 confusion matrix](assets/figures/model_2_directional_confusion.png)
+
+Secondary ranking results:
+
+| Method | N | Spearman | p-value | Kendall's tau | p-value |
+|:-------------|----:|-----------:|-------------:|----------:|------------:|
+| Model 2      |  66 |     0.2710 |       0.0277 |    0.1856 |      0.0276 |
+
+![Model 2 predicted versus actual ranks](assets/figures/model_2_rank_scatter.png)
+
+Spearman correlation is 0.271. This is a weak historical association; the small, previously examined sample and dependent trade observations limit inference.
+
+## Combined validation
+
+**For validation only**, the combined approach requires both Model 1 favorability and a positive Model 2 quality change. The identical 66-side scorable sample has 37 actual improvements, an unconditional improvement rate and majority baseline of 56.1%.
+
+| Approach   |   N |   Actual improvements |   Recommended |   Correct |   Incorrect |   Missed | Accuracy   | Precision   | Recall   |    F1 | Precision lift   |
+|:-----------|----:|----------------------:|--------------:|----------:|------------:|---------:|:-----------|:------------|:---------|------:|:-----------------|
+| Model 1    |  66 |                    37 |            35 |        23 |          12 |       14 | 60.6%      | 65.7%       | 62.2%    | 0.639 | +9.7 pp          |
+| Model 2    |  66 |                    37 |            33 |        24 |           9 |       13 | 66.7%      | 72.7%       | 64.9%    | 0.686 | +16.7 pp         |
+| Combined   |  66 |                    37 |            26 |        19 |           7 |       18 | 62.1%      | 73.1%       | 51.4%    | 0.603 | +17.0 pp         |
+
+### Operational accounting across the original 99 sides
+
+There are 47 actual improvements across these 99 participating sides. Coverage abstentions are not negative Model 2 predictions. Missed improvements below include successful trades receiving no recommendation, whether rejected or unscorable.
+
+| Approach   |   Recommended |   Correct |   Incorrect |   Missed improvements | Recall   |
+|:-----------|--------------:|----------:|------------:|----------------------:|:---------|
+| Model 1    |            50 |        32 |          18 |                    15 | 68.1%    |
+| Model 2    |            33 |        24 |           9 |                    23 | 51.1%    |
+| Combined   |            26 |        19 |           7 |                    28 | 40.4%    |
+
+Of Model 1's 50 recommendations, **15 cannot be scored at 85% coverage**, including **9 successful sides**. On scorable Model 1 recommendations, the positive-direction gate removes 9 recommendations: 5 unsuccessful and 4 successful. Combined missed successes total 28: 15 rejected by Model 1, 9 coverage abstentions, and 4 nonpositive Model 2 predictions. Model 2 alone has 33 coverage abstentions, including 10 successful sides.
+
+Combined ranking validation, using descending predicted quality change and average ranks for ties:
+
+| Recommendation set | N | Spearman | p-value | Kendall's tau | p-value |
+|:----------------------------------|----:|-----------:|-------------:|----------:|------------:|
+| Scorable Model 1 recommendations  |  35 |     0.1810 |       0.2982 |    0.1261 |      0.2868 |
+| Combined positive recommendations |  26 |    -0.1870 |       0.3603 |   -0.1200 |      0.4060 |
+
+The mandatory combined gate increases precision but reduces recall and F1. On the scorable sample it raises precision from 65.7% for Model 1 to 73.1%, while recall falls from 62.2% to 51.4% and F1 falls from 0.639 to 0.603. Model 2 alone has nearly identical precision (72.7%) and higher recall/F1. Across all 99 sides, the combined gate captures 19 improvements versus 32 for Model 1. **Production therefore keeps Model 1 as the recommendation engine and Model 2 as the scorer/ranker; negative predicted changes are not automatically discarded.**
+
+## Usage
+
+Run from the repository root with the local data configured below. Install `requirements.txt`; optional figure/table tools are in `requirements-research.txt`. Importing either model does not load data or run validation.
 
 ```python
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
-from pathlib import Path
-from nba_trade_recommender.trade_assessment import TradeAssessmentEngine
-from nba_trade_recommender.lineup_simulator import LineupSimulator
-engine = TradeAssessmentEngine(as_of_date='2017-02-13', root=Path.cwd())
-needs = engine.team_needs('DEN')
-profile = engine.player_profile('Jusuf Nurkic')
-recommendations = engine.generate_trades('DEN', top_n=None)
-print(recommendations['search_counts'])
-print(recommendations['candidates'].head())
-restricted = engine.generate_trades('DEN', outgoing_player='Jusuf Nurkic', top_n=None)
-if recommendations['candidates'].empty:
-    raise RuntimeError('No supported favorable pairs')
-selected = recommendations['candidates'].iloc[0]
-args = (selected.team_id, selected.outgoing_id, selected.other_team_id, selected.incoming_id)
-assessment = engine.assess_trade(*args)
-print(assessment['category_comparisons'])
-simulator = LineupSimulator(engine=engine)
-simulation = simulator.simulate_trade(*args, method='preferred')
-for side in simulation['sides']:
-    if side['status'] == 'supported':
-        print(side['rotation_allocation_changes'])
-        print(side['expected_incoming_minutes'], side['achieved_incoming_minutes'])
-        print(side['before_lineups'], side['after_lineups'])
-        print(side['attributes'])
-    print(side['warnings'])
-alternatives = {m: simulator.simulate_trade(*args, method=m) for m in ['S0','S2_role','S1_role']}
+from nba_trade_recommender.model_1 import (
+    initialize_model_1, generate_recommendations, assess_trade,
+    prepare_model_2_handoff, run_historical_validation as validate_model_1,
+)
+from nba_trade_recommender.model_2 import (
+    Model2, run_historical_validation as validate_model_2,
+    run_combined_validation,
+)
+
+engine = initialize_model_1("2024-02-08")  # root=... for a separate data tree
+recommendations = generate_recommendations(engine, "DEN", limit=5)
+# Omit limit to return every qualifying recommendation.
+assessment = assess_trade(engine, "DEN", "Reggie Jackson", "GSW", "Stephen Curry")
+print(assessment["sides"], assessment["category_comparisons"])
+model_2 = Model2(engine)
+ranked = model_2.rank_recommendations(recommendations)
+print(ranked["ranked"])
+print(ranked["unscorable"])
+selected = ranked["ranked"].loc[lambda t: t.status.eq("supported")].iloc[0]
+rotation = ranked["details"][selected.candidate_id]
+print(rotation["before_rotation"], rotation["after_rotation"])
+print(rotation["pre_quality"], rotation["post_quality"], rotation["predicted_change"])
+handoff = prepare_model_2_handoff(engine, recommendations["candidates"].iloc[0])
+from_handoff = model_2.assess_handoff(handoff)
+
+results_1 = validate_model_1(engine)
+results_2 = validate_model_2(model_2)
+combined = run_combined_validation(results_2)  # validation only; reuses simulations
+print(results_1["elo_validation"])
+print(results_2["directional_comparison"].query("population == 'Available'"))
+print(combined["comparison"], combined["operational"], combined["ranking"])
 ```
 
-Executed preview: **1319 favorable pairs**; outgoing-specific search returns 281. Top_n defaults 20; None returns every favorable pair. Quality availability counts both known prior BPMs, not complete skills. Defined-weak-category coverage is not a probability. Counterparty favorability is separate.
+Standalone commands are `python -B -m nba_trade_recommender.model_1` and `python -B -m nba_trade_recommender.model_2`. The former demonstrates recommendation generation and validation; the latter prints validation records. Add `--root PATH` for external data and `--figures nba_trade_recommender/assets/figures` to regenerate the corresponding figures. All intermediate objects, observations, ranks and diagnostics remain in memory; no CSV or fitted-model files are exported.
 
-|   rank | outgoing_player   | incoming_player   |   other_team_id |   outgoing_bpm |   incoming_bpm |   bpm_difference |   needs_alignment | addressed_weaknesses   | worsened_weaknesses   | counterparty_favorable   | data_coverage                         |
-|-------:|:------------------|:------------------|----------------:|---------------:|---------------:|-----------------:|------------------:|:-----------------------|:----------------------|:-------------------------|:--------------------------------------|
-|      1 | Emmanuel Mudiay   | Stephen Curry     |      1610612744 |         -4.200 |         11.900 |           16.100 |             1.000 | ('ball_security', )     | ()                    | False                    | 1/7 defined weak-category comparisons |
-|      2 | Jusuf Nurkić      | Stephen Curry     |      1610612744 |         -2.900 |         11.900 |           14.800 |             1.000 | ('ball_security', )     | ()                    | False                    | 1/7 defined weak-category comparisons |
-|      3 | Emmanuel Mudiay   | Kevin Durant      |      1610612744 |         -4.200 |          9.900 |           14.100 |             1.000 | ('ball_security', )     | ()                    | False                    | 1/7 defined weak-category comparisons |
-|      4 | Emmanuel Mudiay   | Kawhi Leonard     |      1610612759 |         -4.200 |          9.100 |           13.300 |             1.000 | ('ball_security', )     | ()                    | False                    | 1/7 defined weak-category comparisons |
-|      5 | Jusuf Nurkić      | Kevin Durant      |      1610612744 |         -2.900 |          9.900 |           12.800 |             1.000 | ('ball_security', )     | ()                    | False                    | 1/7 defined weak-category comparisons |
+## Limitations
 
-The generated selected pair is hypothetical. The continuous historical walkthrough below uses the real Nurkic-Plumlee exchange. Both illustrate basketball analysis, not legally executable deals.
+Validation samples are limited and previously examined. Methodology and the 85% coverage threshold were selected exploratorily, not independently confirmed. Coverage filtering excludes 33 of 99 participating sides; retrospective positive participation further limits applicability to arbitrary future acquisitions. Different supported-minute denominators can affect before/after scores. BPM and historical mappings can contain later revisions.
 
-## Data flow and time
-
-```mermaid
-flowchart LR
- A[Historical NBA caches] --> B[Pre-date profiles]
- B --> C[One-for-one M0 screening]
- C --> D[Choose candidate]
- D --> E[Role-compatible minutes]
- E --> F[Feasible lineup composition]
-```
-
-```mermaid
-flowchart LR
- A[Prior completed season: BPM] --> B[Previous20 games: needs and roles]
- B --> C[Assessment date: exclude same-day games]
- C --> D[Next20 games: evaluation only]
-```
-
-Game logs supply performance/exposure, player-team tables map identities, movements support observed rosters, Basketball Reference supplies prior BPM, and validated stints supply lineup identities. Future outcomes are evaluation only. The cache ends April 12, 2026; default April 13 is historical, not live.
-
-## Model 1: the Denver historical exchange
-
-ORtg=100 * points/estimated possessions; DRtg uses opponent totals; NetRtg=ORtg - DRtg. Aggregate 20 games before forming rates. TS=PTS/[2(FGA+.44 FTA)]. Favorable-direction percentile=100 * (average rank - 0.5)/eligible teams; ties share ranks. Higher is stronger; turnovers reverse direction. Weakness is strictly percentile<50.
-
-| metric                   |    raw |   percentile | weakness   |   benchmark_n |
-|:-------------------------|-------:|-------------:|:-----------|--------------:|
-| three_point_attempt_rate |  0.323 |       58.333 | False      |            30 |
-| three_point_accuracy     |  0.381 |       68.333 | False      |            30 |
-| ts                       |  0.577 |       81.667 | False      |            30 |
-| assists_per100           | 26.853 |       95.000 | False      |            30 |
-| offensive_rebound_pct    |  0.301 |       98.333 | False      |            30 |
-| defensive_rebound_pct    |  0.783 |       81.667 | False      |            30 |
-| turnovers_per100         | 14.075 |       28.333 | True       |            30 |
-
-![Team profile, quality, signs and actual search funnel](assets/figures/screening.png)
-
-Player box profiles use current strictly pre-date totals after 100 minutes; otherwise prior completed season requires 50. BPM always uses the immediately prior completed season with>=50 minutes. Missing values stay unknown. Denver receives Mason Plumlee for Jusuf Nurkic:quality difference+4.4, alignment+1, favorable. Portland: -4.4, -1, unfavorable. Quality is a gate, not predicted teamNetRtg.
-
-| attribute            | statistic   |   outgoing |   incoming |   difference |   pretrade_percentile | weakness   |   signed_direction | used_in_alignment   |
-|:---------------------|:------------|-----------:|-----------:|-------------:|----------------------:|:-----------|-------------------:|:--------------------|
-| shooting_volume      | fg3a36      |      0.000 |      0.119 |        0.119 |                58.333 | False      |              1.000 | False               |
-| shooting_accuracy    | FG3_PCT     |    nan     |      0.000 |      nan     |                68.333 | False      |            nan     | False               |
-| scoring_efficiency   | TS          |      0.515 |      0.552 |        0.037 |                81.667 | False      |              1.000 | False               |
-| playmaking           | ast36       |      2.675 |      5.083 |        2.407 |                95.000 | False      |              1.000 | False               |
-| ball_security        | tov36       |      3.612 |      2.090 |       -1.522 |                28.333 | True       |              1.000 | True                |
-| offensive_rebounding | oreb 36      |      3.969 |      2.850 |       -1.119 |                98.333 | False      |             -1.000 | False               |
-| defensive_rebounding | dreb 36      |      7.625 |      7.410 |       -0.215 |                81.667 | False      |             -1.000 | False               |
-
-![Native-unit comparisons on separate scales](assets/figures/skills.png)
-
-For defined weak categories, contribution=sign(direction * (incoming - outgoing)). The seven mappings cover 3PA volume, 3P accuracy, TS, assists, turnovers, offensive and defensive rebounds. Turnovers have direction -1. Ties within 1e-10 contribute 0; nonweak/missing categories are excluded. Alignment=mean included signs; none defined means abstention. Favorable requires BPM difference>=-1e-10 andalignment>1e-10. This measures direction, not magnitude.
-
-|    team_id |   incoming_bpm |   outgoing_bpm |   bpm_difference |   needs_alignment |   defined_weak_categories | favorable   | reason                            |
-|-----------:|---------------:|---------------:|-----------------:|------------------:|--------------------------:|:------------|:----------------------------------|
-| 1610612743 |          1.500 |         -2.900 |            4.400 |             1.000 |                         1 | True        | Both quality and needs gates pass |
-| 1610612757 |         -2.900 |          1.500 |           -4.400 |            -1.000 |                         3 | False       | Quality gate fails                |
-
-### Team-wide search
-
-Observed pre20 players are filtered by latest earlier team appearance and known movements, not verified contracts. Enumerate own/opponent pairs, require available BPM, apply quality then defined-needs gates, rank by alignment/BPMdifference/native IDs. No finance or bilateral-benefit filter. Counts reconcile availability and filtering; needs missingness is assessed after quality.
-
-|   potential_pairs |   quality_available |   quality_gate_pass |   needs_defined |   favorable |   returned |
-|------------------:|--------------------:|--------------------:|----------------:|------------:|-----------:|
-|          6576.000 |            4044.000 |            2435.000 |        2435.000 |    1319.000 |   1319.000 |
-
-```mermaid
-flowchart LR
- A[Team/date] --> B[Observed outgoing/incoming players]
- B --> C[All pairs]
- C --> D[Available priorBPM]
- D --> E[Nonnegative quality difference]
- E --> F[Positive defined alignment]
- F --> G[Rank all favorable pairs]
- G --> H[Select and simulate]
-```
-
-## Model 2: a 240-minute rotation budget
-
-Five players * 48 minutes=240. Source MPG=48 * player minutes/summed 20-game court minutes, including DNP zeros and overtime normalization. First replace outgoing in affected lineups. S0 requests outgoing exposure; S2_role requests mean incoming/outgoing previous MPG; S1_role requests incoming previous MPG. These are deterministic scenarios, not fitted models.
-
-| method   |   requested |   achieved |   source_MPG |
-|:---------|------------:|-----------:|-------------:|
-| S0       |      10.769 |     10.769 |       28.783 |
-| S2_role  |      19.776 |     19.776 |       28.783 |
-| S1_role  |      28.783 |     28.783 |       28.783 |
-
-![All minutes, changes, distances and role assumptions](assets/figures/rotation.png)
-
-![Most-used lineups are only part of the rotation](assets/figures/lineups.png)
-
-Compatibility=Euclidean distance in 3PA, assists, offensive/defensive rebounds per 36, divided by pre-date observed-player IQRs. Smaller is closer. Reference incoming when adding its minutes, outgoing when reducing.
-
-Retain nearest half of known candidates, minimum 2; ties prefer more existing minutes then ID. Iterate preserved lineup pieces, split exposure through valid substitutions until target or feasible limit. This is not chemistry clustering or optimization.
-
-Five distinct players, nonnegative durations, each<=48, total 240, outgoing absent. Unattainable targets return closest feasible allocations and warnings; missing history/reference/scales fall back to S0. No 98-side historical case had a material constraint; none is fabricated.
-
-### Distributions and 40 composition attributes
-
-Order-statistic ideas come from Martonosi, Gonzalez, Oshiro's [Predicting Elite NBA Lineups Using Individual Player Order Statistics](https://arxiv.org/html/2303.04963v1). Our personnel scenarios do not claim successful future-lineup classification. Equal means can hide concentrated responsibility.
-
-![Clearly hypothetical educational examples](assets/figures/education.png)
-
-Pooled 3P%=sum(3PA36 * 3P%)/sum(3PA36); pooled TS=sum(PTS36)/sum(36 * TSdenominator/source minutes). Weight attempts, not percentages equally. Scoring HHI=sum(PTS36**2)/sum(PTS36)**2 is scoring concentration, not true usage. Rotation attribute=sum(exposure * attribute)/finite exposure. Coverage is original exposure with known values; absolute/identified-change coverage differ. Unknown unchanged terms can cancel in some changes without supplying missing absolute levels. Keep 90% flags.
-
-![Worked composition, separate native scales](assets/figures/composition.png)
-
-All 40 attributes: 17 means(points, 3PA, assists, turnovers, offensive/defensive rebounds, steals, blocks per 36; 3PA/FGA; TS; PMM; RAPM; offensive/defensive RAPM; BPM; offensive/defensive BPM); 10 ascending ranks(3PA/FGA, assists 36 ranks 1-5); 3 pooled rates(3P%, 3PA/FGA, TS); 2 concentrations(scoring/assist HHI); 2 population SDs(3PA36, assists 36); 2 scoring extrema(min/max PTS36); 1 population covariance(assists 36, 3PA36); 3 attemptflags(known zero count, 1-49 attempt count, >=2 zero indicator). Units follow native rates/fractions, rate-products, counters/boolean. Undefined inputs propagate except identified zero-volume contributions.
-
-## Validation: capability and limits
-
-One table consolidates the final M0 screening rule, preferred `S2_role` simulator, optional `S1_role` simulator and separate B2 research reference. `S0` is the original fixed-rotation simulator. All values below come from retained evaluation outputs; no models were refitted.
-
-**Populations and timing.** The recommender uses **65 completed in-season one-for-one trades / 130 team sides / 36 favorable assessments**, excluding the rescinded Bol-McGruder exchange. Simulator comparisons use the same **49 trades / 98 sides / 17 dependency components** for all three methods. Primary composition rows use **59 identical evaluable sides per attribute**, with finite levels and changes and at least 90% exposure coverage; sparse BPM has only three. Player profiles freeze before each trade. Outcomes use strict same-season 20-game before/after windows. The chronological cutoff is **July 1, 2023**, with earlier training labels required to mature before it. Earlier-validation and test subsets are reported separately, not pooled as independent tests.
-
-**Reading the table.** Lower error is better; higher coverage, correlation and R-squared is better. MAE is the average absolute mistake; RMSE penalizes large mistakes more heavily. Bias is mean(predicted - actual), so positive values indicate overestimation. R-squared is 1 minus squared prediction error divided by squared deviations from the observed test mean; negative values are worse than that constant-mean reference. Pearson correlation measures linear association, not error magnitude. Total allocation error sums absolute MPG errors across the union of predicted and observed players, then averages over sides; it is not unique minutes reassigned. Composition MAE compares predicted and observed *changes* in personnel attributes using the same frozen player profiles, not realized future shooting. Attributes are calculated within five-player lineups, then exposure-weighted over the rotation. The no-change comparison predicts zero change in composition. Their incompatible units are never averaged.
-
-**Comparisons and uncertainty.** Error reduction is `100 * (baseline - preferred) / baseline`; negative values indicate deterioration. Rate/coverage differences use percentage points (pp), and R-squared/correlation differences use their native scale. M0's baseline and nonfavorable columns describe subsets of the same eligible historical population, not alternative fitted models; the alternative column elsewhere is `S1_role`. M0 intervals are retained 95% component-bootstrap intervals (2,000 resamples), accounting for shared team-window outcomes. Chronological intervals are **unavailable**, not zero: only four broad components remain. Full-cohort simulator intervals are conditional historical comparisons.
-
-| Model | Evaluation objective | Metric | Baseline | Preferred model | Alternative model | Improvement over baseline | Sample size | Interpretation |
-|---|---|---|---|---|---|---|---|---|
-| **Model 1: Trade recommendation** | Raw post-trade improvement | Positive NetRtg change rate ↑ | All: 50.0% | M0: 58.3% (21/36); CI [41.9, 74.4]% | Nonfavorable: 46.8% | +8.3 pp; CI [-6.0, 23.4] pp | 65 trades / 130 sides; 36 favorable | Association; advantage interval includes zero |
-|  | Opponent/venue-adjusted post-trade improvement | Positive NetRtg change rate ↑ | All: 45.4% | M0: 52.8% (19/36); CI [35.3, 69.7]% | Nonfavorable: 42.6% | +7.4 pp; CI [-7.9, 23.1] pp | 65 trades / 130 sides; 36 favorable | Association; advantage interval includes zero |
-|  | Raw observed team change | Mean NetRtg change ↑ (points/100 possessions) | All: +0.057 | M0: +1.267; CI [-0.268, 2.827] | Nonfavorable: -0.406 | +1.210 vs all; +1.673 vs nonfavorable (CI [-0.214, 3.583]) | 36 favorable / 94 nonfavorable | Mean differences are not causal trade effects |
-|  | Adjusted observed team change | Mean NetRtg change ↑ (points/100 possessions) | All: -0.242 | M0: +0.932; CI [-0.459, 2.326] | Nonfavorable: -0.692 | +1.174 vs all; +1.623 vs nonfavorable (CI [-0.125, 3.417]) | 36 favorable / 94 nonfavorable | Mean differences are not causal trade effects |
-|  | How often M0 favors a side | Recommendation coverage (descriptive) | 130 eligible sides | 36/130 = 27.7%; CI [21.2, 34.3]% | 94 not favorable; includes 4 abstentions | Not an accuracy gain | 65 trades / 130 sides | Coverage is selectivity, not probability of success |
-|  | Raw improvement after chronological cutoff | Positive NetRtg change rate ↑ | All test sides: 50.0% | M0: 45.5% (5/11) | Nonfavorable: 52.0% | -4.5 pp | 18 trades / 36 sides; 11 favorable | Weaker result; CI unavailable with only 4 components |
-|  | Adjusted improvement after chronological cutoff | Positive NetRtg change rate ↑ | All test sides: 47.2% | M0: 36.4% (4/11) | Nonfavorable: 52.0% | -10.9 pp | 18 trades / 36 sides; 11 favorable | Weaker result; CI unavailable with only 4 components |
-| **Model 2: Player playing-time prediction** | Incoming player's next-20-game MPG | MAE ↓ (MPG) | S0: 10.1286 | S2_role: 7.1110 | S1_role: 6.0580 | +29.79% | 98 matched sides / 49 trades | S1 gain vs preferred: 1.053; 95% CI [-0.403, 2.518] MPG |
-|  | Incoming player's next-20-game MPG | RMSE ↓ (MPG) | S0: 13.3187 | S2_role: 9.2352 | S1_role: 8.5506 | +30.66% | 98 matched sides / 49 trades | Lower incoming-player error |
-|  | Incoming player's next-20-game MPG | Median absolute error ↓ (MPG) | S0: 8.2153 | S2_role: 5.4415 | S1_role: 3.9205 | +33.76% | 98 matched sides / 49 trades | Lower incoming-player error |
-|  | Incoming player's next-20-game MPG | Prediction bias (zero best) (MPG) | S0: 0.3141 | S2_role: 0.3141 | S1_role: 0.3141 | Signed diagnostic; no error reduction claimed | 98 matched sides / 49 trades | Positive bias means overestimated minutes |
-|  | Incoming MPG: earlier validation | MAE ↓ (MPG) | S0: 8.1039 | S2_role: 6.2234 | S1_role: 6.0845 | +23.20% | 50 sides / 25 trades / 11 components | S1 misses the 5% MAE adoption gate |
-|  | Incoming MPG: earlier validation | RMSE ↓ (MPG) | S0: 11.4603 | S2_role: 8.5072 | S1_role: 9.0046 | +25.77% | 50 sides / 25 trades / 11 components | S1 misses the 5% MAE adoption gate |
-|  | Incoming MPG: chronological test | MAE ↓ (MPG) | S0: 12.2422 | S2_role: 8.1428 | S1_role: 6.1827 | +33.49% | 36 sides / 18 trades / 4 components | Test uncertainty unavailable with 4 components |
-|  | Incoming MPG: chronological test | RMSE ↓ (MPG) | S0: 14.7247 | S2_role: 10.2014 | S1_role: 8.2527 | +30.72% | 36 sides / 18 trades / 4 components | Test uncertainty unavailable with 4 components |
-| **Model 2: Overall rotation prediction** | Retained-player MPG | MAE ↓ (MPG) | S0: 6.6058 | S2_role: 6.6292 | S1_role: 6.8066 | -0.35% | 98 matched sides / 49 trades | Slight deterioration |
-|  | Union of predicted and actual players | Total allocation error ↓ (sum absolute MPG errors) | S0: 138.3273 | S2_role: 135.6334 | S1_role: 137.2875 | +1.95% | 98 matched sides / 49 trades | Modest overall gain; S1 worsens versus preferred |
-|  | Average per-player allocation error within each side | Mean player allocation MAE ↓ (MPG) | S0: 7.1263 | S2_role: 6.9794 | S1_role: 7.0949 | +2.06% | 98 matched sides / 49 trades | Union-player MAE, then averaged over sides |
-|  | All player-minute allocations | Pooled player Pearson correlation ↑ | S0: 0.5871 | S2_role: 0.6005 | S1_role: 0.5957 | +0.0134 | 98 sides; pooled player records | Association, not lineup identity accuracy |
-|  | Predict actual five-player combinations | Actual lineup identity coverage ↑ | S0: 28.72% | S2_role: 28.32% | S1_role: 27.58% | -0.40 pp | 98 matched sides / 49 trades | Actual minutes on simulated identities; coverage worsens |
-|  | Predict actual five-player combinations | Exact four-teammate replacement coverage ↑ | S0: 5.11% | S2_role: 4.64% | S1_role: 3.98% | -0.47 pp | 98 matched sides / 49 trades | Coverage worsens; exact-core restricts original affected identities |
-|  | Distribution of exposure across lineup identities | Lineup total-variation distance ↓ (0-1) | S0: 0.85831 | S2_role: 0.86015 | S1_role: 0.86358 | -0.21% | 98 matched sides / 49 trades | Half the summed absolute lineup-share difference; worsens |
-|  | Total allocation: earlier validation | Total allocation error ↓ (sum absolute MPG errors) | S0: 137.4923 | S2_role: 135.8608 | S1_role: 138.6951 | +1.19% | 50 matched sides | S1 worsens 2.09% vs preferred; fails 2% loss limit |
-|  | Total allocation: chronological test | Total allocation error ↓ (sum absolute MPG errors) | S0: 143.4788 | S2_role: 139.2840 | S1_role: 139.7303 | +2.92% | 36 matched sides | S1 worsens vs preferred; only 4 components |
-| **Model 2: Lineup composition prediction** | Mean player three-point attempts/36 | `mean_fg3a36` MAE ↓ (3PA/36) | S0: 0.27036 | S2_role: 0.25435 | S1_role: 0.24605 | +5.92% | 59 matched sides; >=90% coverage | No-change MAE: 0.26802 |
-|  | Attempt-weighted pooled three-point accuracy | `lineup_three_point_pct` MAE ↓ (pp) | S0: 0.69326 | S2_role: 0.69115 | S1_role: 0.69899 | +0.30% | 59 matched sides; >=90% coverage | No-change MAE: 0.79253 |
-|  | Pooled points / pooled true-shooting denominator | `lineup_ts` MAE ↓ (pp) | S0: 0.66757 | S2_role: 0.66055 | S1_role: 0.67694 | +1.05% | 59 matched sides; >=90% coverage | No-change MAE: 0.74111 |
-|  | Mean player assists/36 | `mean_ast36` MAE ↓ (assists/36) | S0: 0.21608 | S2_role: 0.20359 | S1_role: 0.19169 | +5.78% | 59 matched sides; >=90% coverage | No-change MAE: 0.22433 |
-|  | Mean player turnovers/36 | `mean_tov36` MAE ↓ (turnovers/36) | S0: 0.08107 | S2_role: 0.07625 | S1_role: 0.07576 | +5.94% | 59 matched sides; >=90% coverage | No-change MAE: 0.09099 |
-|  | Mean player offensive rebounds/36 | `mean_oreb36` MAE ↓ (rebounds/36) | S0: 0.12017 | S2_role: 0.11646 | S1_role: 0.11627 | +3.08% | 59 matched sides; >=90% coverage | No-change MAE: 0.11420; S2 worse than no change |
-|  | Mean player defensive rebounds/36 | `mean_dreb36` MAE ↓ (rebounds/36) | S0: 0.18583 | S2_role: 0.18095 | S1_role: 0.18344 | +2.62% | 59 matched sides; >=90% coverage | No-change MAE: 0.19641 |
-|  | sum(PTS36 squared) / squared sum(PTS36) | `scoring_hhi` MAE ↓ (HHI, unitless) | S0: 0.002249 | S2_role: 0.002131 | S1_role: 0.002180 | +5.24% | 59 matched sides; >=90% coverage | No-change MAE: 0.002273 |
-|  | Lowest player 3PA/FGA among five players | `THREE_PAR_rank1` MAE ↓ (pp) | S0: 3.06633 | S2_role: 2.86160 | S1_role: 2.80448 | +6.68% | 59 matched sides; >=90% coverage | No-change MAE: 2.98928 |
-|  | Highest player 3PA/FGA among five players | `THREE_PAR_rank5` MAE ↓ (pp) | S0: 2.56414 | S2_role: 2.34604 | S1_role: 2.20607 | +8.51% | 59 matched sides; >=90% coverage | No-change MAE: 2.96281 |
-|  | Lowest player assists/36 among five players | `ast36_rank1` MAE ↓ (assists/36) | S0: 0.15125 | S2_role: 0.13834 | S1_role: 0.12610 | +8.54% | 59 matched sides; >=90% coverage | No-change MAE: 0.15104 |
-|  | Highest player assists/36 among five players | `ast36_rank5` MAE ↓ (assists/36) | S0: 0.48856 | S2_role: 0.47006 | S1_role: 0.46457 | +3.79% | 59 matched sides; >=90% coverage | No-change MAE: 0.53093 |
-|  | Mean player BPM (separate sparse comparison) | `mean_BPM` MAE ↓ (BPM points) | S0: 0.39317 | S2_role: 0.39188 | S1_role: 0.39151 | +0.33% | 3 matched sides; >=90% coverage | No-change MAE: 0.65759; too sparse to generalize |
-| **Separate team forecasting reference** | Next-20-game adjusted team NetRtg | MAE (lower) (NetRtg points) | Persistence: 3.3154 | B2: 2.5337 | Not applicable | +23.58% | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-|  | Next-20-game adjusted team NetRtg | RMSE (lower) (NetRtg points) | Persistence: 4.1158 | B2: 3.0582 | Not applicable | +25.70% | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-|  | Next-20-game adjusted team NetRtg | R2 (higher) | Persistence: 0.3914 | B2: 0.6640 | Not applicable | +0.2726 R-squared | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-|  | Next-20-game raw team NetRtg | MAE (lower) (NetRtg points) | Persistence: 3.9953 | B2: 2.9838 | Not applicable | +25.32% | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-|  | Next-20-game raw team NetRtg | RMSE (lower) (NetRtg points) | Persistence: 4.7397 | B2: 3.4569 | Not applicable | +27.07% | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-|  | Next-20-game raw team NetRtg | R2 (higher) | Persistence: 0.2826 | B2: 0.6184 | Not applicable | +0.3358 R-squared | 103 training / 27 test windows | Supplementary stable-window research; not a trade score |
-
-**Interpretation.** M0 has a modest positive historical association: favorable assessments outperform unconditional and nonfavorable averages, but the uncertainty intervals include no advantage. The weaker chronological results do not establish reliable future or causal trade improvement. `S2_role` substantially reduces incoming-player MAE/RMSE versus `S0` (29.8%/30.7%); overall allocation improvements are modest (1.95% total error, 2.06% mean player MAE), while retained-player error and exact lineup coverage worsen slightly. All 12 primary composition errors fall versus `S0`, but offensive-rebounding error remains worse than predicting no change.
-
-`S1_role` improves incoming-player errors further, but its earlier-validation MAE gain over `S2_role` is only 2.2%, below the frozen 5% adoption gate, and its earlier total allocation error worsens 2.09%, exceeding the 2% loss limit. It also worsens retained-player accuracy and lineup identity coverage. Therefore **retain `S2_role`; keep `S1_role` optional**. The incoming-player gain's full-cohort paired interval includes zero. No side in the common cohort required a material target constraint or fallback; the maximum target/achieved discrepancy is numerical precision (2.14e-14 MPG), so historical material-constraint behavior is unverified.
-
-B2 is a separately selected fixed-ridge team-history forecast (recent, season-to-date and trajectory information), evaluated on recorded-stable windows: 103 training and 27 test observations. Its 22 nominal test components collapse to only three broader shared-game components; broader shared-game and season intervals were withheld, while conditional component intervals remain in the notebook. It is **not part of M0 or a causal trade-impact predictor**, and selecting windows with no recorded personnel moves does not establish transport to trade teams. Nonrandom transactions, shared games, other roster changes, source vintages and repeated examination mean none of these results provides independent prospective or causal validation.
-
-**Evidence and recoverability.** Values are read from the saved corrected screening, simulator and team-forecast records in [the historical evaluation notebook](historical_trade_evaluation.ipynb), cross-checked against the prior final simulator output and [research summary](research_summary.md). The alternative's mean player-allocation MAE, **7.0949 MPG**, is recovered from its saved four-decimal display; greater precision is unavailable. No requested point estimate is missing. Chronological uncertainty intervals and independent prospective/causal validation remain unavailable; no new intervals or experiments were calculated.
-
-![Retained prediction diagnostics: signed errors and observed outcomes](assets/figures/predictions.png)
-
-
-## Interfaces, data and regeneration
-
-`generate_trades(team,outgoing_player=None,top_n=20)` returns candidates/search_counts; None=all. `team_needs` returns a DataFrame;`player_profile` dictionary. `assess_trade` returns reciprocal sides, category comparisons, reasons, warnings and optional preferred lineups. Simulator supportsS0/fixed_rotation, S2_role/preferred, S1_role; legacyS1/S2 remain research. Omitting a method preserves S0.
-
-Named outputs includeoriginal_minutes, simulated_minutes, rotation_allocation_changes, before_lineups, after_lineups, profiles, attributes, missingness, target/achieved values andactual fallback method. No fitted artifact is required. Unknown/ambiguous IDs, same-team/duplicate-player pairs, invalid limits/methods raise ValueError.
-
-Unsupported dates/history useSnapshotUnavailable; missing files raise actionable FileNotFoundError. Manual assignments do not verify contracts; generation uses conservative observed rosters.
-
-Dependencies:Python 3.10+, NumPy, pandas, pyreadr, pyarrow; SciPy for retained adjustment/scouting. Documentation:Matplotlib, IPython, nbformat, tabulate; research fitting:scikit-learn only. Existing paths:`data collection/datasets/` game/player-team/mapping/trade CSVs;`data collection/NBA_Player_Movement.json`;`.nba_preprocessing_cache/sources/` player_profiles, player_impact, bref_advanced, schedule RDSs;`preprocessing/sources/` lineup/auxiliaryparquets. Roots resolve from an explicit root or package ancestors, not personal Windows paths. No missing source is collected automatically.
-
-Measured:cold initialization 9.48s, all favorable team generation 120.99s, warm preferred two-side simulation 2.14s. These are observations, not guarantees. Reuse engine/engine.at(date) shared data. Regenerate 10 figures/tables:`python nba_trade_recommender/build_documentation.py` from any working directory using an absolute scriptpath; several minutes of relevant deterministic validation, no fitted experiments. Unit tests:`python -m unittest discover -s nba_trade_recommender/tests -v`; NBA_INTEGRATION=1 enables cached historical tests. Production never executes the research notebook or documentation builder.
-
-Limitations:small/nonrandom samples, shared outcomes, repeated examination, injuries, other transactions/coaching, publication vintages and incomplete contractual rosters. Personnel composition does not forecast realized shooting, NetRtg or chemistry. No financial/CBA legality, frontend, APIserver, multi-player final product, new fitted model or parameter search. Production-quality implementation is distinct from predictive validation. Detailed history remains in research_summary.md and the preserved notebook. Final workflow:team -> ranked pairs -> reciprocal explanation -> rotation scenarios -> coverage-aware interpretation.
-
-
-## Additional worked checks
-
-These three actual recorded historical exchanges demonstrate different M0 gate outcomes; they are explanatory examples, not newly selected models.
-
-| case                        | date       |    team_id | outgoing        | incoming      |   BPM_difference |   alignment |
-|:----------------------------|:-----------|-----------:|:----------------|:--------------|-----------------:|------------:|
-| Both gates pass             | 2010-12-18 | 1610612764 | Gilbert Arenas  | Rashard Lewis |            0.100 |       0.600 |
-| Needs passes; quality fails | 2011-02-23 | 1610612740 | Marcus Thornton | Carl Landry   |           -0.100 |       0.333 |
-| Quality passes; needs fails | 2011-02-24 | 1610612756 | Goran Dragic    | Aaron Brooks  |            0.600 |       0.000 |
-
-### Errors in basketball units
-
-Illustrative MAE example (not historical):
-
-| Player | Actual MPG | Predicted MPG | Absolute error |
-|---|---:|---:|---:|
-| A |30|26|4|
-| B |20|24|4|
-| C |10|12|2|
-
-Mean absolute error=(4+4+2)/3=3.33 MPG. RMSE weights large misses:errors[2, 2, 2] and[0, 0, 6] both have MAE2 but RMSE2 versus 3.464. A prediction of25 for a zero-appearance player contributes 25 MPG error. PMM is observed plus/minus divided by player minutes, not a possession-based on/off estimate.
-
-![Clearly hypothetical same-minute, different-lineup example](assets/figures/lineup_identity.png)
-
-In both illustrative rotations A and B play 48 minutes, C-H each 24. All lineups differ. This explains why accurate player totals alone cannot guarantee accurate five-player identities.
-
-### Developer integration
-
-Production entrypoints are trade_assessment.py and lineup_simulator.py. Shared production helpers are root_path/read_rds/validated_lineup_source inpreprocessing/core.py and load_logs/player_information/box_skill_rates/annual_box_skill_rates/team_performance_benchmarks/frozen_individual_rule/lineup_attributes inpreprocessing/trades.py. Other helpers and experimental interfaces remain for research compatibility; they are not used to choose the default score or preferred method.
-
-Structured dictionaries contain pandas tables and timestamps:use DataFrame.to_dict(orient="records") and Timestamp.isoformat() at a frontend boundary. No server or custom serialization framework is included.
-
-
-### Project map
-
-```text
-trade_assessment.py              M0 snapshots, explanation and generation
-lineup_simulator.py              standalone rotation/composition scenarios
-preprocessing/core.py           cache paths and validated lineup extraction
-preprocessing/trades.py         frozen statistics plus retained research helpers
-build_documentation.py          reproducible figures and numerical README
-tests/test_backends.py          arithmetic and cached historical regression
-assets/figures/                 ten generated PNG figures
-historical_trade_evaluation.ipynb / research_summary.md  preserved research
-```
+Validation is observational rather than causal. Injuries, coaching, other transactions and schedules affect outcomes, and overlapping team windows and paired trade sides are dependent. Ranking associations are weak and p-values are nominal. Elo retains fixed home advantage, imperfect probability calibration, regular-season-only history and a transaction-date update within the rating-change path for 48 sides. Marginal minutes do not establish feasible five-player configurations, contracts or CBA legality. The models are interpretable basketball screening/ranking tools, not guarantees of beneficial trades.
 
 ## Publication and local data
 
-**Public release is blocked pending data-rights, history/privacy and software-license review.** No software license has been applied: the contributors must confirm ownership/authority and choose a license. Package licenses do not license this project's code or upstream sports data.
-
-Install the production dependencies from the repository root with `python -m pip install -r requirements.txt`. For retained research notebooks and documentation, additionally use `python -m pip install -r requirements-research.txt`. Pins record the tested local environment; a clean isolated installation and other platforms have not been verified. Run tests with `python -B -m unittest discover -s nba_trade_recommender/tests -v`; set `NBA_INTEGRATION=1` to include cached-data integration checks.
-
-**Data is not included in the publication candidate.** Keep the following paths locally, relative to the repository root:
+Production code is Python. Install `requirements.txt`; optional figure/table dependencies are in `requirements-research.txt`. Run `python -B -m unittest discover -s nba_trade_recommender/tests -v`; set `NBA_INTEGRATION=1` for cached-data integration checks. External inputs are intentionally excluded from Git. Relative to the configured data root, retain:
 
 ```text
 data collection/datasets/
   nba_player_games_2010_2026.csv
   nba_team_games_2010_2026.csv
-  nba_player_stints_2010_2026.csv
   nba_player_team_seasons_2010_2026.csv
   nba_traded_players_2016_2026.csv
   nba_additional_verified_one_for_one_trades.csv
 data collection/NBA_Player_Movement.json
 .nba_preprocessing_cache/sources/
   players/ teams/ schedule/ player_profiles/ player_impact/ bref_advanced/
-nba_trade_recommender/preprocessing/sources/
-  lineup_stats_regular_2017.parquet ... lineup_stats_regular_2026.parquet
-  leaguehustlestatsplayer_regular-season_totals_2016.parquet ... 2025.parquet
 ```
 
-Acquire NBA game, roster and movement inputs from authorized NBA/SportsDataverse sources and prior-season advanced statistics from Basketball Reference subject to their terms. The existing `data collection/load_base_data_final.R` documents the loaders and output schemas; after obtaining permission and the movement snapshot, `source("data collection/load_base_data_final.R", encoding="UTF-8")` rebuilds its five core CSVs and RDS caches. It does **not** reconstruct the manually verified additional trade registry or the validated lineup/hustle Parquet snapshots.
+The retained compatibility simulator and its integration tests use validated lineup Parquet inputs under `nba_trade_recommender/preprocessing/sources/`; the shared profile loader can read optional hustle snapshots there. Model 2 requires no five-man lineup data. Other collection inputs, outputs and caches are retained for the existing data-collection workflow. Obtain required inputs through authorized NBA/SportsDataverse and Basketball Reference sources subject to their terms. The retained [collection script](../data%20collection/load_base_data_final.R) documents core schemas and loaders. It does not reconstruct the manually verified additional registry or the exact validated Parquet snapshot. There is no verified one-command public replacement for the complete snapshot. Missing data is reported explicitly; production does not download it.
 
-Those exact inputs require an authorized provider or the existing local project snapshot. There is no verified public, one-command replacement for the complete historical snapshot. Production never silently downloads missing inputs.
-
-A code-only clone cannot execute data-dependent examples or reproduce all findings until these inputs are supplied; saved aggregate validation outputs remain available for review.
-
-Redistribution review: [SportsDataverse's NBA data repository license](https://github.com/sportsdataverse/hoopR-nba-data/blob/main/LICENSE.md) describes CC BY 4.0 for that repository, but the exact provenance/license of each cached NBA Stats, lineup, impact and movement snapshot has not been established. [NBA terms](https://www.nba.com/termsofuse) and [Sports Reference data-use rules](https://www.sports-reference.com/data_use.html) must be reviewed for the intended use. Public accessibility and hoopR's software license do not establish dataset redistribution rights. Mixed-source CSVs, raw movement records, RDS/Parquet caches and curated transaction extracts are therefore withheld pending permission, including derivatives containing prior-season BPM.
-
-Publication clearance for embedded research tables/figures is also not yet established. Installed metadata identifies `pyreadr==0.5.9` as AGPL-3.0-or-later. Its compatibility and obligations must be reviewed before selecting this project's license or distribution approach.
-
-Dependency licensing/notice obligations require a final review for the chosen distribution form; no dependency code is vendored here.
-
-History remains a blocker: previously committed source datasets/model artifacts and personal Git author metadata are still present locally. Ignoring and untracking files does not erase earlier commits or Git LFS objects. Use a separately reviewed clean publication history or an explicitly authorized history cleanup before any push. No history was rewritten and no remote publication was performed during this audit.
-
-The historical data cutoff is **April 12, 2026**. Basketball favorability is a preliminary heuristic; it does not establish practical trade feasibility. The simulator describes personnel/rotation scenarios. Neither assesses causal trade effects, financial feasibility, contracts or CBA legality.
-
-Publication audit: all seven existing unit/integration tests passed under Python 3.10.9; the documented team-input Quick Start passed in a separate process. The global Anaconda environment fails `pip check` due to unrelated missing/conflicting packages, so isolated installation remains NOT VERIFIED. The current publication candidate is about 21.8 MB; its approximately 20 MB research notebook may be slow to render.
-
-The local Git store is about 324 MB and contains a 152,299,247-byte historical blob, plus personal author/path references. These historical objects are not made safe by the current exclusions. Do not push this history as-is.
-
-No remote changes were made.
-Fresh deterministic replay reproduced the final 98-side allocation accuracy records. The composition verification stopped on attribute ordering before numerical comparison; full fresh composition reproduction remains NOT VERIFIED. The consolidated table matches retained outputs. No model behavior was changed to address that verification failure.
+A code-only checkout therefore cannot execute data-dependent examples without the authorized local snapshot. Raw data, mixed-source CSVs, curated transaction extracts and restricted caches must remain excluded until redistribution rights are resolved. Public accessibility and a loader's software license do not establish permission to redistribute its inputs or derivatives, including embedded player tables and figures. Review [NBA terms](https://www.nba.com/termsofuse), [Sports Reference data-use rules](https://www.sports-reference.com/data_use.html) and source-specific terms before publication. No software license has been selected; contributor authority, dependency notices and the installed `pyreadr` package's AGPL obligations require review before distribution. Retain a separately reviewed publication history; ignoring files does not remove previously committed data or private metadata.
