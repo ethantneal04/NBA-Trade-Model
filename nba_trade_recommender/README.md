@@ -262,6 +262,74 @@ Combined ranking validation, using descending predicted quality change and avera
 
 The mandatory combined gate increases precision but reduces recall and F1. On the scorable sample it raises precision from 65.7% for Model 1 to 73.1%, while recall falls from 62.2% to 51.4% and F1 falls from 0.639 to 0.603. Model 2 alone has nearly identical precision (72.7%) and higher recall/F1. Across all 99 sides, the combined gate captures 19 improvements versus 32 for Model 1. **Production therefore keeps Model 1 as the recommendation engine and Model 2 as the scorer/ranker; negative predicted changes are not automatically discarded.**
 
+## Case Study: Evaluating Analyst-Proposed NBA Trades
+
+Externally proposed hypothetical trades demonstrate how the system can complement conventional basketball analysis. Model 1 screens player quality and team needs; Model 2 independently assesses the projected rotation quality of both trade sides, including exchanges that Model 1 does not recommend. These examples use the finalized **85% BPM coverage requirement for both rotations**.
+
+### Selected trade assessments
+
+The table is ordered by Model 2 quality change. All ten sides meet production coverage. The first batch uses an April 13, 2026 snapshot with games through April 12; the additional proposals use their stated dates and strictly preceding information. All player BPM inputs come from the preceding completed season. Assessment dates are calculation snapshots, not verified article publication dates.
+
+| Team | Outgoing player | Incoming player | Assessment date | Model 1 recommends | Model 2 quality change | Analyst expects improvement |
+|---|---|---|---|---|---:|---|
+| PHI | Paul George | Kawhi Leonard | 2026-04-13 | No | +0.6071 | Yes |
+| ATL | Corey Kispert | Robert Williams III | 2026-02-04 | Yes | +0.3670 | Yes |
+| BOS | Jaylen Brown | Kawhi Leonard | 2026-04-13 | No | +0.3555 | Yes |
+| GSW | Buddy Hield | Robert Williams III | 2026-02-04 | Yes | +0.2297 | Not specified |
+| LAL | Rui Hachimura | Lu Dort | 2026-01-23 | Yes | +0.1343 | Not specified |
+| LAL | Jarred Vanderbilt | Klay Thompson | 2026-04-13 | No | +0.0708 | Yes |
+| LAL | LeBron James | Jimmy Butler | 2025-12-29 | Yes | +0.0207 | Not specified |
+| ATL | Luke Kennard | Robert Williams III | 2026-02-04 | Yes | -0.0224 | Yes |
+| POR | Shaedon Sharpe | P.J. Washington | 2026-04-13 | No | -0.0547 | Yes |
+| ATL | Kristaps Porzingis | Nic Claxton | 2026-01-13 | No | -0.1960 | Yes |
+
+![Selected analyst-proposed trade sides, ordered by projected rotation quality change; asterisks mark analyst-expected beneficiaries](assets/figures/analyst_trade_case_study.png)
+
+Quality changes are **minutes-weighted BPM index changes**, not predicted Elo or net-rating gains. An asterisk in the chart identifies a stated analyst beneficiary, including cases where Model 2 does not predict improvement.
+
+Attributions supplied with the proposals identify Zach Lowe and Ricky O'Donnell for George-Leonard, Ricky O'Donnell for Brown-Leonard, Pijus Sapetka for Vanderbilt-Thompson, and Austin Veazey for Sharpe-Washington. Article links were not supplied or independently verified, so these are supplied attributions rather than verified source citations. Authors were not identified for the other selected proposals.
+
+**Affiliation matters:** on February 4, Hield was still with GSW; the cached transaction date for his move to ATL is February 5. The GSW Hield-Williams row therefore assesses the recorded POR-GSW affiliations, not the original Atlanta-specific proposal, and is excluded from ATL analyst-agreement counts. Kispert was already with ATL, and Kennard remained with ATL on February 4 before his February 5 move to LAL.
+
+### Agreement and additional perspectives
+
+Model 2 agrees with four explicitly stated beneficiaries: **Philadelphia acquiring Leonard for George, Boston acquiring Leonard for Brown, Atlanta acquiring Williams for Kispert, and the Lakers acquiring Thompson for Vanderbilt**. These cases demonstrate agreement on the direction of the quality score, not evidence that the trade would cause improvement.
+
+The **Kispert-Williams exchange** is the clearest shared assessment: Model 1 recommends ATL's side because incoming prior-season BPM is 6.7 points higher and needs alignment is +1.0; Model 2 projects a +0.3670 rotation-quality change. Both models and the stated analyst expectation favor ATL.
+
+For **Dort-Hachimura**, the analyst highlighted OKC, while both models identify potential benefits for LAL. Model 1 recommends the Lakers' side and Model 2 projects +0.1343. Evaluating both sides can reveal benefits beyond the analyst's highlighted team; an unlisted beneficiary does not establish analyst disagreement.
+
+### Why the two models can differ
+
+Atlanta's alternatives illustrate how the outgoing player and resulting minutes adjustments matter even when the incoming player is identical.
+
+| ATL outgoing player | Model 1 recommends | Model 2 quality change |
+|---|---|---:|
+| Corey Kispert | Yes | +0.3670 |
+| Luke Kennard | Yes | -0.0224 |
+
+Model 1 evaluates individual player quality relative to the outgoing player and alignment with team needs. Model 2 evaluates the broader projected rotation after assigning incoming historical MPG and redistributing teammates' minutes. Both ATL alternatives pass Model 1, but replacing Kennard produces a small negative Model 2 change. That small difference is not a confidently predicted deterioration; no uncertainty interval accompanies these simulations. The models retain their separate screening and scoring responsibilities.
+
+### Overall analyst comparison
+
+The aggregate below includes **all 17 proposals and both sides of each exchange**, not just the selected examples. Both agreement rates use the same nine scorable, affiliation-consistent analyst-expected beneficiary sides at 85% coverage.
+
+| Metric | Result |
+|---|---:|
+| Hypothetical trades | 17 |
+| Total trade sides | 34 |
+| Scorable Model 2 trade sides | 22 |
+| Model 2 evaluation coverage | 64.7% |
+| Scorable analyst-expected beneficiaries | 9 |
+| Model 1 analyst agreement | 3/9 (33.3%) |
+| Model 2 analyst agreement | 4/9 (44.4%) |
+
+These are **analyst-agreement statistics, not historical predictive validation** or evidence that either model outperforms professional analysts. The selected cases illustrate agreement, differing assessments and additional favorable sides; they are not a representative validation sample.
+
+Only a small number of expectations are comparable. Missing rotation BPM excludes 12 sides, and affiliation mismatches prevent assessing some named beneficiaries. The two batches use different assessment dates, and recent availability can materially alter projected minutes. The Kispert, Kennard and Hield proposals are alternatives from the same source, not independent endorsements; unspecified beneficiaries are excluded from agreement counts.
+
+Used as quantitative decision support, the system makes hypothetical exchanges easier to examine consistently: it assesses both teams, incorporates team-specific needs, simulates rotation changes and compares alternative candidates. Its role is to complement basketball judgment, with the historical-validation limitations and trade-feasibility exclusions described elsewhere in this README.
+
 ## Usage
 
 Run from the repository root with the local data configured below. Install `requirements.txt`; optional figure/table tools are in `requirements-research.txt`. Importing either model does not load data or run validation.
