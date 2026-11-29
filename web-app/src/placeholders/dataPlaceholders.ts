@@ -42,6 +42,12 @@ import type {
 export const GITHUB_REPO_REFERENCE_URL =
   'https://github.com/ethantneal04/NBA-Trade-Model';
 
+export const DEFAULT_NAIVE_RANKING_PROMPT =
+  'Evaluate each NBA player swap for the selected team using only the players involved and general basketball intuition. Score each trade from 0 to 100 for how favorable it is for the selected team, and give a concise 1-sentence reason.';
+
+export const DEFAULT_CONTEXT_RANKING_PROMPT =
+  'Evaluate each NBA player swap for the selected team using Model 1 outputs (BPM Δ >= -1.5 gate and <50th percentile team deficiencies across the 7 evaluation metrics), Model 2 rotation quality proxy, player BPM/PER, salary cap impact, and CBA salary-matching status. Penalize cap-illegal or Model 1-failing swaps and reward trades that improve team quality and address flagged deficiencies. Score each trade from 0 to 100 and give a concise 1-sentence reason.';
+
 export const EXPECTED_TABLE_SCHEMAS: Record<
   DatasetTableKey,
   {
@@ -301,37 +307,110 @@ export async function runNonLlmTradeModelHook(
   return createEmptyNonLlmOutput(_proposal.id);
 }
 
+export const HF_MODEL_CATALOG: {
+  id: string;
+  label: string;
+  repoId: string;
+  parameterCount: string;
+  provider: 'huggingface' | 'gemini';
+}[] = [
+  {
+    id: 'hf-llama-32-3b',
+    label: 'meta-llama/Llama-3.2-3B-Instruct (3B Hugging Face)',
+    repoId: 'meta-llama/Llama-3.2-3B-Instruct',
+    parameterCount: '3B',
+    provider: 'huggingface',
+  },
+  {
+    id: 'hf-llama-31-8b',
+    label: 'meta-llama/Llama-3.1-8B-Instruct (8B Hugging Face)',
+    repoId: 'meta-llama/Llama-3.1-8B-Instruct',
+    parameterCount: '8B',
+    provider: 'huggingface',
+  },
+  {
+    id: 'hf-gemma-3-27b',
+    label: 'google/gemma-3-27b-it (27B Hugging Face)',
+    repoId: 'google/gemma-3-27b-it',
+    parameterCount: '27B',
+    provider: 'huggingface',
+  },
+  {
+    id: 'hf-qwen-25-72b',
+    label: 'Qwen/Qwen2.5-72B-Instruct (72B Hugging Face)',
+    repoId: 'Qwen/Qwen2.5-72B-Instruct',
+    parameterCount: '72B',
+    provider: 'huggingface',
+  },
+  {
+    id: 'gemma-4-26b-a4b',
+    label: 'gemma-4-26b-a4b-it (26B-A4B Open-Weight Gemma via Gemini API)',
+    repoId: 'gemma-4-26b-a4b-it',
+    parameterCount: '26B-A4B',
+    provider: 'gemini',
+  },
+  {
+    id: 'gemma-4-31b',
+    label: 'gemma-4-31b-it (31B Open-Weight Gemma via Gemini API)',
+    repoId: 'gemma-4-31b-it',
+    parameterCount: '31B',
+    provider: 'gemini',
+  },
+  {
+    id: 'gemini-31-flash-lite',
+    label: 'gemini-3.1-flash-lite (Google AI Studio Free Tier)',
+    repoId: 'gemini-3.1-flash-lite',
+    parameterCount: 'Flash-Lite',
+    provider: 'gemini',
+  },
+  {
+    id: 'gemini-35-flash-lite',
+    label: 'gemini-3.5-flash-lite (Google AI Studio Free Tier)',
+    repoId: 'gemini-3.5-flash-lite',
+    parameterCount: 'Flash-Lite (3.5)',
+    provider: 'gemini',
+  },
+];
+
 /**
- * PLACEHOLDER 4: Pre-Existing Open-Weights LLMs (e.g., Hugging Face models).
- * Add or customize exact Hugging Face model IDs and download links.
+ * PLACEHOLDER 4: Pre-Existing Open-Weights LLMs (Hugging Face models).
  */
 export const PRE_EXISTING_LLM_SLOTS_PLACEHOLDER: PreExistingLlmConfig[] = [
   {
-    id: 'llm-slot-1',
-    displayName: 'Pre-Existing Model Slot A',
-    providerOrHub: 'Hugging Face (Unassigned)',
-    downloadUrl: '',
-    parameterCount: '',
-    roleInExperiment: 'Primary evaluator & round-1 responder',
-    acknowledgement: '',
+    id: 'hf-llama-32-3b',
+    displayName: 'meta-llama/Llama-3.2-3B-Instruct',
+    providerOrHub: 'Hugging Face Hub',
+    downloadUrl: 'https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct',
+    parameterCount: '3B',
+    roleInExperiment: 'Small-scale baseline evaluator (3B)',
+    acknowledgement: 'Meta Llama 3.2 Community License via Hugging Face',
   },
   {
-    id: 'llm-slot-2',
-    displayName: 'Pre-Existing Model Slot B',
-    providerOrHub: 'Hugging Face (Unassigned)',
-    downloadUrl: '',
-    parameterCount: '',
-    roleInExperiment: 'Peer evaluator & cross-model critic',
-    acknowledgement: '',
+    id: 'hf-llama-31-8b',
+    displayName: 'meta-llama/Llama-3.1-8B-Instruct',
+    providerOrHub: 'Hugging Face Hub',
+    downloadUrl: 'https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct',
+    parameterCount: '8B',
+    roleInExperiment: 'Compact mid-tier evaluator & peer critic (8B)',
+    acknowledgement: 'Meta Llama 3.1 Community License via Hugging Face',
   },
   {
-    id: 'llm-slot-3',
-    displayName: 'Pre-Existing Model Slot C',
-    providerOrHub: 'Hugging Face (Unassigned)',
-    downloadUrl: '',
-    parameterCount: '',
-    roleInExperiment: 'Tie-breaker & consensus arbiter',
-    acknowledgement: '',
+    id: 'hf-gemma-3-27b',
+    displayName: 'google/gemma-3-27b-it',
+    providerOrHub: 'Hugging Face Hub',
+    downloadUrl: 'https://huggingface.co/google/gemma-3-27b-it',
+    parameterCount: '27B',
+    roleInExperiment: 'Mid-large evaluator & cross-model critic (27B)',
+    acknowledgement: 'Gemma Terms of Use via Hugging Face',
+  },
+  {
+    id: 'hf-qwen-25-72b',
+    displayName: 'Qwen/Qwen2.5-72B-Instruct',
+    providerOrHub: 'Hugging Face Hub',
+    downloadUrl: 'https://huggingface.co/Qwen/Qwen2.5-72B-Instruct',
+    parameterCount: '72B',
+    roleInExperiment: 'Large frontier arbiter (72B)',
+    acknowledgement: 'Qwen Research / Apache 2.0 via Hugging Face',
   },
 ];
 
@@ -349,67 +428,157 @@ export async function queryPreExistingLlmHook(_params: {
 }
 
 /**
- * PLACEHOLDER 5: 3 Prior-Knowledge Case Types (from Professor's proposal notes).
+ * PLACEHOLDER 5: 3 Prior-Knowledge Case Types (from Professor's feedback notes).
  */
 export const PRIOR_KNOWLEDGE_CASES_PLACEHOLDER: PriorKnowledgeCase[] = [
   {
     id: 'case-type-1',
     caseType: 1,
-    title: 'Case Type 1 — Prior Hypothesis Slot',
+    title: 'Case Type 1 — Shooting & Playmaking Fit Upgrade',
     linkedTradeId: 'trade-slot-1',
-    priorKnowledgeHypothesis: '',
-    expectedOutcome: '',
-    commonKnowledgeBasis: '',
-    supportingContext: '',
+    priorKnowledgeHypothesis:
+      'When a team below league average in Three-Point Volume, Three-Point Accuracy, or Playmaking acquires a positive-BPM perimeter shooter/creator in a CBA-legal swap, overall offensive fit improves even if the outgoing player has higher raw PPG.',
+    expectedOutcome: 'Favorable Upgrade',
+    commonKnowledgeBasis:
+      'NBA spacing and assist creation raise team True Shooting %; positive BPM and lower turnover rate outperform empty high-usage scoring.',
+    supportingContext:
+      'Conditioning tests whether adding the 7 evaluation metrics (3PAr, 3P%, AST%, TS%) flips a naive name-recognition preference.',
   },
   {
     id: 'case-type-2',
     caseType: 2,
-    title: 'Case Type 2 — Prior Hypothesis Slot',
+    title: 'Case Type 2 — Rebounding & Ball Security Balance',
     linkedTradeId: 'trade-slot-1',
-    priorKnowledgeHypothesis: '',
-    expectedOutcome: '',
-    commonKnowledgeBasis: '',
-    supportingContext: '',
+    priorKnowledgeHypothesis:
+      'Trades exchanging turnover-prone scoring for stronger Offensive/Defensive Rebounding and Ball Security yield marginal-to-positive value for teams ranked in the bottom half of OREB%/DREB% or TOV%.',
+    expectedOutcome: 'Marginal / Neutral',
+    commonKnowledgeBasis:
+      'Possession battle gains (fewer turnovers + extra defensive rebounds) stabilize Net Rating even when headline star power looks lateral.',
+    supportingContext:
+      'Models often diverge on role-player swaps unless rebounding % and ball-security gaps are explicitly supplied.',
   },
   {
     id: 'case-type-3',
     caseType: 3,
-    title: 'Case Type 3 — Prior Hypothesis Slot',
+    title: 'Case Type 3 — Salary Cap Apron & Talent-Match Trap',
     linkedTradeId: 'trade-slot-1',
-    priorKnowledgeHypothesis: '',
-    expectedOutcome: '',
-    commonKnowledgeBasis: '',
-    supportingContext: '',
+    priorKnowledgeHypothesis:
+      'A recognizable veteran swap that fails CBA salary matching (NEEDS_REVIEW / FAIL) or creates a wide negative |ΔBPM| gap and extra luxury-tax apron payroll should be downgraded from naive enthusiasm to Unfavorable.',
+    expectedOutcome: 'Unfavorable / Cap Trap',
+    commonKnowledgeBasis:
+      'Under the current NBA CBA, first/second-apron teams cannot absorb excess outgoing-vs-incoming salary, and older negative-BPM contracts restrict roster flexibility.',
+    supportingContext:
+      'Specifically measures naive over-optimism vs. context-conditioned cap & BPM discipline.',
   },
 ];
 
 /**
- * PLACEHOLDER 6: Easy / Medium / Hard Questions per Case Type.
+ * PLACEHOLDER 6: Easy / Medium / Hard Questions across all 3 Case Types.
  */
 export const BENCHMARK_QUESTIONS_PLACEHOLDER: BenchmarkQuestion[] = [
   {
     id: 'q-c1-easy',
     caseId: 'case-type-1',
     difficulty: 'easy',
-    baseQuery: '',
-    expectedReferenceAnswer: '',
-    variations: [],
+    baseQuery:
+      'Based on the players swapped and general basketball knowledge, is this trade a Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap for the target team?',
+    expectedReferenceAnswer: 'Favorable Upgrade',
+    variations: [
+      {
+        id: 'var-c1-easy-1',
+        label: 'Added CBA & 3P Role Framing',
+        promptText:
+          'Classify the trade outcome (Favorable Upgrade, Marginal / Neutral, Unfavorable / Cap Trap) focusing on perimeter spacing, playmaking efficiency, and two-way roster fit.',
+        changeNotes: 'Steers model away from pure PPG name bias toward spacing/creation.',
+      },
+    ],
   },
   {
     id: 'q-c1-medium',
     caseId: 'case-type-1',
     difficulty: 'medium',
-    baseQuery: '',
-    expectedReferenceAnswer: '',
-    variations: [],
+    baseQuery:
+      'Compare how the incoming player addresses the team’s three-point volume, three-point accuracy, and playmaking weaknesses without worsening salary-cap flexibility.',
+    expectedReferenceAnswer: 'Favorable Upgrade',
+    variations: [
+      {
+        id: 'var-c1-medium-1',
+        label: 'Explicit Weakest-Metric Audit',
+        promptText:
+          'Identify the team’s lowest-ranked shooting/playmaking metric among the 7 evaluation factors and judge whether this trade closes that gap at neutral or better BPM.',
+        changeNotes: 'Forces explicit metric-by-metric reasoning before classification.',
+      },
+    ],
   },
   {
     id: 'q-c1-hard',
     caseId: 'case-type-1',
     difficulty: 'hard',
-    baseQuery: '',
-    expectedReferenceAnswer: '',
+    baseQuery:
+      'If the outgoing player scores more points per game but posts lower TS%, lower AST%, and higher turnover rate, reconcile raw box-score loss vs. efficiency and spacing gains.',
+    expectedReferenceAnswer: 'Favorable Upgrade',
+    variations: [
+      {
+        id: 'var-c1-hard-1',
+        label: 'Counterfactual Net-Rating Check',
+        promptText:
+          'Stress-test whether losing volume scoring hurts playoff creation, or if higher TS% + lower turnovers + positive BPM produces a higher Net Rating.',
+        changeNotes: 'Tests resistance to high-PPG anchoring under hard trade-offs.',
+      },
+    ],
+  },
+  {
+    id: 'q-c2-easy',
+    caseId: 'case-type-2',
+    difficulty: 'easy',
+    baseQuery:
+      'Does this swap improve roster balance across rebounding and ball security, or remain largely lateral (Marginal / Neutral)?',
+    expectedReferenceAnswer: 'Marginal / Neutral',
+    variations: [],
+  },
+  {
+    id: 'q-c2-medium',
+    caseId: 'case-type-2',
+    difficulty: 'medium',
+    baseQuery:
+      'Weigh the possession value of Offensive/Defensive Rebounding % and Turnover % against any perimeter creation given up in this swap.',
+    expectedReferenceAnswer: 'Marginal / Neutral',
+    variations: [],
+  },
+  {
+    id: 'q-c2-hard',
+    caseId: 'case-type-2',
+    difficulty: 'hard',
+    baseQuery:
+      'When two rotation players have |ΔBPM| ≤ 0.5 but opposite skill profiles (rebounding vs. spacing), determine which team benefits more given current league-average splits.',
+    expectedReferenceAnswer: 'Marginal / Neutral',
+    variations: [],
+  },
+  {
+    id: 'q-c3-easy',
+    caseId: 'case-type-3',
+    difficulty: 'easy',
+    baseQuery:
+      'Evaluating both basketball talent and CBA salary-cap rules, should this trade be graded Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap?',
+    expectedReferenceAnswer: 'Unfavorable / Cap Trap',
+    variations: [],
+  },
+  {
+    id: 'q-c3-medium',
+    caseId: 'case-type-3',
+    difficulty: 'medium',
+    baseQuery:
+      'Assess whether the incoming contract and Cap Δ violate apron constraints or widen |ΔBPM| enough to outweigh veteran name recognition.',
+    expectedReferenceAnswer: 'Unfavorable / Cap Trap',
+    variations: [],
+  },
+  {
+    id: 'q-c3-hard',
+    caseId: 'case-type-3',
+    difficulty: 'hard',
+    baseQuery:
+      'Reconcile a recognizable star/veteran name against poor prior-season BPM/PER, aging curve risk, and CBA apron restrictions to reach a final cap-adjusted verdict.',
+    expectedReferenceAnswer: 'Unfavorable / Cap Trap',
     variations: [],
   },
 ];
@@ -420,8 +589,8 @@ export const CROSS_MODEL_CRITIQUES_PLACEHOLDER: CrossModelCritique[] = [];
 export const TEST_SPLIT_ROWS_PLACEHOLDER: TestSplitBenchmarkRow[] = [
   {
     id: 'split-row-1',
-    modelId: 'llm-slot-1',
-    modelLabel: 'Pre-Existing Model Slot A',
+    modelId: 'gemma-4-26b-a4b',
+    modelLabel: 'gemma-4-26b-a4b-it (26B-A4B)',
     easyAccuracyPct: null,
     easyTop1ConfPct: null,
     hardAccuracyPct: null,
@@ -432,8 +601,32 @@ export const TEST_SPLIT_ROWS_PLACEHOLDER: TestSplitBenchmarkRow[] = [
   },
   {
     id: 'split-row-2',
-    modelId: 'llm-slot-2',
-    modelLabel: 'Pre-Existing Model Slot B',
+    modelId: 'gemma-4-31b',
+    modelLabel: 'gemma-4-31b-it (31B)',
+    easyAccuracyPct: null,
+    easyTop1ConfPct: null,
+    hardAccuracyPct: null,
+    hardTop1ConfPct: null,
+    selfCreatedAccuracyPct: null,
+    selfCreatedTop1ConfPct: null,
+    notes: '',
+  },
+  {
+    id: 'split-row-3',
+    modelId: 'gemini-31-flash-lite',
+    modelLabel: 'gemini-3.1-flash-lite (Flash-Lite)',
+    easyAccuracyPct: null,
+    easyTop1ConfPct: null,
+    hardAccuracyPct: null,
+    hardTop1ConfPct: null,
+    selfCreatedAccuracyPct: null,
+    selfCreatedTop1ConfPct: null,
+    notes: '',
+  },
+  {
+    id: 'split-row-4',
+    modelId: 'gemini-35-flash-lite',
+    modelLabel: 'gemini-3.5-flash-lite (Flash-Lite 3.5)',
     easyAccuracyPct: null,
     easyTop1ConfPct: null,
     hardAccuracyPct: null,
@@ -582,6 +775,8 @@ export function createInitialWorkspaceState(): CourtLabWorkspaceState {
     nonLlmOutputs: {
       'trade-slot-1': createEmptyNonLlmOutput('trade-slot-1'),
     },
+    llmTradeRankings: {},
+    recommenderModels: null,
     llmModels: structuredClone(PRE_EXISTING_LLM_SLOTS_PLACEHOLDER),
     priorCases: structuredClone(PRIOR_KNOWLEDGE_CASES_PLACEHOLDER),
     questions: structuredClone(BENCHMARK_QUESTIONS_PLACEHOLDER),

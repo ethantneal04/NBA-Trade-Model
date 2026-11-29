@@ -1,0 +1,1904 @@
+{
+  "syncedAtUtc": "2026-11-29T08:02:21.092Z",
+  "sourceRepo": "https://github.com/ethantneal04/NBA-Trade-Model",
+  "sourceBranch": "main",
+  "dataAvailabilityNote": "Upstream raw game/stint CSVs are excluded from Git for redistribution compliance (README Publication policy); 2025-26 30-team 82-GP metrics & 1,946 trades preserved locally while live finance tables, generated_trades.json, and all 6 Model 1 / Model 2 figures synced directly from GitHub main.",
+  "snapshotEndDate": "2026-04-12",
+  "syncedTradeCoverage": {
+    "totalTrades": 1946,
+    "eitherSidePassesModel1BpmGate": 1946,
+    "bothSidesPassModel1BpmGate": 1671
+  },
+  "model1": {
+    "name": "Model 1 — Frozen Basketball Candidate Screen",
+    "role": "Identifies potentially beneficial 1-for-1 player exchanges per team side independently.",
+    "bpmDeltaThreshold": -1.5,
+    "needsAlignmentMin": 0,
+    "weaknessPercentileThreshold": 50,
+    "rollingWindowGames": 20,
+    "priorSeasonMinMinutes": 50,
+    "currentSeasonSkillMinMinutes": 100,
+    "checksContractsOrCba": false,
+    "categories": [
+      {
+        "category": "Three-point volume",
+        "teamMetric": "3PA / FGA",
+        "playerMetric": "3PA / 36 min",
+        "direction": "higher"
+      },
+      {
+        "category": "Three-point accuracy",
+        "teamMetric": "3P%",
+        "playerMetric": "3P%",
+        "direction": "higher"
+      },
+      {
+        "category": "Scoring efficiency",
+        "teamMetric": "TS%",
+        "playerMetric": "TS%",
+        "direction": "higher"
+      },
+      {
+        "category": "Playmaking",
+        "teamMetric": "Assists / 100 poss",
+        "playerMetric": "Assists / 36 min",
+        "direction": "higher"
+      },
+      {
+        "category": "Ball security",
+        "teamMetric": "Turnovers / 100 poss",
+        "playerMetric": "Turnovers / 36 min",
+        "direction": "lower"
+      },
+      {
+        "category": "Offensive rebounding",
+        "teamMetric": "OREB / (OREB + opp DREB)",
+        "playerMetric": "OREB / 36 min",
+        "direction": "higher"
+      },
+      {
+        "category": "Defensive rebounding",
+        "teamMetric": "DREB / (DREB + opp OREB)",
+        "playerMetric": "DREB / 36 min",
+        "direction": "higher"
+      }
+    ],
+    "eloBenchmark": {
+      "gamesEvaluated": 19118,
+      "eloAccuracyPct": 65.72,
+      "homeBaselineAccuracyPct": 57.29,
+      "eloBrier": 0.2147,
+      "homeBaselineBrier": 0.2447,
+      "eloLogLoss": 0.6184,
+      "homeBaselineLogLoss": 0.6825
+    },
+    "validationRows": [
+      {
+        "population": "All eligible trade sides",
+        "tradesRepresented": 65,
+        "sides": 130,
+        "successful": 62,
+        "recommended": 61,
+        "correct": 37,
+        "incorrect": 24,
+        "precisionPct": 60.7,
+        "recallPct": 59.7,
+        "f1": 0.602,
+        "coveragePct": 46.9,
+        "baselinePct": 47.7,
+        "precisionLiftPp": 13,
+        "meanEloChange": 1.46,
+        "medianEloChange": 7.3
+      },
+      {
+        "population": "Incoming player played",
+        "tradesRepresented": 63,
+        "sides": 99,
+        "successful": 47,
+        "recommended": 50,
+        "correct": 32,
+        "incorrect": 18,
+        "precisionPct": 64,
+        "recallPct": 68.1,
+        "f1": 0.66,
+        "coveragePct": 50.5,
+        "baselinePct": 47.5,
+        "precisionLiftPp": 16.5,
+        "meanEloChange": 7.27,
+        "medianEloChange": 8.92
+      }
+    ]
+  },
+  "model2": {
+    "name": "Model 2 — Minutes-Weighted Prior-BPM Rotation Scorer",
+    "role": "Filters and ranks Model 1 recommendations to return only trades yielding a positive projected 240-minute rotation lineup change (> 0).",
+    "rotationMinutesTotal": 240,
+    "maxPlayerMinutes": 48,
+    "precedingTeamGames": 20,
+    "minBpmCoveragePct": 85,
+    "roleCompatibilityFeatures": [
+      "fg3a36",
+      "ast36",
+      "oreb36",
+      "dreb36"
+    ],
+    "qualityFormula": "sum(prior_BPM * player_MPG) / sum(MPG with measured BPM) > 0",
+    "retainsNegativeChanges": false,
+    "checksContractsOrCba": false,
+    "sampleFiltering": {
+      "positiveIncomingParticipation": 99,
+      "excludedBelowCoverage": 33,
+      "evaluated": 66
+    },
+    "validationMetrics": {
+      "n": 66,
+      "actualImprovements": 37,
+      "predictedImprovements": 33,
+      "correctImprovements": 24,
+      "incorrectImprovements": 9,
+      "missedImprovements": 13,
+      "correctNonImprovements": 20,
+      "accuracyPct": 66.7,
+      "precisionPct": 72.7,
+      "recallPct": 64.9,
+      "f1": 0.686,
+      "specificityPct": 69,
+      "unconditionalRatePct": 56.1,
+      "precisionLiftPp": 16.7,
+      "spearmanR": 0.271,
+      "spearmanP": 0.0277,
+      "kendallTau": 0.1856,
+      "kendallP": 0.0276
+    }
+  },
+  "combinedValidation": {
+    "productionPolicy": "Model 2 outputs only trades yielding a positive projected 240-minute rotation lineup change (> 0), trading broader recall (68.1% Model 1 -> 40.4% / 51.4%) for higher precision (72.7% Model 2 / 73.1% Combined Model 1 + Model 2 > 0).",
+    "scorableComparison": [
+      {
+        "approach": "Model 1",
+        "n": 66,
+        "recommended": 35,
+        "correct": 23,
+        "incorrect": 12,
+        "accuracyPct": 60.6,
+        "precisionPct": 65.7,
+        "recallPct": 62.2,
+        "f1": 0.639,
+        "precisionLiftPp": 9.7
+      },
+      {
+        "approach": "Model 2",
+        "n": 66,
+        "recommended": 33,
+        "correct": 24,
+        "incorrect": 9,
+        "accuracyPct": 66.7,
+        "precisionPct": 72.7,
+        "recallPct": 64.9,
+        "f1": 0.686,
+        "precisionLiftPp": 16.7
+      },
+      {
+        "approach": "Combined (Model 1 + Model 2 > 0)",
+        "n": 66,
+        "recommended": 26,
+        "correct": 19,
+        "incorrect": 7,
+        "accuracyPct": 62.1,
+        "precisionPct": 73.1,
+        "recallPct": 51.4,
+        "f1": 0.603,
+        "precisionLiftPp": 17
+      }
+    ]
+  },
+  "financeCollectionReport": {
+    "source_repo": "Mr-Bridge/nba-salary-cap-contracts-2016-2026",
+    "source_snapshot": "2026-07-07",
+    "created_utc": "2026-11-27T19:45:08.226009+00:00",
+    "years_requested": [
+      2016,
+      2026
+    ],
+    "historical_player_rows": 6805,
+    "player_matching": {
+      "matched_name_team_season": 5721,
+      "unmatched": 804,
+      "name_matches_but_team_differs": 280
+    },
+    "team_payroll_rows": 330,
+    "cap_rows": 11,
+    "limitations": [
+      "Values are public-source snapshots, not date-specific verified NBA salary ledgers.",
+      "Player IDs only attached when name+team+season uniquely match source stints.",
+      "Team payroll is not equivalent to NBA apron salary or trade-date payroll.",
+      "Pre-2015-16 seasons are not provided by this source.",
+      "Do not set checker verified=true based only on these outputs."
+    ]
+  },
+  "figures": [
+    {
+      "key": "model_1_methodology",
+      "title": "Model 1 Methodology & Decision Criteria",
+      "caption": "Inputs, 7 team deficiency categories (<50th percentile), and the dual BPM (>= -1.5) & needs alignment (>= 0) gates.",
+      "src": "./assets/recommender/model_1_methodology.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_1_methodology.png"
+    },
+    {
+      "key": "model_1_elo",
+      "title": "Model 1 Fixed Elo Calibration & Rating Path",
+      "caption": "Post-warmup probability reliability (65.72% accuracy vs 57.29% home-only baseline across 19,118 games).",
+      "src": "./assets/recommender/model_1_elo.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_1_elo.png"
+    },
+    {
+      "key": "model_1_validation",
+      "title": "Model 1 Validation Outcomes",
+      "caption": "Recommendation precision across all 130 eligible sides (60.7%) and 99 incoming-played sides (64.0%).",
+      "src": "./assets/recommender/model_1_validation.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_1_validation.png"
+    },
+    {
+      "key": "model_2_directional_confusion",
+      "title": "Model 2 Directional Confusion Matrix",
+      "caption": "66.7% directional accuracy and 72.7% positive-prediction precision (24/33) across 66 scorable sides.",
+      "src": "./assets/recommender/model_2_directional_confusion.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_2_directional_confusion.png"
+    },
+    {
+      "key": "model_2_rank_scatter",
+      "title": "Model 2 Predicted vs. Actual Ranks",
+      "caption": "Supplementary ranking association (Spearman r = 0.271, p = 0.0277; Kendall tau = 0.1856, p = 0.0276).",
+      "src": "./assets/recommender/model_2_rank_scatter.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_2_rank_scatter.png"
+    },
+    {
+      "key": "model_2_coverage_sensitivity",
+      "title": "Model 2 BPM Coverage Threshold Sensitivity",
+      "caption": "Sensitivity across measured prior-BPM rotation coverage thresholds around the 85% requirement.",
+      "src": "./assets/recommender/model_2_coverage_sensitivity.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/model_2_coverage_sensitivity.png"
+    },
+    {
+      "key": "analyst_trade_case_study",
+      "title": "Analyst Trade Case Study",
+      "caption": "End-to-end case study walking through Model 1 deficiency alignment and Model 2 rotation scoring.",
+      "src": "./assets/recommender/analyst_trade_case_study.png",
+      "remoteUrl": "https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_recommender/assets/figures/analyst_trade_case_study.png"
+    }
+  ],
+  "teamNeedsByAbbr": {
+    "ATL": {
+      "teamId": "ATL",
+      "teamName": "Atlanta Hawks",
+      "deficiencyCount": 1,
+      "deficiencies": [
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42.9,
+          "favorablePercentile": 65,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 37.1,
+          "favorablePercentile": 85,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.4,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 69.1,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.3,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 24.4,
+          "favorablePercentile": 35,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.5,
+          "favorablePercentile": 70,
+          "isDeficiency": false
+        }
+      }
+    },
+    "BOS": {
+      "teamId": "BOS",
+      "teamName": "Boston Celtics",
+      "deficiencyCount": 1,
+      "deficiencies": [
+        "Playmaking (AST/FGM · AST/100)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 46.7,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.7,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.3,
+          "favorablePercentile": 56.7,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 58.5,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 89.5,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 29.2,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 75.7,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "BKN": {
+      "teamId": "BKN",
+      "teamName": "Brooklyn Nets",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 45.5,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34,
+          "favorablePercentile": 3.3,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 55.9,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 66.8,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 86.3,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.6,
+          "favorablePercentile": 20,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        }
+      }
+    },
+    "CHA": {
+      "teamId": "CHA",
+      "teamName": "Charlotte Hornets",
+      "deficiencyCount": 1,
+      "deficiencies": [
+        "Ball Security (100 - TOV%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 48.7,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 37.8,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.9,
+          "favorablePercentile": 70,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 64.3,
+          "favorablePercentile": 53.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.2,
+          "favorablePercentile": 20,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 30.5,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 76.6,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        }
+      }
+    },
+    "CHI": {
+      "teamId": "CHI",
+      "teamName": "Chicago Bulls",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 44.3,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58,
+          "favorablePercentile": 46.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 67.2,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.3,
+          "favorablePercentile": 26.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.1,
+          "favorablePercentile": 11.7,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 75.5,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        }
+      }
+    },
+    "CLE": {
+      "teamId": "CLE",
+      "teamName": "Cleveland Cavaliers",
+      "deficiencyCount": 0,
+      "deficiencies": [],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 44.2,
+          "favorablePercentile": 71.7,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36,
+          "favorablePercentile": 58.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 59.5,
+          "favorablePercentile": 83.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 65.3,
+          "favorablePercentile": 65,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.3,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 26.9,
+          "favorablePercentile": 71.7,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.4,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "DAL": {
+      "teamId": "DAL",
+      "teamName": "Dallas Mavericks",
+      "deficiencyCount": 6,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 35.5,
+          "favorablePercentile": 13.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.4,
+          "favorablePercentile": 15,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56.4,
+          "favorablePercentile": 8.3,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 60.4,
+          "favorablePercentile": 28.3,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.9,
+          "favorablePercentile": 55,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.2,
+          "favorablePercentile": 15,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.1,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        }
+      }
+    },
+    "DEN": {
+      "teamId": "DEN",
+      "teamName": "Denver Nuggets",
+      "deficiencyCount": 2,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 40.8,
+          "favorablePercentile": 45,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 39.6,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 61.6,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 66.5,
+          "favorablePercentile": 71.7,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 89.1,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.6,
+          "favorablePercentile": 20,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 75.3,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "DET": {
+      "teamId": "DET",
+      "teamName": "Detroit Pistons",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 34.5,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.3,
+          "favorablePercentile": 56.7,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 64.1,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.7,
+          "favorablePercentile": 46.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 30.9,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.2,
+          "favorablePercentile": 55,
+          "isDeficiency": false
+        }
+      }
+    },
+    "GSW": {
+      "teamId": "GSW",
+      "teamName": "Golden State Warriors",
+      "deficiencyCount": 3,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Ball Security (100 - TOV%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 49.7,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.4,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 70.6,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 86.7,
+          "favorablePercentile": 10,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25.8,
+          "favorablePercentile": 55,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 72.9,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        }
+      }
+    },
+    "HOU": {
+      "teamId": "HOU",
+      "teamName": "Houston Rockets",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 35,
+          "favorablePercentile": 8.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.4,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 59.1,
+          "favorablePercentile": 11.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.4,
+          "favorablePercentile": 33.3,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 34.8,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.5,
+          "favorablePercentile": 70,
+          "isDeficiency": false
+        }
+      }
+    },
+    "IND": {
+      "teamId": "IND",
+      "teamName": "Indiana Pacers",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42.2,
+          "favorablePercentile": 53.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56.8,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 67.8,
+          "favorablePercentile": 85,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.7,
+          "favorablePercentile": 46.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 21.7,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.1,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        }
+      }
+    },
+    "LAC": {
+      "teamId": "LAC",
+      "teamName": "LA Clippers",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 40.4,
+          "favorablePercentile": 38.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.8,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 60.2,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 58.6,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.5,
+          "favorablePercentile": 38.3,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.7,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 72.9,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        }
+      }
+    },
+    "LAL": {
+      "teamId": "LAL",
+      "teamName": "Los Angeles Lakers",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 39.4,
+          "favorablePercentile": 28.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.9,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 60.9,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 61.5,
+          "favorablePercentile": 36.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.4,
+          "favorablePercentile": 33.3,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 23.9,
+          "favorablePercentile": 28.3,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.3,
+          "favorablePercentile": 58.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "MEM": {
+      "teamId": "MEM",
+      "teamName": "Memphis Grizzlies",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 43.6,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.3,
+          "favorablePercentile": 28.3,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57,
+          "favorablePercentile": 26.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 67.3,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.3,
+          "favorablePercentile": 26.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 24.7,
+          "favorablePercentile": 38.3,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 70.9,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        }
+      }
+    },
+    "MIA": {
+      "teamId": "MIA",
+      "teamName": "Miami Heat",
+      "deficiencyCount": 3,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Scoring Efficiency (TS%)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 40.6,
+          "favorablePercentile": 41.7,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.1,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58,
+          "favorablePercentile": 46.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 66.3,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.8,
+          "favorablePercentile": 86.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25.4,
+          "favorablePercentile": 45,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.9,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        }
+      }
+    },
+    "MIL": {
+      "teamId": "MIL",
+      "teamName": "Milwaukee Bucks",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 45.7,
+          "favorablePercentile": 85,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 38.7,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.9,
+          "favorablePercentile": 70,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 63.3,
+          "favorablePercentile": 45,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 86.7,
+          "favorablePercentile": 10,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 21.1,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.1,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        }
+      }
+    },
+    "MIN": {
+      "teamId": "MIN",
+      "teamName": "Minnesota Timberwolves",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 37,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 59.2,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 61.2,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.6,
+          "favorablePercentile": 41.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25.7,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 73.7,
+          "favorablePercentile": 35,
+          "isDeficiency": true
+        }
+      }
+    },
+    "NOP": {
+      "teamId": "NOP",
+      "teamName": "New Orleans Pelicans",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 35.5,
+          "favorablePercentile": 13.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.7,
+          "favorablePercentile": 21.7,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56.8,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 59.6,
+          "favorablePercentile": 15,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.3,
+          "favorablePercentile": 68.3,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 27,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 71.4,
+          "favorablePercentile": 8.3,
+          "isDeficiency": true
+        }
+      }
+    },
+    "NYK": {
+      "teamId": "NYK",
+      "teamName": "New York Knicks",
+      "deficiencyCount": 0,
+      "deficiencies": [],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42.8,
+          "favorablePercentile": 61.7,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 37.3,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 59,
+          "favorablePercentile": 75,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 64.3,
+          "favorablePercentile": 53.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.5,
+          "favorablePercentile": 76.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 29.3,
+          "favorablePercentile": 85,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 76.7,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        }
+      }
+    },
+    "OKC": {
+      "teamId": "OKC",
+      "teamName": "Oklahoma City Thunder",
+      "deficiencyCount": 2,
+      "deficiencies": [
+        "Playmaking (AST/FGM · AST/100)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42.6,
+          "favorablePercentile": 58.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.5,
+          "favorablePercentile": 71.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 59.9,
+          "favorablePercentile": 88.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 59.8,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 89.2,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 22.3,
+          "favorablePercentile": 8.3,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74.4,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "ORL": {
+      "teamId": "ORL",
+      "teamName": "Orlando Magic",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Offensive Rebounding (OREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 38.6,
+          "favorablePercentile": 21.7,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.3,
+          "favorablePercentile": 10,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57.6,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 64.7,
+          "favorablePercentile": 61.7,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88,
+          "favorablePercentile": 60,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25,
+          "favorablePercentile": 41.7,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 75.6,
+          "favorablePercentile": 85,
+          "isDeficiency": false
+        }
+      }
+    },
+    "PHI": {
+      "teamId": "PHI",
+      "teamName": "Philadelphia 76ers",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 39.1,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.9,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57.2,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 58.9,
+          "favorablePercentile": 8.3,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.6,
+          "favorablePercentile": 81.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 26.2,
+          "favorablePercentile": 65,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 72.5,
+          "favorablePercentile": 15,
+          "isDeficiency": true
+        }
+      }
+    },
+    "PHX": {
+      "teamId": "PHX",
+      "teamName": "Phoenix Suns",
+      "deficiencyCount": 3,
+      "deficiencies": [
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 45.3,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 36.1,
+          "favorablePercentile": 63.3,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56.8,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 60.1,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88,
+          "favorablePercentile": 60,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 28.9,
+          "favorablePercentile": 78.3,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 71.9,
+          "favorablePercentile": 11.7,
+          "isDeficiency": true
+        }
+      }
+    },
+    "POR": {
+      "teamId": "POR",
+      "teamName": "Portland Trail Blazers",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 46.9,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.3,
+          "favorablePercentile": 10,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57,
+          "favorablePercentile": 26.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 61.6,
+          "favorablePercentile": 41.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 86,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 31.3,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 72.7,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        }
+      }
+    },
+    "SAC": {
+      "teamId": "SAC",
+      "teamName": "Sacramento Kings",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 33.9,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34,
+          "favorablePercentile": 3.3,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56,
+          "favorablePercentile": 5,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 61.5,
+          "favorablePercentile": 36.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.8,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25.9,
+          "favorablePercentile": 58.3,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 73.5,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        }
+      }
+    },
+    "SAS": {
+      "teamId": "SAS",
+      "teamName": "San Antonio Spurs",
+      "deficiencyCount": 0,
+      "deficiencies": [],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 42.2,
+          "favorablePercentile": 53.3,
+          "isDeficiency": false
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.9,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 59.5,
+          "favorablePercentile": 83.3,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 64.6,
+          "favorablePercentile": 58.3,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.8,
+          "favorablePercentile": 86.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 26.2,
+          "favorablePercentile": 65,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 77.3,
+          "favorablePercentile": 98.3,
+          "isDeficiency": false
+        }
+      }
+    },
+    "TOR": {
+      "teamId": "TOR",
+      "teamName": "Toronto Raptors",
+      "deficiencyCount": 4,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 36.3,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.4,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 58.1,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 69.2,
+          "favorablePercentile": 91.7,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 88.5,
+          "favorablePercentile": 76.7,
+          "isDeficiency": false
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 25.5,
+          "favorablePercentile": 48.3,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 74,
+          "favorablePercentile": 40,
+          "isDeficiency": true
+        }
+      }
+    },
+    "UTA": {
+      "teamId": "UTA",
+      "teamName": "Utah Jazz",
+      "deficiencyCount": 5,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Three-Point Accuracy (3P%)",
+        "Scoring Efficiency (TS%)",
+        "Ball Security (100 - TOV%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 40.2,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 34.5,
+          "favorablePercentile": 18.3,
+          "isDeficiency": true
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 57.5,
+          "favorablePercentile": 35,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 69.6,
+          "favorablePercentile": 95,
+          "isDeficiency": false
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 87.2,
+          "favorablePercentile": 20,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 26.2,
+          "favorablePercentile": 65,
+          "isDeficiency": false
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 72.9,
+          "favorablePercentile": 25,
+          "isDeficiency": true
+        }
+      }
+    },
+    "WAS": {
+      "teamId": "WAS",
+      "teamName": "Washington Wizards",
+      "deficiencyCount": 6,
+      "deficiencies": [
+        "Three-Point Volume (3PA/FGA)",
+        "Scoring Efficiency (TS%)",
+        "Playmaking (AST/FGM · AST/100)",
+        "Ball Security (100 - TOV%)",
+        "Offensive Rebounding (OREB%)",
+        "Defensive Rebounding (DREB%)"
+      ],
+      "metrics": {
+        "threePointVolumePct": {
+          "label": "Three-Point Volume (3PA/FGA)",
+          "value": 40.3,
+          "favorablePercentile": 35,
+          "isDeficiency": true
+        },
+        "threePointAccuracyPct": {
+          "label": "Three-Point Accuracy (3P%)",
+          "value": 35.9,
+          "favorablePercentile": 51.7,
+          "isDeficiency": false
+        },
+        "trueShootingPct": {
+          "label": "Scoring Efficiency (TS%)",
+          "value": 56.6,
+          "favorablePercentile": 11.7,
+          "isDeficiency": true
+        },
+        "playmakingPct": {
+          "label": "Playmaking (AST/FGM · AST/100)",
+          "value": 59.9,
+          "favorablePercentile": 21.7,
+          "isDeficiency": true
+        },
+        "ballSecurityPct": {
+          "label": "Ball Security (100 - TOV%)",
+          "value": 86.8,
+          "favorablePercentile": 15,
+          "isDeficiency": true
+        },
+        "offensiveReboundPct": {
+          "label": "Offensive Rebounding (OREB%)",
+          "value": 24.1,
+          "favorablePercentile": 31.7,
+          "isDeficiency": true
+        },
+        "defensiveReboundPct": {
+          "label": "Defensive Rebounding (DREB%)",
+          "value": 70.2,
+          "favorablePercentile": 1.7,
+          "isDeficiency": true
+        }
+      }
+    }
+  }
+}

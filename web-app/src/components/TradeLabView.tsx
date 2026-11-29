@@ -4,12 +4,10 @@ import {
   createEmptyNonLlmOutput,
   EXPECTED_TABLE_SCHEMAS,
 } from '../placeholders/dataPlaceholders';
-import { TeamMetricsChartPanel } from './TeamMetricsChartPanel';
 import type {
   CourtLabWorkspaceState,
   DatasetTableKey,
   NonLlmModelOutput,
-  TeamMetricsProfile,
   TradeAssetItem,
   TradeProposal,
 } from '../types/courtlab';
@@ -17,11 +15,10 @@ import {
   downloadEmptyCsvTemplate,
   downloadNonLlmOutputTemplate,
 } from '../utils/csvJsonEngine';
+import { analyzeTradeQualityImpact } from '../utils/tradeQualityComponents';
 
 interface TradeLabViewProps {
   state: CourtLabWorkspaceState;
-  onSelectTeam: (teamId: string) => void;
-  onUpdateTeamMetrics: (profile: TeamMetricsProfile) => void;
   onSelectTrade: (tradeId: string) => void;
   onUpsertTrade: (trade: TradeProposal) => void;
   onUpdateNonLlmOutput: (output: NonLlmModelOutput) => void;
@@ -36,8 +33,6 @@ function formatMetric(value: number | null, suffix = ''): string {
 
 export function TradeLabView({
   state,
-  onSelectTeam,
-  onUpdateTeamMetrics,
   onSelectTrade,
   onUpsertTrade,
   onUpdateNonLlmOutput,
@@ -52,6 +47,7 @@ export function TradeLabView({
     useState<DatasetTableKey>('player_games');
   const [tableSearch, setTableSearch] = useState('');
   const [showOutputEditor, setShowOutputEditor] = useState(false);
+  const [activeFigureKey, setActiveFigureKey] = useState('model_1_methodology');
 
   const [newAssetSide, setNewAssetSide] = useState<'A' | 'B'>('A');
   const [newAssetName, setNewAssetName] = useState('');
@@ -79,16 +75,14 @@ export function TradeLabView({
     return Array.from(names).sort();
   }, [state.datasets.player_games.rows, state.datasets.player_team_seasons.rows]);
 
-  function handleAddTradeSlot(prefillTeamA = '') {
+  function handleAddTradeSlot() {
     const nextNum = state.trades.length + 1;
     const id = `trade-slot-${Date.now()}`;
     const newTrade: TradeProposal = {
       id,
-      title: prefillTeamA
-        ? `${prefillTeamA} Proposed Trade 0${nextNum}`
-        : `Trade Slot 0${nextNum} (Awaiting Inputs)`,
+      title: `Trade Slot 0${nextNum} (Awaiting Inputs)`,
       season: '',
-      teamAName: prefillTeamA,
+      teamAName: '',
       teamBName: '',
       teamAOutgoing: [],
       teamBOutgoing: [],
@@ -198,16 +192,6 @@ export function TradeLabView({
           </button>
         </div>
       </div>
-
-      {/* Team Dropdown -> Current Team Metrics Chart -> Proposed Trades */}
-      <TeamMetricsChartPanel
-        state={state}
-        onSelectTeam={onSelectTeam}
-        onUpdateTeamMetrics={onUpdateTeamMetrics}
-        onSelectTrade={onSelectTrade}
-        onProposeTradeForTeam={(teamName) => handleAddTradeSlot(teamName)}
-        onOpenImport={onOpenImport}
-      />
 
       {/* Trade Constructor + Non-LLM Output Workbench */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -632,6 +616,525 @@ export function TradeLabView({
           )}
         </section>
       </div>
+
+      {/* Model 1 & Model 2 Recommender System Integration */}
+      {state.recommenderModels && (
+        <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+            <div className="space-y-1">
+              <div className="text-[11px] font-mono text-slate-500">
+                Upstream `nba_trade_recommender` · Snapshot through{' '}
+                {state.recommenderModels.snapshotEndDate}
+              </div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Model 1 &amp; Model 2 Trade Recommender Architecture &amp;
+                Validation
+              </h2>
+              <p className="text-xs text-slate-600 max-w-3xl">
+                {state.recommenderModels.dataAvailabilityNote}
+              </p>
+            </div>
+            <div className="text-right font-mono tabular-nums text-xs text-slate-600 space-y-0.5 shrink-0">
+              <div>
+                Synced Trades:{' '}
+                <strong className="text-slate-900">
+                  {state.recommenderModels.syncedTradeCoverage.totalTrades.toLocaleString()}
+                </strong>
+              </div>
+              <div>
+                Model 1 BPM Gate Pass (≥1 side):{' '}
+                <strong className="text-emerald-700">
+                  {state.recommenderModels.syncedTradeCoverage.eitherSidePassesModel1BpmGate.toLocaleString()}
+                </strong>
+              </div>
+            </div>
+          </div>
+
+          {/* Active Trade Evaluation under Model 1 & Model 2 */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="border border-slate-200 rounded-lg p-4 space-y-3 bg-slate-50/40">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-900">
+                  Model 1: Frozen Basketball Candidate Screen
+                </span>
+                <span className="text-[11px] font-mono text-slate-500">
+                  ΔBPM ≥ {state.recommenderModels.model1.bpmDeltaThreshold} ·
+                  Alignment ≥ {state.recommenderModels.model1.needsAlignmentMin}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600">
+                {state.recommenderModels.model1.role} Flags team deficiencies
+                below the 50th favorable percentile across 7 metrics (20-game
+                pre-window), without checking salaries/CBA rules.
+              </p>
+
+              <div className="grid grid-cols-2 gap-2.5 text-xs">
+                <div className="bg-white border border-slate-200 rounded p-3 space-y-1">
+                  <div className="font-semibold text-slate-800 truncate">
+                    {activeTrade.teamAName || 'Team A'}
+                  </div>
+                  <div className="font-mono tabular-nums">
+                    BPM Δ:{' '}
+                    <span
+                      className={
+                        activeTrade.model1BpmGateTeamA === true
+                          ? 'text-emerald-700 font-semibold'
+                          : activeTrade.model1BpmGateTeamA === false
+                          ? 'text-rose-700 font-semibold'
+                          : 'text-slate-600'
+                      }
+                    >
+                      {activeTrade.model1BpmDeltaTeamA !== null &&
+                      activeTrade.model1BpmDeltaTeamA !== undefined
+                        ? `${
+                            activeTrade.model1BpmDeltaTeamA > 0 ? '+' : ''
+                          }${activeTrade.model1BpmDeltaTeamA}`
+                        : '—'}
+                    </span>
+                    {activeTrade.model1BpmGateTeamA !== null &&
+                      activeTrade.model1BpmGateTeamA !== undefined && (
+                        <span className="text-slate-500">
+                          {' '}
+                          · {activeTrade.model1BpmGateTeamA ? 'PASS' : 'FAIL'}
+                        </span>
+                      )}
+                  </div>
+                  {(() => {
+                    const needs = Object.values(
+                      state.recommenderModels.teamNeedsByAbbr
+                    ).find((n) => n.teamName === activeTrade.teamAName);
+                    return (
+                      <div className="text-[11px] text-slate-500">
+                        {needs
+                          ? `${needs.deficiencyCount}/7 team deficiencies: ${
+                              needs.deficiencies.slice(0, 3).join(', ') ||
+                              'None'
+                            }${needs.deficiencies.length > 3 ? '…' : ''}`
+                          : 'Select synced team trade for 7-metric deficiencies'}
+                      </div>
+                    );
+                  })()}
+                </div>
+
+                <div className="bg-white border border-slate-200 rounded p-3 space-y-1">
+                  <div className="font-semibold text-slate-800 truncate">
+                    {activeTrade.teamBName || 'Team B'}
+                  </div>
+                  <div className="font-mono tabular-nums">
+                    BPM Δ:{' '}
+                    <span
+                      className={
+                        activeTrade.model1BpmGateTeamB === true
+                          ? 'text-emerald-700 font-semibold'
+                          : activeTrade.model1BpmGateTeamB === false
+                          ? 'text-rose-700 font-semibold'
+                          : 'text-slate-600'
+                      }
+                    >
+                      {activeTrade.model1BpmDeltaTeamB !== null &&
+                      activeTrade.model1BpmDeltaTeamB !== undefined
+                        ? `${
+                            activeTrade.model1BpmDeltaTeamB > 0 ? '+' : ''
+                          }${activeTrade.model1BpmDeltaTeamB}`
+                        : '—'}
+                    </span>
+                    {activeTrade.model1BpmGateTeamB !== null &&
+                      activeTrade.model1BpmGateTeamB !== undefined && (
+                        <span className="text-slate-500">
+                          {' '}
+                          · {activeTrade.model1BpmGateTeamB ? 'PASS' : 'FAIL'}
+                        </span>
+                      )}
+                  </div>
+                  {(() => {
+                    const needs = Object.values(
+                      state.recommenderModels.teamNeedsByAbbr
+                    ).find((n) => n.teamName === activeTrade.teamBName);
+                    return (
+                      <div className="text-[11px] text-slate-500">
+                        {needs
+                          ? `${needs.deficiencyCount}/7 team deficiencies: ${
+                              needs.deficiencies.slice(0, 3).join(', ') ||
+                              'None'
+                            }${needs.deficiencies.length > 3 ? '…' : ''}`
+                          : 'Select synced team trade for 7-metric deficiencies'}
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg p-4 space-y-3 bg-slate-50/40">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-slate-900">
+                  Model 2: 240-Min Prior-BPM Rotation Quality Ranker
+                </span>
+                <span className="text-[11px] font-mono text-slate-500">
+                  Coverage ≥ {state.recommenderModels.model2.minBpmCoveragePct}%
+                </span>
+              </div>
+              <p className="text-xs text-slate-600">
+                {state.recommenderModels.model2.role} Reconstructs a 240-minute
+                rotation from the prior 20 games and redistributes minutes across
+                role-compatible teammates (IQR-scaled Euclidean distance on{' '}
+                <code className="font-mono">fg3a36, ast36, oreb36, dreb36</code>
+                ).
+              </p>
+
+              <div className="bg-white border border-slate-200 rounded p-3 space-y-1.5 text-xs">
+                <div className="text-[11px] font-mono text-slate-500">
+                  Formula: {state.recommenderModels.model2.qualityFormula}
+                </div>
+                <div className="grid grid-cols-2 gap-2 pt-1 font-mono tabular-nums">
+                  <div>
+                    Team A Rot. Share:{' '}
+                    <strong
+                      className={
+                        activeTrade.model2EstimatedImpactTeamA !== null &&
+                        activeTrade.model2EstimatedImpactTeamA !== undefined &&
+                        activeTrade.model2EstimatedImpactTeamA > 0
+                          ? 'text-emerald-700'
+                          : 'text-slate-500'
+                      }
+                    >
+                      {activeTrade.model2EstimatedImpactTeamA !== null &&
+                      activeTrade.model2EstimatedImpactTeamA !== undefined &&
+                      activeTrade.model2EstimatedImpactTeamA > 0
+                        ? `+${activeTrade.model2EstimatedImpactTeamA}`
+                        : 'Filtered out (≤ 0 lineup Δ)'}
+                    </strong>
+                  </div>
+                  <div>
+                    Team B Rot. Share:{' '}
+                    <strong
+                      className={
+                        activeTrade.model2EstimatedImpactTeamB !== null &&
+                        activeTrade.model2EstimatedImpactTeamB !== undefined &&
+                        activeTrade.model2EstimatedImpactTeamB > 0
+                          ? 'text-emerald-700'
+                          : 'text-slate-500'
+                      }
+                    >
+                      {activeTrade.model2EstimatedImpactTeamB !== null &&
+                      activeTrade.model2EstimatedImpactTeamB !== undefined &&
+                      activeTrade.model2EstimatedImpactTeamB > 0
+                        ? `+${activeTrade.model2EstimatedImpactTeamB}`
+                        : 'Filtered out (≤ 0 lineup Δ)'}
+                    </strong>
+                  </div>
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  Model 2 returns only team sides yielding a positive projected
+                  240-min lineup change (&gt; 0); non-positive swaps are
+                  filtered out.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Per-Component Quality Breakdown: Improves vs. Worsens */}
+          {(() => {
+            const teamANeeds = Object.values(
+              state.recommenderModels.teamNeedsByAbbr
+            ).find((n) => n.teamName === activeTrade.teamAName);
+            const teamBNeeds = Object.values(
+              state.recommenderModels.teamNeedsByAbbr
+            ).find((n) => n.teamName === activeTrade.teamBName);
+
+            const teamADefKeys = new Set(
+              teamANeeds
+                ? Object.entries(teamANeeds.metrics)
+                    .filter(([, m]) => m.isDeficiency)
+                    .map(([k]) => k)
+                : []
+            );
+            const teamBDefKeys = new Set(
+              teamBNeeds
+                ? Object.entries(teamBNeeds.metrics)
+                    .filter(([, m]) => m.isDeficiency)
+                    .map(([k]) => k)
+                : []
+            );
+
+            const teamAImpact = analyzeTradeQualityImpact({
+              outgoingAssets: activeTrade.teamAOutgoing,
+              incomingAssets: activeTrade.teamBOutgoing,
+              teamDeficiencyKeys: teamADefKeys,
+              playerGamesTable: state.datasets.player_games,
+            });
+            const teamBImpact = analyzeTradeQualityImpact({
+              outgoingAssets: activeTrade.teamBOutgoing,
+              incomingAssets: activeTrade.teamAOutgoing,
+              teamDeficiencyKeys: teamBDefKeys,
+              playerGamesTable: state.datasets.player_games,
+            });
+
+            const renderSideCard = (
+              teamLabel: string,
+              impact: ReturnType<typeof analyzeTradeQualityImpact>
+            ) => {
+              const allRows = [
+                ...impact.improves,
+                ...impact.worsens,
+                ...impact.neutral,
+              ];
+              return (
+                <div className="border border-slate-200 rounded-lg overflow-hidden">
+                  <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-slate-900">
+                      {teamLabel || 'Team'} — Components Improved vs. Worsened
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500">
+                      {impact.improves.length} improves · {impact.worsens.length}{' '}
+                      worsens
+                    </span>
+                  </div>
+                  {allRows.length === 0 ? (
+                    <div className="p-4 text-xs text-slate-500">
+                      Awaiting player BPM/PER/salary notes on this trade.
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-200 text-[11px] text-slate-500 bg-white">
+                            <th className="py-2 px-3">Component</th>
+                            <th className="py-2 px-2 text-right">Out</th>
+                            <th className="py-2 px-2 text-right">In</th>
+                            <th className="py-2 px-2 text-right">Delta</th>
+                            <th className="py-2 px-3 text-right">Impact</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 font-mono tabular-nums">
+                          {allRows.map((row) => (
+                            <tr key={row.key}>
+                              <td className="py-2 px-3 font-sans text-slate-800">
+                                {row.label}
+                                {row.addressesTeamDeficiency && (
+                                  <span className="ml-1.5 text-[10px] font-medium text-amber-700">
+                                    (Team Need)
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2 px-2 text-right text-slate-500">
+                                {row.outgoingDisplay}
+                              </td>
+                              <td className="py-2 px-2 text-right text-slate-700">
+                                {row.incomingDisplay}
+                              </td>
+                              <td className="py-2 px-2 text-right text-slate-900 font-medium">
+                                {row.deltaDisplay}
+                              </td>
+                              <td
+                                className={`py-2 px-3 text-right font-sans font-semibold ${
+                                  row.direction === 'improves'
+                                    ? 'text-emerald-700'
+                                    : row.direction === 'worsens'
+                                    ? 'text-rose-700'
+                                    : 'text-slate-500'
+                                }`}
+                              >
+                                {row.direction === 'improves'
+                                  ? 'Improves'
+                                  : row.direction === 'worsens'
+                                  ? 'Worsens'
+                                  : 'Neutral'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+              );
+            };
+
+            return (
+              <div className="space-y-2">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {renderSideCard(activeTrade.teamAName || 'Team A', teamAImpact)}
+                  {renderSideCard(activeTrade.teamBName || 'Team B', teamBImpact)}
+                </div>
+                {!teamAImpact.hasUploadedSkillSplits && (
+                  <p className="text-[11px] text-slate-500">
+                    Showing components available in the synced trade dataset
+                    (BPM, PER, Model 2 rotation share, cap flexibility, GP).
+                    Upload <code className="font-mono">player_games</code> CSV
+                    via Import Data to also break down all 7 Model 1 per-36
+                    skill splits (3PA/36, 3P%, TS%, AST/36, TOV/36, OREB/36,
+                    DREB/36).
+                  </p>
+                )}
+              </div>
+            );
+          })()}
+
+          {/* Historical Validation Benchmark Tables (from nba_trade_recommender/README.md) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="border border-slate-200 rounded-lg overflow-hidden">
+              <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-900">
+                  Model 1 Historical Validation (65 Trades · Elo Outcome)
+                </span>
+                <span className="font-mono text-slate-500">
+                  Elo Acc: {state.recommenderModels.model1.eloBenchmark.eloAccuracyPct}% vs{' '}
+                  {state.recommenderModels.model1.eloBenchmark.homeBaselineAccuracyPct}%
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-[11px] text-slate-500 bg-white">
+                      <th className="py-2 px-3">Population</th>
+                      <th className="py-2 px-2 text-right">Sides</th>
+                      <th className="py-2 px-2 text-right">Prec.</th>
+                      <th className="py-2 px-2 text-right">Recall</th>
+                      <th className="py-2 px-2 text-right">F1</th>
+                      <th className="py-2 px-3 text-right">Lift</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 font-mono tabular-nums">
+                    {state.recommenderModels.model1.validationRows.map((row) => (
+                      <tr key={row.population}>
+                        <td className="py-2 px-3 font-sans text-slate-800">
+                          {row.population}
+                        </td>
+                        <td className="py-2 px-2 text-right text-slate-600">
+                          {row.sides}
+                        </td>
+                        <td className="py-2 px-2 text-right font-semibold text-slate-900">
+                          {row.precisionPct}%
+                        </td>
+                        <td className="py-2 px-2 text-right text-slate-700">
+                          {row.recallPct}%
+                        </td>
+                        <td className="py-2 px-2 text-right text-slate-700">
+                          {row.f1.toFixed(3)}
+                        </td>
+                        <td className="py-2 px-3 text-right text-emerald-700 font-semibold">
+                          +{row.precisionLiftPp.toFixed(1)} pp
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="border border-slate-200 rounded-lg overflow-hidden">
+              <div className="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-xs">
+                <span className="font-semibold text-slate-900">
+                  Model 2 &amp; Combined Comparison (N=66 Scorable Sides)
+                </span>
+                <span className="font-mono text-slate-500">
+                  Spearman r={state.recommenderModels.model2.validationMetrics.spearmanR.toFixed(3)} (p=
+                  {state.recommenderModels.model2.validationMetrics.spearmanP})
+                </span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-[11px] text-slate-500 bg-white">
+                      <th className="py-2 px-3">Approach</th>
+                      <th className="py-2 px-2 text-right">Rec</th>
+                      <th className="py-2 px-2 text-right">Acc.</th>
+                      <th className="py-2 px-2 text-right">Prec.</th>
+                      <th className="py-2 px-2 text-right">Recall</th>
+                      <th className="py-2 px-3 text-right">Lift</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 font-mono tabular-nums">
+                    {state.recommenderModels.combinedValidation.scorableComparison.map(
+                      (row) => (
+                        <tr key={row.approach}>
+                          <td className="py-2 px-3 font-sans text-slate-800">
+                            {row.approach}
+                          </td>
+                          <td className="py-2 px-2 text-right text-slate-600">
+                            {row.recommended}
+                          </td>
+                          <td className="py-2 px-2 text-right text-slate-700">
+                            {row.accuracyPct}%
+                          </td>
+                          <td className="py-2 px-2 text-right font-semibold text-slate-900">
+                            {row.precisionPct}%
+                          </td>
+                          <td className="py-2 px-2 text-right text-slate-700">
+                            {row.recallPct}%
+                          </td>
+                          <td className="py-2 px-3 text-right text-emerald-700 font-semibold">
+                            +{row.precisionLiftPp.toFixed(1)} pp
+                          </td>
+                        </tr>
+                      )
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5">
+            <strong className="text-slate-900">Production Policy: </strong>
+            {state.recommenderModels.combinedValidation.productionPolicy}
+          </p>
+
+          {/* Official Upstream Figures Gallery */}
+          {state.recommenderModels.figures.length > 0 && (
+            <div className="space-y-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xs font-semibold text-slate-900">
+                  Upstream Validation &amp; Methodology Figures (
+                  {state.recommenderModels.figures.length} Synced Charts)
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {state.recommenderModels.figures.map((fig) => (
+                    <button
+                      key={fig.key}
+                      type="button"
+                      onClick={() => setActiveFigureKey(fig.key)}
+                      className={`px-2.5 py-1 text-[11px] font-medium rounded border cursor-pointer transition-colors ${
+                        activeFigureKey === fig.key
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                      }`}
+                    >
+                      {fig.title.replace('Model ', 'M')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {(() => {
+                const fig =
+                  state.recommenderModels.figures.find(
+                    (f) => f.key === activeFigureKey
+                  ) ?? state.recommenderModels.figures[0];
+                return (
+                  <div className="border border-slate-200 rounded-lg p-4 bg-slate-50/40 space-y-2.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="text-xs font-semibold text-slate-900">
+                        {fig.title}
+                      </span>
+                      <span className="text-[11px] text-slate-500">
+                        {fig.caption}
+                      </span>
+                    </div>
+                    <img
+                      src={fig.src}
+                      alt={fig.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full max-h-[460px] object-contain bg-white border border-slate-200 rounded"
+                    />
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Uploaded CSV Dataset Explorer */}
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">

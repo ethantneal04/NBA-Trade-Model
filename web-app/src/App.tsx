@@ -3,6 +3,7 @@ import { DataHooksView } from './components/DataHooksView';
 import { ImportModal } from './components/ImportModal';
 import { LlmArenaView } from './components/LlmArenaView';
 import { OverviewView } from './components/OverviewView';
+import { TeamExplorerPage } from './components/TeamExplorerPage';
 import { TopBar } from './components/TopBar';
 import { TradeLabView } from './components/TradeLabView';
 import { WorkshopDemoView } from './components/WorkshopDemoView';
@@ -12,6 +13,7 @@ import {
 } from './placeholders/dataPlaceholders';
 import type {
   CourtLabWorkspaceState,
+  LlmTradeRankingEntry,
   ModelEvaluationRun,
   NonLlmModelOutput,
   TeamMetricsProfile,
@@ -22,7 +24,7 @@ import { extractTeamMetricsFromTeamGamesCsv } from './utils/csvJsonEngine';
 import { loadHostedDataFiles } from './utils/hostedDataLoader';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>('team-explorer');
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [state, setState] = useState<CourtLabWorkspaceState>(
     createInitialWorkspaceState
@@ -122,6 +124,28 @@ export default function App() {
       />
 
       <main className="flex-1 w-full max-w-[1360px] mx-auto px-6 py-8">
+        {activeTab === 'team-explorer' && (
+          <TeamExplorerPage
+            state={state}
+            onSelectTeam={(selectedTeamId) =>
+              setState((prev) => ({ ...prev, selectedTeamId }))
+            }
+            onInspectTradeInLab={(tradeId) => {
+              setState((prev) => ({ ...prev, activeTradeId: tradeId }));
+              setActiveTab('trade-lab');
+            }}
+            onMergeLlmTradeRankings={(updates: Record<string, LlmTradeRankingEntry>) =>
+              setState((prev) => ({
+                ...prev,
+                llmTradeRankings: {
+                  ...prev.llmTradeRankings,
+                  ...updates,
+                },
+              }))
+            }
+          />
+        )}
+
         {activeTab === 'overview' && (
           <OverviewView
             state={state}
@@ -133,18 +157,6 @@ export default function App() {
         {activeTab === 'trade-lab' && (
           <TradeLabView
             state={state}
-            onSelectTeam={(selectedTeamId) =>
-              setState((prev) => ({ ...prev, selectedTeamId }))
-            }
-            onUpdateTeamMetrics={(profile) =>
-              setState((prev) => ({
-                ...prev,
-                teamMetrics: {
-                  ...prev.teamMetrics,
-                  [profile.teamId]: profile,
-                },
-              }))
-            }
             onSelectTrade={(tradeId) =>
               setState((prev) => ({ ...prev, activeTradeId: tradeId }))
             }
@@ -212,10 +224,28 @@ export default function App() {
                 };
               })
             }
+            onUpsertRunsBatch={(newRuns) =>
+              setState((prev) => {
+                const map = new Map(prev.modelRuns.map((r) => [r.id, r]));
+                for (const run of newRuns) {
+                  map.set(run.id, run);
+                }
+                return {
+                  ...prev,
+                  modelRuns: Array.from(map.values()),
+                };
+              })
+            }
             onAddCritique={(critique) =>
               setState((prev) => ({
                 ...prev,
                 critiques: [...prev.critiques, critique],
+              }))
+            }
+            onAddCritiquesBatch={(newCritiques) =>
+              setState((prev) => ({
+                ...prev,
+                critiques: [...prev.critiques, ...newCritiques],
               }))
             }
             onDeleteCritique={(id) =>

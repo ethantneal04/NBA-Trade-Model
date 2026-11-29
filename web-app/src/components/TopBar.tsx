@@ -9,10 +9,11 @@ interface TopBarProps {
 }
 
 const NAV_ITEMS: { id: WorkspaceTab; label: string }[] = [
+  { id: 'team-explorer', label: 'Team View' },
   { id: 'overview', label: 'Overview' },
   { id: 'trade-lab', label: 'Trade Lab' },
   { id: 'llm-arena', label: 'LLM Arena' },
-  { id: 'workshop-demo', label: 'Workshop & Demo' },
+  { id: 'workshop-demo', label: 'Workshop' },
   { id: 'data-hooks', label: 'Data & Hooks' },
 ];
 
@@ -28,7 +29,7 @@ export function TopBar({
       <div className="max-w-[1360px] mx-auto px-6 h-16 flex items-center justify-between gap-8">
         <button
           type="button"
-          onClick={() => onSelectTab('overview')}
+          onClick={() => onSelectTab('team-explorer')}
           className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-blue-700 rounded"
         >
           CourtLab

@@ -2,5 +2,5 @@
   "name": "CourtLab — NBA Trade Model & Multi-LLM Benchmark Arena",
   "description": "An academic analytics workbench combining an NBA trade simulator and non-LLM quantitative output slots with a multi-LLM evaluation, cross-model critique, and workshop demo suite.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

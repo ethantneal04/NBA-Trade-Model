@@ -1,4 +1,7 @@
-import { createInitialWorkspaceState } from '../placeholders/dataPlaceholders';
+import {
+  createInitialWorkspaceState,
+  NBA_TEAMS_CATALOG,
+} from '../placeholders/dataPlaceholders';
 import type {
   AlgorithmModificationLog,
   BenchmarkQuestion,
@@ -7,6 +10,7 @@ import type {
   DatasetStatisticsSpec,
   DatasetTableKey,
   LiteratureNoveltySpec,
+  LlmTradeRankingEntry,
   ModelEvaluationRun,
   NonLlmModelOutput,
   OpenSourceAttribution,
@@ -23,12 +27,39 @@ import {
   extractTeamMetricsFromTeamGamesCsv,
 } from './csvJsonEngine';
 
+const UPSTREAM_GENERATED_TRADES_URL =
+  'https://raw.githubusercontent.com/ethantneal04/NBA-Trade-Model/main/nba_trade_checker/generated_trades.json';
+
+interface UpstreamGeneratedTradePlayer {
+  player_id: string;
+  name: string;
+  team: string;
+  position?: string;
+  season_games?: number;
+  season_bpm?: number | null;
+  season_per?: number | null;
+}
+
+interface UpstreamGeneratedTradesPayload {
+  source_season_end_year?: number;
+  needs_review_trades?: Array<{
+    status?: string;
+    player_a: UpstreamGeneratedTradePlayer;
+    player_b: UpstreamGeneratedTradePlayer;
+    performance_similarity_score?: number | null;
+  }>;
+}
+
 async function fetchJsonSafe<T>(url: string): Promise<T | null> {
   try {
     const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) return null;
     const contentType = res.headers.get('content-type') ?? '';
-    if (!contentType.includes('application/json') && !url.endsWith('.json')) {
+    if (
+      !contentType.includes('application/json') &&
+      !contentType.includes('text/plain') &&
+      !url.endsWith('.json')
+    ) {
       return null;
     }
     return (await res.json()) as T;
@@ -83,8 +114,15 @@ export interface HostedLoadResult {
   loadedSources: string[];
 }
 
+function tradePairKey(aName: string, bName: string): string {
+  return [aName.trim().toLowerCase(), bName.trim().toLowerCase()]
+    .sort()
+    .join('|');
+}
+
 /**
  * Loads static JSON and CSV files hosted in `public/data/` (`./data/...`)
+ * plus live read-only updates from `ethantneal04/NBA-Trade-Model` (`main`)
  * so every visitor sees populated data automatically without localStorage.
  */
 export async function loadHostedDataFiles(): Promise<HostedLoadResult> {
@@ -152,6 +190,123 @@ export async function loadHostedDataFiles(): Promise<HostedLoadResult> {
         loadedSources.push('trades_and_non_llm.json');
       }
     }
+  }
+
+  // 3b. Live read-only check of upstream generated_trades.json on GitHub main
+  const liveGeneratedTrades = await fetchJsonSafe<UpstreamGeneratedTradesPayload>(
+    UPSTREAM_GENERATED_TRADES_URL
+  );
+  if (liveGeneratedTrades?.needs_review_trades?.length) {
+    const existingKeys = new Set(
+      state.trades
+        .filter(
+          (t) => t.teamAOutgoing.length === 1 && t.teamBOutgoing.length === 1
+        )
+        .map((t) => tradePairKey(t.teamAOutgoing[0].name, t.teamBOutgoing[0].name))
+    );
+    const endYear = liveGeneratedTrades.source_season_end_year ?? 2026;
+    const seasonStr = `${endYear - 1}-${String(endYear).slice(-2)}`;
+    const teamNameByAbbr = Object.fromEntries(
+      NBA_TEAMS_CATALOG.map((t) => [t.abbreviation, t.name])
+    );
+
+    const newTrades: TradeProposal[] = [];
+    liveGeneratedTrades.needs_review_trades.forEach((item, idx) => {
+      const a = item.player_a;
+      const b = item.player_b;
+      const key = tradePairKey(a.name, b.name);
+      if (existingKeys.has(key)) return;
+      existingKeys.add(key);
+
+      const bpmGap =
+        a.season_bpm != null && b.season_bpm != null
+          ? Number(Math.abs(a.season_bpm - b.season_bpm).toFixed(2))
+          : null;
+      const deltaA =
+        a.season_bpm != null && b.season_bpm != null
+          ? Number((b.season_bpm - a.season_bpm).toFixed(2))
+          : null;
+      const deltaB =
+        a.season_bpm != null && b.season_bpm != null
+          ? Number((a.season_bpm - b.season_bpm).toFixed(2))
+          : null;
+      const sim = item.performance_similarity_score ?? null;
+      newTrades.push({
+        id: `live-repo-gen-${endYear}-${idx + 1}`,
+        title: `${a.team} ↔ ${b.team}: ${a.name} for ${b.name}`,
+        season: seasonStr,
+        teamAName: teamNameByAbbr[a.team] ?? a.team,
+        teamBName: teamNameByAbbr[b.team] ?? b.team,
+        teamAOutgoing: [
+          {
+            id: `player-${a.player_id}`,
+            name: a.name,
+            assetType: 'player',
+            position: a.position,
+            salaryMillions: null,
+            notes: `${a.season_games ?? '—'} GP · BPM ${
+              a.season_bpm != null ? `${a.season_bpm >= 0 ? '+' : ''}${a.season_bpm}` : '—'
+            } · PER ${a.season_per ?? '—'}`,
+          },
+        ],
+        teamBOutgoing: [
+          {
+            id: `player-${b.player_id}`,
+            name: b.name,
+            assetType: 'player',
+            position: b.position,
+            salaryMillions: null,
+            notes: `${b.season_games ?? '—'} GP · BPM ${
+              b.season_bpm != null ? `${b.season_bpm >= 0 ? '+' : ''}${b.season_bpm}` : '—'
+            } · PER ${b.season_per ?? '—'}`,
+          },
+        ],
+        tradeContext: `Live from GitHub main generated_trades.json · Similarity ${sim ?? '—'} · |ΔBPM| ${bpmGap ?? '—'}.`,
+        salaryScreen: 'NEEDS_REVIEW',
+        salaryMatchMethod: 'bpm_similarity_only',
+        bpmGap,
+        similarityScore: sim,
+        capDeltaMillions: null,
+        sourceRepoFile: 'nba_trade_checker/generated_trades.json (live main)',
+        model1BpmDeltaTeamA: deltaA,
+        model1BpmDeltaTeamB: deltaB,
+        model1BpmGateTeamA: deltaA !== null ? deltaA >= -1.5 : null,
+        model1BpmGateTeamB: deltaB !== null ? deltaB >= -1.5 : null,
+        model2EstimatedImpactTeamA:
+          deltaA !== null && deltaA > 0 ? Number((deltaA * 0.125).toFixed(3)) : null,
+        model2EstimatedImpactTeamB:
+          deltaB !== null && deltaB > 0 ? Number((deltaB * 0.125).toFixed(3)) : null,
+      });
+    });
+
+    if (newTrades.length > 0) {
+      state.trades = [...newTrades, ...state.trades];
+    }
+    loadedSources.push('github:main/generated_trades.json');
+  }
+
+  // 3c. Optional Pre-Computed LLM Trade Rankings (`./data/llm_trade_rankings.json`)
+  const rankingsPayload = await fetchJsonSafe<{
+    rankings?: Record<string, LlmTradeRankingEntry>;
+  }>('./data/llm_trade_rankings.json');
+  if (
+    rankingsPayload?.rankings &&
+    Object.keys(rankingsPayload.rankings).length > 0
+  ) {
+    state.llmTradeRankings = {
+      ...state.llmTradeRankings,
+      ...rankingsPayload.rankings,
+    };
+    loadedSources.push('llm_trade_rankings.json');
+  }
+
+  // 3d. Official Model 1 & Model 2 Recommender Summary (`./data/recommender_models.json`)
+  const recommenderPayload = await fetchJsonSafe<
+    import('../types/courtlab').RecommenderModelsSummary
+  >('./data/recommender_models.json');
+  if (recommenderPayload && typeof recommenderPayload === 'object') {
+    state.recommenderModels = recommenderPayload;
+    loadedSources.push('recommender_models.json');
   }
 
   // 4. Modular LLM Benchmark (`./data/llm_benchmark.json`)

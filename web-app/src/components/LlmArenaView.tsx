@@ -1,5 +1,14 @@
-import { Plus, Trash2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import {
+  Eye,
+  Loader2,
+  Lock,
+  MessageSquare,
+  Play,
+  Plus,
+  RefreshCw,
+  Trash2,
+} from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import type {
   BenchmarkQuestion,
   CaseTypeIndex,
@@ -10,9 +19,11 @@ import type {
   ModelEvaluationRun,
   PreExistingLlmConfig,
   PriorKnowledgeCase,
+  TeamMetricsProfile,
   TestSplitBenchmarkRow,
 } from '../types/courtlab';
 import { evaluateConsensus } from '../utils/consensusEngine';
+import { buildArenaInputPreview } from '../utils/llmPromptPreview';
 
 interface LlmArenaViewProps {
   state: CourtLabWorkspaceState;
@@ -20,7 +31,9 @@ interface LlmArenaViewProps {
   onUpsertQuestion: (updated: BenchmarkQuestion) => void;
   onUpsertModel: (updated: PreExistingLlmConfig) => void;
   onUpsertRun: (run: ModelEvaluationRun) => void;
+  onUpsertRunsBatch: (runs: ModelEvaluationRun[]) => void;
   onAddCritique: (critique: CrossModelCritique) => void;
+  onAddCritiquesBatch: (critiques: CrossModelCritique[]) => void;
   onDeleteCritique: (id: string) => void;
   onUpdateTestSplitRow: (row: TestSplitBenchmarkRow) => void;
 }
@@ -44,7 +57,9 @@ export function LlmArenaView({
   onUpsertQuestion,
   onUpsertModel,
   onUpsertRun,
+  onUpsertRunsBatch,
   onAddCritique,
+  onAddCritiquesBatch,
   onDeleteCritique,
   onUpdateTestSplitRow,
 }: LlmArenaViewProps) {
@@ -55,6 +70,16 @@ export function LlmArenaView({
   const [selectedRegime, setSelectedRegime] =
     useState<ConditioningRegime>('naive');
   const [selectedRound, setSelectedRound] = useState<number>(1);
+  const [selectedVariationId, setSelectedVariationId] = useState<string>('');
+  const [providerOverride, setProviderOverride] = useState<'model_id' | 'gemini'>(
+    'model_id'
+  );
+  const [liveLlmEnabled, setLiveLlmEnabled] = useState(false);
+  const [showInputPreview, setShowInputPreview] = useState(false);
+  const [isEvaluating, setIsEvaluating] = useState(false);
+  const [evalError, setEvalError] = useState<string | null>(null);
+  const [isCritiquing, setIsCritiquing] = useState(false);
+  const [critiqueError, setCritiqueError] = useState<string | null>(null);
 
   const [newVariationLabel, setNewVariationLabel] = useState('');
   const [newVariationPrompt, setNewVariationPrompt] = useState('');
@@ -70,9 +95,50 @@ export function LlmArenaView({
   const [critiqueSuggestion, setCritiqueSuggestion] = useState('');
   const [critiqueRevisedPred, setCritiqueRevisedPred] = useState('');
 
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/llm-capabilities')
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          caps: {
+            liveLlmEnabled?: boolean;
+            hasGeminiKey?: boolean;
+            hasHfToken?: boolean;
+          } | null
+        ) => {
+          if (!active || !caps) return;
+          setLiveLlmEnabled(Boolean(caps.liveLlmEnabled));
+          if (!caps.hasHfToken && caps.hasGeminiKey) {
+            setProviderOverride('gemini');
+          }
+        }
+      )
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const activeCase =
     state.priorCases.find((c) => c.caseType === selectedCaseType) ??
     state.priorCases[0];
+
+  const linkedTrade = useMemo(
+    () =>
+      state.trades.find((t) => t.id === activeCase.linkedTradeId) ??
+      state.trades[0] ??
+      null,
+    [activeCase.linkedTradeId, state.trades]
+  );
+
+  const selectableTrades = useMemo(() => {
+    const head = state.trades.slice(0, 120);
+    if (linkedTrade && !head.some((t) => t.id === linkedTrade.id)) {
+      return [linkedTrade, ...head];
+    }
+    return head;
+  }, [linkedTrade, state.trades]);
 
   const activeQuestion = useMemo(() => {
     const existing = state.questions.find(
@@ -88,6 +154,12 @@ export function LlmArenaView({
       variations: [],
     } satisfies BenchmarkQuestion;
   }, [activeCase.id, selectedDifficulty, state.questions]);
+
+  useEffect(() => {
+    setSelectedVariationId('');
+    setEvalError(null);
+    setCritiqueError(null);
+  }, [activeCase.id, selectedDifficulty]);
 
   const matchingRuns = useMemo(
     () =>
@@ -199,6 +271,203 @@ export function LlmArenaView({
     setCritiqueGap('');
     setCritiqueSuggestion('');
     setCritiqueRevisedPred('');
+  }
+
+  function findTeamProfile(teamName: string): TeamMetricsProfile | null {
+    const low = teamName.trim().toLowerCase();
+    const norm = low === 'los angeles clippers' ? 'la clippers' : low;
+    return (
+      Object.values(state.teamMetrics).find(
+        (t) =>
+          t.teamName.toLowerCase() === norm ||
+          t.abbreviation.toLowerCase() === norm
+      ) ?? null
+    );
+  }
+
+  const arenaInputPreview = useMemo(() => {
+    const variation = activeQuestion.variations.find(
+      (v) => v.id === selectedVariationId
+    );
+    const priorCritiques = state.critiques.filter(
+      (c) => c.caseId === activeCase.id && c.roundNumber < selectedRound
+    );
+    return buildArenaInputPreview({
+      caseData: activeCase,
+      question: activeQuestion,
+      variationPrompt: variation?.promptText,
+      conditioningRegime: selectedRegime,
+      roundNumber: selectedRound,
+      trade: linkedTrade,
+      teamAProfile: linkedTrade ? findTeamProfile(linkedTrade.teamAName) : null,
+      teamBProfile: linkedTrade ? findTeamProfile(linkedTrade.teamBName) : null,
+      teamNeedsByAbbr: state.recommenderModels?.teamNeedsByAbbr,
+      priorCritiques,
+    });
+  }, [
+    activeCase,
+    activeQuestion,
+    linkedTrade,
+    selectedRegime,
+    selectedRound,
+    selectedVariationId,
+    state.critiques,
+    state.recommenderModels?.teamNeedsByAbbr,
+    state.teamMetrics,
+  ]);
+
+  async function handleRunArenaModels() {
+    if (isEvaluating || state.llmModels.length === 0) return;
+    setIsEvaluating(true);
+    setEvalError(null);
+    try {
+      const variation = activeQuestion.variations.find(
+        (v) => v.id === selectedVariationId
+      );
+      const priorCritiques = state.critiques.filter(
+        (c) => c.caseId === activeCase.id && c.roundNumber < selectedRound
+      );
+      const res = await fetch('/api/arena-eval', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          caseData: activeCase,
+          question: activeQuestion,
+          variationPrompt: variation?.promptText,
+          conditioningRegime: selectedRegime,
+          roundNumber: selectedRound,
+          trade: linkedTrade,
+          teamAProfile: linkedTrade
+            ? findTeamProfile(linkedTrade.teamAName)
+            : null,
+          teamBProfile: linkedTrade
+            ? findTeamProfile(linkedTrade.teamBName)
+            : null,
+          models: state.llmModels,
+          priorCritiques,
+          providerOverride,
+        }),
+      });
+      const payload = (await res.json().catch(() => null)) as {
+        error?: string;
+        runs?: ModelEvaluationRun[];
+        errors?: Array<{ modelId: string; message: string }>;
+      } | null;
+      if (!res.ok) {
+        throw new Error(
+          payload?.error || `Evaluation request failed (${res.status}).`
+        );
+      }
+      if (payload?.runs && payload.runs.length > 0) {
+        onUpsertRunsBatch(payload.runs);
+      }
+      if (payload?.errors && payload.errors.length > 0) {
+        setEvalError(
+          payload.errors.map((e) => `${e.modelId}: ${e.message}`).join(' | ')
+        );
+      }
+    } catch (err: unknown) {
+      setEvalError(
+        err instanceof Error ? err.message : 'Failed to run model evaluation.'
+      );
+    } finally {
+      setIsEvaluating(false);
+    }
+  }
+
+  async function handleRunPeerCritiques() {
+    if (isCritiquing) return;
+    const populatedRuns = matchingRuns.filter(
+      (r) => r.predictedClass.trim() !== '' || r.answerText.trim() !== ''
+    );
+    if (populatedRuns.length < 2) {
+      setCritiqueError(
+        'Run or enter at least 2 model responses in Consensus & Rounds for this round before running cross-model critiques.'
+      );
+      return;
+    }
+    setIsCritiquing(true);
+    setCritiqueError(null);
+    try {
+      const res = await fetch('/api/arena-critique', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          caseData: activeCase,
+          question: activeQuestion,
+          roundNumber: selectedRound,
+          runs: populatedRuns,
+          models: state.llmModels,
+          providerOverride,
+        }),
+      });
+      const payload = (await res.json().catch(() => null)) as {
+        error?: string;
+        critiques?: CrossModelCritique[];
+        errors?: Array<{ pair: string; message: string }>;
+      } | null;
+      if (!res.ok) {
+        throw new Error(
+          payload?.error || `Critique request failed (${res.status}).`
+        );
+      }
+      if (payload?.critiques && payload.critiques.length > 0) {
+        onAddCritiquesBatch(payload.critiques);
+      }
+      if (payload?.errors && payload.errors.length > 0) {
+        setCritiqueError(
+          payload.errors.map((e) => `${e.pair}: ${e.message}`).join(' | ')
+        );
+      }
+    } catch (err: unknown) {
+      setCritiqueError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to generate cross-model critiques.'
+      );
+    } finally {
+      setIsCritiquing(false);
+    }
+  }
+
+  function handleSyncTestSplitsFromRuns() {
+    const qDiffMap = new Map<string, DifficultyLevel>();
+    for (const q of state.questions) {
+      qDiffMap.set(q.id, q.difficulty);
+    }
+    for (const row of state.testSplitRows) {
+      if (row.modelId === 'non-llm') continue;
+      const modelRuns = state.modelRuns.filter((r) => r.modelId === row.modelId);
+      if (modelRuns.length === 0) continue;
+
+      const avg = (nums: (number | null | undefined)[]) => {
+        const clean = nums.filter(
+          (n): n is number => n !== null && n !== undefined && Number.isFinite(n)
+        );
+        return clean.length > 0
+          ? Number(
+              (clean.reduce((s, n) => s + n, 0) / clean.length).toFixed(1)
+            )
+          : null;
+      };
+
+      const easyRuns = modelRuns.filter(
+        (r) => qDiffMap.get(r.questionId) === 'easy'
+      );
+      const hardRuns = modelRuns.filter(
+        (r) => qDiffMap.get(r.questionId) === 'hard'
+      );
+
+      onUpdateTestSplitRow({
+        ...row,
+        easyAccuracyPct: avg(easyRuns.map((r) => r.accuracyGradePct)),
+        easyTop1ConfPct: avg(easyRuns.map((r) => r.top1ConfidencePct)),
+        hardAccuracyPct: avg(hardRuns.map((r) => r.accuracyGradePct)),
+        hardTop1ConfPct: avg(hardRuns.map((r) => r.top1ConfidencePct)),
+        selfCreatedAccuracyPct: avg(modelRuns.map((r) => r.accuracyGradePct)),
+        selfCreatedTop1ConfPct: avg(modelRuns.map((r) => r.top1ConfidencePct)),
+      });
+    }
   }
 
   function computeRegimeStats(regime: ConditioningRegime) {
@@ -338,7 +607,7 @@ export function LlmArenaView({
                   Linked Trade Proposal
                 </label>
                 <select
-                  value={activeCase.linkedTradeId}
+                  value={linkedTrade?.id ?? activeCase.linkedTradeId}
                   onChange={(e) =>
                     onUpdateCase({
                       ...activeCase,
@@ -347,7 +616,7 @@ export function LlmArenaView({
                   }
                   className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:border-blue-700"
                 >
-                  {state.trades.map((t) => (
+                  {selectableTrades.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.title || t.id}
                     </option>
@@ -529,57 +798,184 @@ export function LlmArenaView({
       {/* SUB-TAB 2: Multi-Model Consensus & Context Escalation Rounds */}
       {subTab === 'consensus-rounds' && (
         <div className="space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <div>
-                <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                  Conditioning Regime
-                </label>
-                <select
-                  value={selectedRegime}
-                  onChange={(e) =>
-                    setSelectedRegime(e.target.value as ConditioningRegime)
-                  }
-                  className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-md"
-                >
-                  {Object.entries(REGIME_LABELS).map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-[11px] font-medium text-slate-500 mb-1">
-                  Context Round
-                </label>
-                <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md">
-                  {[1, 2, 3].map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setSelectedRound(r)}
-                      className={`px-3 py-1 text-xs font-mono rounded cursor-pointer ${
-                        selectedRound === r
-                          ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      R{r}
-                    </button>
-                  ))}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-wrap items-end gap-3">
+                <div>
+                  <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                    Conditioning Regime
+                  </label>
+                  <select
+                    value={selectedRegime}
+                    onChange={(e) =>
+                      setSelectedRegime(e.target.value as ConditioningRegime)
+                    }
+                    className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-md"
+                  >
+                    {Object.entries(REGIME_LABELS).map(([k, label]) => (
+                      <option key={k} value={k}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+
+                {activeQuestion.variations.length > 0 && (
+                  <div>
+                    <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                      Prompt Variant
+                    </label>
+                    <select
+                      value={selectedVariationId}
+                      onChange={(e) => setSelectedVariationId(e.target.value)}
+                      className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-md"
+                    >
+                      <option value="">Base {selectedDifficulty} query</option>
+                      {activeQuestion.variations.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                    Context Round
+                  </label>
+                  <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md">
+                    {[1, 2, 3].map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => setSelectedRound(r)}
+                        className={`px-3 py-1 text-xs font-mono rounded cursor-pointer whitespace-nowrap ${
+                          selectedRound === r
+                            ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        R{r}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {liveLlmEnabled && (
+                  <div>
+                    <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                      Inference Backend
+                    </label>
+                    <select
+                      value={providerOverride}
+                      onChange={(e) =>
+                        setProviderOverride(
+                          e.target.value as 'model_id' | 'gemini'
+                        )
+                      }
+                      className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-300 rounded-md"
+                    >
+                      <option value="model_id">
+                        Hugging Face Hub IDs (HF_TOKEN)
+                      </option>
+                      <option value="gemini">
+                        Gemini Hosted (GEMINI_API_KEY)
+                      </option>
+                    </select>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {liveLlmEnabled ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled={isEvaluating || state.llmModels.length === 0}
+                      onClick={() => void handleRunArenaModels()}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-md cursor-pointer whitespace-nowrap"
+                    >
+                      {isEvaluating ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          Running Models...
+                        </>
+                      ) : (
+                        <>
+                          <Play className="w-3.5 h-3.5" />
+                          Run Models (R{selectedRound})
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleAddModelSlot}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-md cursor-pointer whitespace-nowrap"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      Add Pre-Existing LLM Slot
+                    </button>
+                  </>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-md">
+                    <Lock className="w-3 h-3 text-slate-500" />
+                    Static Pre-Computed Mode (live API calls disabled)
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setShowInputPreview((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border rounded-md cursor-pointer whitespace-nowrap ${
+                    showInputPreview
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  {showInputPreview ? 'Hide Model Input' : 'View Model Input'}
+                </button>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleAddModelSlot}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-md cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Add Pre-Existing LLM Slot
-            </button>
+            {showInputPreview && (
+              <div className="border-t border-slate-200 pt-3 space-y-1.5">
+                <div className="text-[11px] font-semibold text-slate-700">
+                  Exact Prompt Input Sent for Case {activeCase.caseType} ·{' '}
+                  {selectedDifficulty.toUpperCase()} · Round {selectedRound} (
+                  {REGIME_LABELS[selectedRegime]})
+                </div>
+                <pre className="p-3 text-[11px] font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-md overflow-x-auto max-h-60 whitespace-pre-wrap">
+                  {arenaInputPreview}
+                </pre>
+              </div>
+            )}
+
+            {linkedTrade && (
+              <div className="text-xs text-slate-600 border-t border-slate-200 pt-3">
+                Linked Trade:{' '}
+                <span className="font-semibold text-slate-900">
+                  {linkedTrade.title}
+                </span>
+                {' · '}
+                <span>{linkedTrade.salaryScreen ?? 'NEEDS_REVIEW'}</span>
+                {linkedTrade.bpmGap !== null &&
+                  linkedTrade.bpmGap !== undefined && (
+                    <span className="font-mono">
+                      {' '}
+                      · |ΔBPM| {linkedTrade.bpmGap}
+                    </span>
+                  )}
+              </div>
+            )}
+
+            {evalError && (
+              <div className="px-3 py-2 text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-md">
+                {evalError}
+              </div>
+            )}
           </div>
 
           {/* Live Consensus & Hard-Case Escalation Evaluator */}
@@ -608,9 +1004,23 @@ export function LlmArenaView({
               </div>
             </div>
             <p className="text-xs text-slate-700">{consensus.detail}</p>
-            <p className="text-xs text-slate-600">
-              Methodology Next Step: {consensus.recommendedAction}
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <p className="text-xs text-slate-600">
+                Methodology Next Step: {consensus.recommendedAction}
+              </p>
+              {consensus.status === 'hard_escalate' && selectedRound < 3 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRound((r) => Math.min(3, r + 1));
+                    setSelectedRegime('full_context_multiturn');
+                  }}
+                  className="px-3 py-1.5 text-xs font-semibold text-white bg-amber-700 hover:bg-amber-800 rounded-md cursor-pointer whitespace-nowrap"
+                >
+                  Escalate to R{selectedRound + 1} with Full Context
+                </button>
+              )}
+            </div>
           </div>
 
           {/* Model Comparison Cards */}
@@ -863,33 +1273,61 @@ export function LlmArenaView({
           </section>
 
           <section className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-semibold text-slate-900">
                 Recorded Peer Critiques · Case Type {activeCase.caseType}
               </h2>
-              <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md">
-                {[1, 2, 3].map((r) => (
+              <div className="flex flex-wrap items-center gap-2">
+                {liveLlmEnabled && (
                   <button
-                    key={r}
                     type="button"
-                    onClick={() => setSelectedRound(r)}
-                    className={`px-2.5 py-1 text-xs font-mono rounded cursor-pointer ${
-                      selectedRound === r
-                        ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                        : 'text-slate-600'
-                    }`}
+                    disabled={isCritiquing}
+                    onClick={() => void handleRunPeerCritiques()}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed rounded-md cursor-pointer whitespace-nowrap"
                   >
-                    R{r}
+                    {isCritiquing ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        Generating Critiques...
+                      </>
+                    ) : (
+                      <>
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        Run Peer Critiques (R{selectedRound})
+                      </>
+                    )}
                   </button>
-                ))}
+                )}
+                <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-md">
+                  {[1, 2, 3].map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setSelectedRound(r)}
+                      className={`px-2.5 py-1 text-xs font-mono rounded cursor-pointer ${
+                        selectedRound === r
+                          ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                          : 'text-slate-600'
+                      }`}
+                    >
+                      R{r}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
+
+            {critiqueError && (
+              <div className="px-3 py-2 text-xs text-rose-800 bg-rose-50 border border-rose-200 rounded-md">
+                {critiqueError}
+              </div>
+            )}
 
             {activeCritiques.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500 border border-dashed border-slate-300 rounded-lg">
                 No cross-model critiques recorded for Case Type{' '}
-                {activeCase.caseType} Round {selectedRound} yet. Populate via
-                JSON import or log a critique on the left.
+                {activeCase.caseType} Round {selectedRound} yet. Click Run Peer
+                Critiques after scoring models, or log a critique on the left.
               </div>
             ) : (
               <div className="space-y-3">
@@ -996,15 +1434,26 @@ export function LlmArenaView({
           </section>
 
           <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-200">
-              <h2 className="text-base font-semibold text-slate-900">
-                Multi-Model Benchmark: Easy vs. Hard vs. Self-Created External
-                Test Data
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Directly addresses Demo Rubric (3): edit cells as experimental
-                measurements arrive, or leave blank until evaluated.
-              </p>
+            <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Multi-Model Benchmark: Easy vs. Hard vs. Self-Created External
+                  Test Data
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Syncs computed averages from your live Arena model runs or lets
+                  you enter offline measurements manually.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleSyncTestSplitsFromRuns}
+                disabled={state.modelRuns.length === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed rounded-md cursor-pointer whitespace-nowrap"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                Compute Splits from Arena Runs
+              </button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">

@@ -1,0 +1,40 @@
+{
+  "rankings": {
+    "BOS|screen-2026-912": {
+      "tradeId": "screen-2026-912",
+      "teamId": "BOS",
+      "naiveScore": 85,
+      "naiveRationale": "Acquiring an MVP-caliber center like Joel Embiid provides an elite interior presence that transforms the Celtics into a virtually unstoppable force despite the loss of a superstar wing.",
+      "contextScore": 85,
+      "contextRationale": "The trade provides a significant talent upgrade via Embiid while maintaining cap compliance and positive performance metrics, though the injury history introduces some risk.",
+      "modelName": "gemini-3.1-flash-lite",
+      "updatedAt": "2026-11-29T09:07:53.535Z",
+      "naiveInputPrompt": "Selected Team: Boston Celtics (BOS)\nCandidate Trades:\n- tradeId=\"screen-2026-912\": Boston Celtics sends [Jaylen Brown] to Philadelphia 76ers for [Joel Embiid]\n- tradeId=\"screen-2026-1726\": Boston Celtics sends [Sam Hauser] to Phoenix Suns for [Grayson Allen]\n- tradeId=\"screen-2026-002\": Boston Celtics sends [Jaylen Brown] to New York Knicks for [Karl-Anthony Towns]\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]",
+      "contextInputPrompt": "Team: Boston Celtics (BOS) | Season: 2025-26 | Record: 56-26\nRatings: ORtg=118.1, DRtg=110.1, Net=8, Pace=97\nPayroll: $187.5M (Over Cap / Non-Tax)\n7 Evaluation Metrics: Three-Point Volume=46.7% (42.1 3PA/G), Playmaking=58.5% (24.6 AST/G), Three-Point Accuracy=36.7%, Scoring Efficiency=58.3% TS (55.3% eFG), Ball Security=89.5% (10.5% TOV), Offensive Rebounding=29.2%, Defensive Rebounding=75.7%\nModel 1 Team Deficiencies (<50th pct): Playmaking (AST/FGM · AST/100)\n\nCandidate Trades:\n- tradeId=\"screen-2026-912\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to Philadelphia 76ers for [Joel Embiid (C, $55.22M, 38 GP · BPM +4.9 · PER 24.7)] | CapDelta=$2.08M | Model1_BPM_Delta=+1.6 (PASS >= -1.5) | Model2_Positive_Lineup=+0.2 | |ΔBPM|=1.6 | SalaryScreen=PASS\n- tradeId=\"screen-2026-1726\": BOS sends [Sam Hauser (PF, $10.04M, 78 GP · BPM +0.6 · PER 11.9)] to Phoenix Suns for [Grayson Allen (SG, $16.88M, 51 GP · BPM +2.1 · PER 16.1)] | CapDelta=$6.84M | Model1_BPM_Delta=+1.5 (PASS >= -1.5) | Model2_Positive_Lineup=+0.188 | |ΔBPM|=1.5 | SalaryScreen=PASS\n- tradeId=\"screen-2026-002\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to New York Knicks for [Karl-Anthony Towns (C, $53.14M, 75 GP · BPM +3.3 · PER 22.0)] | CapDelta=$0M | Model1_BPM_Delta=0 (PASS >= -1.5) | Model2_Positive_Lineup=Filtered (<= 0 lineup Δ) | |ΔBPM|=0 | SalaryScreen=PASS\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]"
+    },
+    "BOS|screen-2026-1726": {
+      "tradeId": "screen-2026-1726",
+      "teamId": "BOS",
+      "naiveScore": 75,
+      "naiveRationale": "Grayson Allen offers a more dynamic scoring punch and improved shot-creation compared to Hauser's specialized perimeter shooting role.",
+      "contextScore": 75,
+      "contextRationale": "Grayson Allen offers a solid upgrade in efficiency and BPM, although the increased salary cost slightly complicates the team's cap flexibility.",
+      "modelName": "gemini-3.1-flash-lite",
+      "updatedAt": "2026-11-29T09:07:53.535Z",
+      "naiveInputPrompt": "Selected Team: Boston Celtics (BOS)\nCandidate Trades:\n- tradeId=\"screen-2026-912\": Boston Celtics sends [Jaylen Brown] to Philadelphia 76ers for [Joel Embiid]\n- tradeId=\"screen-2026-1726\": Boston Celtics sends [Sam Hauser] to Phoenix Suns for [Grayson Allen]\n- tradeId=\"screen-2026-002\": Boston Celtics sends [Jaylen Brown] to New York Knicks for [Karl-Anthony Towns]\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]",
+      "contextInputPrompt": "Team: Boston Celtics (BOS) | Season: 2025-26 | Record: 56-26\nRatings: ORtg=118.1, DRtg=110.1, Net=8, Pace=97\nPayroll: $187.5M (Over Cap / Non-Tax)\n7 Evaluation Metrics: Three-Point Volume=46.7% (42.1 3PA/G), Playmaking=58.5% (24.6 AST/G), Three-Point Accuracy=36.7%, Scoring Efficiency=58.3% TS (55.3% eFG), Ball Security=89.5% (10.5% TOV), Offensive Rebounding=29.2%, Defensive Rebounding=75.7%\nModel 1 Team Deficiencies (<50th pct): Playmaking (AST/FGM · AST/100)\n\nCandidate Trades:\n- tradeId=\"screen-2026-912\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to Philadelphia 76ers for [Joel Embiid (C, $55.22M, 38 GP · BPM +4.9 · PER 24.7)] | CapDelta=$2.08M | Model1_BPM_Delta=+1.6 (PASS >= -1.5) | Model2_Positive_Lineup=+0.2 | |ΔBPM|=1.6 | SalaryScreen=PASS\n- tradeId=\"screen-2026-1726\": BOS sends [Sam Hauser (PF, $10.04M, 78 GP · BPM +0.6 · PER 11.9)] to Phoenix Suns for [Grayson Allen (SG, $16.88M, 51 GP · BPM +2.1 · PER 16.1)] | CapDelta=$6.84M | Model1_BPM_Delta=+1.5 (PASS >= -1.5) | Model2_Positive_Lineup=+0.188 | |ΔBPM|=1.5 | SalaryScreen=PASS\n- tradeId=\"screen-2026-002\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to New York Knicks for [Karl-Anthony Towns (C, $53.14M, 75 GP · BPM +3.3 · PER 22.0)] | CapDelta=$0M | Model1_BPM_Delta=0 (PASS >= -1.5) | Model2_Positive_Lineup=Filtered (<= 0 lineup Δ) | |ΔBPM|=0 | SalaryScreen=PASS\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]"
+    },
+    "BOS|screen-2026-002": {
+      "tradeId": "screen-2026-002",
+      "teamId": "BOS",
+      "naiveScore": 50,
+      "naiveRationale": "Swapping Jaylen Brown for Karl-Anthony Towns sacrifices elite two-way wing play for frontcourt spacing, which disrupts the team's current perimeter-oriented defensive identity.",
+      "contextScore": 40,
+      "contextRationale": "This trade was penalized because it failed the Model 2 filter for positive lineup impact and offers no tangible improvement over the incumbent roster.",
+      "modelName": "gemini-3.1-flash-lite",
+      "updatedAt": "2026-11-29T09:07:53.535Z",
+      "naiveInputPrompt": "Selected Team: Boston Celtics (BOS)\nCandidate Trades:\n- tradeId=\"screen-2026-912\": Boston Celtics sends [Jaylen Brown] to Philadelphia 76ers for [Joel Embiid]\n- tradeId=\"screen-2026-1726\": Boston Celtics sends [Sam Hauser] to Phoenix Suns for [Grayson Allen]\n- tradeId=\"screen-2026-002\": Boston Celtics sends [Jaylen Brown] to New York Knicks for [Karl-Anthony Towns]\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]",
+      "contextInputPrompt": "Team: Boston Celtics (BOS) | Season: 2025-26 | Record: 56-26\nRatings: ORtg=118.1, DRtg=110.1, Net=8, Pace=97\nPayroll: $187.5M (Over Cap / Non-Tax)\n7 Evaluation Metrics: Three-Point Volume=46.7% (42.1 3PA/G), Playmaking=58.5% (24.6 AST/G), Three-Point Accuracy=36.7%, Scoring Efficiency=58.3% TS (55.3% eFG), Ball Security=89.5% (10.5% TOV), Offensive Rebounding=29.2%, Defensive Rebounding=75.7%\nModel 1 Team Deficiencies (<50th pct): Playmaking (AST/FGM · AST/100)\n\nCandidate Trades:\n- tradeId=\"screen-2026-912\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to Philadelphia 76ers for [Joel Embiid (C, $55.22M, 38 GP · BPM +4.9 · PER 24.7)] | CapDelta=$2.08M | Model1_BPM_Delta=+1.6 (PASS >= -1.5) | Model2_Positive_Lineup=+0.2 | |ΔBPM|=1.6 | SalaryScreen=PASS\n- tradeId=\"screen-2026-1726\": BOS sends [Sam Hauser (PF, $10.04M, 78 GP · BPM +0.6 · PER 11.9)] to Phoenix Suns for [Grayson Allen (SG, $16.88M, 51 GP · BPM +2.1 · PER 16.1)] | CapDelta=$6.84M | Model1_BPM_Delta=+1.5 (PASS >= -1.5) | Model2_Positive_Lineup=+0.188 | |ΔBPM|=1.5 | SalaryScreen=PASS\n- tradeId=\"screen-2026-002\": BOS sends [Jaylen Brown (SF, $53.14M, 71 GP · BPM +3.3 · PER 22.0)] to New York Knicks for [Karl-Anthony Towns (C, $53.14M, 75 GP · BPM +3.3 · PER 22.0)] | CapDelta=$0M | Model1_BPM_Delta=0 (PASS >= -1.5) | Model2_Positive_Lineup=Filtered (<= 0 lineup Δ) | |ΔBPM|=0 | SalaryScreen=PASS\n\nReturn JSON array ONLY: [{\"tradeId\": string, \"score\": 0-100, \"rationale\": \"1 sentence\"}]"
+    }
+  }
+}

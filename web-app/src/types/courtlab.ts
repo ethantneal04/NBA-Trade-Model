@@ -1,4 +1,5 @@
 export type WorkspaceTab =
+  | 'team-explorer'
   | 'overview'
   | 'trade-lab'
   | 'llm-arena'
@@ -66,6 +67,18 @@ export interface TradeProposal {
   teamAOutgoing: TradeAssetItem[];
   teamBOutgoing: TradeAssetItem[];
   tradeContext: string;
+  salaryScreen?: 'PASS' | 'NEEDS_REVIEW' | 'FAIL';
+  salaryMatchMethod?: string;
+  bpmGap?: number | null;
+  similarityScore?: number | null;
+  capDeltaMillions?: number | null;
+  sourceRepoFile?: string;
+  model1BpmDeltaTeamA?: number | null;
+  model1BpmDeltaTeamB?: number | null;
+  model1BpmGateTeamA?: boolean | null;
+  model1BpmGateTeamB?: boolean | null;
+  model2EstimatedImpactTeamA?: number | null;
+  model2EstimatedImpactTeamB?: number | null;
 }
 
 export interface ClassConfidenceItem {
@@ -239,19 +252,195 @@ export interface TeamMetricSeriesPoint {
 
 export interface TeamMetricsProfile {
   teamId: string;
+  nbaTeamId?: string;
   teamName: string;
   abbreviation: string;
   season: string;
   status: 'awaiting_input' | 'populated';
+  gamesPlayed?: number | null;
   offensiveRating: number | null;
   defensiveRating: number | null;
   netRating: number | null;
   pace: number | null;
   pointsPerGame: number | null;
   oppPointsPerGame: number | null;
+  trueShootingPct?: number | null;
+  efgPct?: number | null;
+  threePointVolumePct?: number | null;
+  threePointAttemptsPerGame?: number | null;
+  playmakingPct?: number | null;
+  assistsPerGame?: number | null;
+  threePointAccuracyPct?: number | null;
+  turnoverPct?: number | null;
+  ballSecurityPct?: number | null;
+  offensiveReboundPct?: number | null;
+  defensiveReboundPct?: number | null;
+  payrollMillions?: number | null;
+  capTierLabel?: string;
   wins: number | null;
   losses: number | null;
   trendSeries: TeamMetricSeriesPoint[];
+}
+
+export interface LlmTradeRankingEntry {
+  tradeId: string;
+  teamId: string;
+  naiveScore: number | null;
+  naiveRationale: string;
+  contextScore: number | null;
+  contextRationale: string;
+  modelName: string;
+  updatedAt: string;
+  naiveInputPrompt?: string;
+  contextInputPrompt?: string;
+}
+
+export interface RecommenderCategorySpec {
+  category: string;
+  teamMetric: string;
+  playerMetric: string;
+  direction: 'higher' | 'lower';
+}
+
+export interface Model1ValidationRow {
+  population: string;
+  tradesRepresented: number;
+  sides: number;
+  successful: number;
+  recommended: number;
+  correct: number;
+  incorrect: number;
+  precisionPct: number;
+  recallPct: number;
+  f1: number;
+  coveragePct: number;
+  baselinePct: number;
+  precisionLiftPp: number;
+  meanEloChange: number;
+  medianEloChange: number;
+}
+
+export interface CombinedValidationRow {
+  approach: string;
+  n: number;
+  recommended: number;
+  correct: number;
+  incorrect: number;
+  accuracyPct: number;
+  precisionPct: number;
+  recallPct: number;
+  f1: number;
+  precisionLiftPp: number;
+}
+
+export interface RecommenderFigureAsset {
+  key: string;
+  title: string;
+  caption: string;
+  src: string;
+  remoteUrl: string;
+}
+
+export interface TeamNeedsProfile {
+  teamId: string;
+  teamName: string;
+  deficiencyCount: number;
+  deficiencies: string[];
+  metrics: Record<
+    string,
+    {
+      label: string;
+      value: number | null;
+      favorablePercentile: number;
+      isDeficiency: boolean;
+    }
+  >;
+}
+
+export interface RecommenderModelsSummary {
+  syncedAtUtc: string;
+  sourceRepo: string;
+  sourceBranch: string;
+  dataAvailabilityNote: string;
+  snapshotEndDate: string;
+  syncedTradeCoverage: {
+    totalTrades: number;
+    eitherSidePassesModel1BpmGate: number;
+    bothSidesPassModel1BpmGate: number;
+  };
+  model1: {
+    name: string;
+    role: string;
+    bpmDeltaThreshold: number;
+    needsAlignmentMin: number;
+    weaknessPercentileThreshold: number;
+    rollingWindowGames: number;
+    priorSeasonMinMinutes: number;
+    currentSeasonSkillMinMinutes: number;
+    checksContractsOrCba: boolean;
+    categories: RecommenderCategorySpec[];
+    eloBenchmark: {
+      gamesEvaluated: number;
+      eloAccuracyPct: number;
+      homeBaselineAccuracyPct: number;
+      eloBrier: number;
+      homeBaselineBrier: number;
+      eloLogLoss: number;
+      homeBaselineLogLoss: number;
+    };
+    validationRows: Model1ValidationRow[];
+  };
+  model2: {
+    name: string;
+    role: string;
+    rotationMinutesTotal: number;
+    maxPlayerMinutes: number;
+    precedingTeamGames: number;
+    minBpmCoveragePct: number;
+    roleCompatibilityFeatures: string[];
+    qualityFormula: string;
+    retainsNegativeChanges: boolean;
+    checksContractsOrCba: boolean;
+    sampleFiltering: {
+      positiveIncomingParticipation: number;
+      excludedBelowCoverage: number;
+      evaluated: number;
+    };
+    validationMetrics: {
+      n: number;
+      actualImprovements: number;
+      predictedImprovements: number;
+      correctImprovements: number;
+      incorrectImprovements: number;
+      missedImprovements: number;
+      correctNonImprovements: number;
+      accuracyPct: number;
+      precisionPct: number;
+      recallPct: number;
+      f1: number;
+      specificityPct: number;
+      unconditionalRatePct: number;
+      precisionLiftPp: number;
+      spearmanR: number;
+      spearmanP: number;
+      kendallTau: number;
+      kendallP: number;
+    };
+  };
+  combinedValidation: {
+    productionPolicy: string;
+    scorableComparison: CombinedValidationRow[];
+  };
+  financeCollectionReport: {
+    source_repo?: string;
+    source_snapshot?: string;
+    historical_player_rows?: number;
+    team_payroll_rows?: number;
+    cap_rows?: number;
+    limitations?: string[];
+  } | null;
+  figures: RecommenderFigureAsset[];
+  teamNeedsByAbbr: Record<string, TeamNeedsProfile>;
 }
 
 export interface CourtLabWorkspaceState {
@@ -262,6 +451,8 @@ export interface CourtLabWorkspaceState {
   trades: TradeProposal[];
   activeTradeId: string;
   nonLlmOutputs: Record<string, NonLlmModelOutput>;
+  llmTradeRankings: Record<string, LlmTradeRankingEntry>;
+  recommenderModels: RecommenderModelsSummary | null;
   llmModels: PreExistingLlmConfig[];
   priorCases: PriorKnowledgeCase[];
   questions: BenchmarkQuestion[];

@@ -1,8 +1,311 @@
 {
-  "llmModels": [],
-  "priorCases": [],
-  "questions": [],
-  "modelRuns": [],
+  "llmModels": [
+    {
+      "id": "gemma-4-26b-a4b",
+      "displayName": "gemma-4-26b-a4b-it",
+      "providerOrHub": "Google Gemini Developer API (Open Weights)",
+      "downloadUrl": "https://ai.google.dev/gemma",
+      "parameterCount": "26B-A4B",
+      "roleInExperiment": "Sparse MoE open-weight Gemma evaluator (26B total / 4B active)",
+      "acknowledgement": "Gemma Terms of Use via Google AI"
+    },
+    {
+      "id": "gemma-4-31b",
+      "displayName": "gemma-4-31b-it",
+      "providerOrHub": "Google Gemini Developer API (Open Weights)",
+      "downloadUrl": "https://ai.google.dev/gemma",
+      "parameterCount": "31B",
+      "roleInExperiment": "Dense open-weight Gemma evaluator & peer critic (31B)",
+      "acknowledgement": "Gemma Terms of Use via Google AI"
+    },
+    {
+      "id": "gemini-31-flash-lite",
+      "displayName": "gemini-3.1-flash-lite",
+      "providerOrHub": "Google Gemini Developer API (Free Tier)",
+      "downloadUrl": "https://ai.google.dev/",
+      "parameterCount": "Flash-Lite",
+      "roleInExperiment": "Low-latency Gemini Lite evaluator",
+      "acknowledgement": "Google Gemini API Free Tier"
+    },
+    {
+      "id": "gemini-25-flash",
+      "displayName": "gemini-2.5-flash",
+      "providerOrHub": "Google Gemini Developer API (Free Tier)",
+      "downloadUrl": "https://ai.google.dev/",
+      "parameterCount": "Flash",
+      "roleInExperiment": "Balanced reasoning Gemini Flash arbiter",
+      "acknowledgement": "Google Gemini API Free Tier"
+    }
+  ],
+  "priorCases": [
+    {
+      "id": "case-type-1",
+      "caseType": 1,
+      "title": "Case Type 1 — Shooting & Playmaking Fit Upgrade",
+      "priorKnowledgeHypothesis": "When a team below league average in Three-Point Volume, Three-Point Accuracy, or Playmaking acquires a positive-BPM perimeter shooter/creator in a CBA-legal swap, overall offensive fit improves even if the outgoing player has higher raw PPG.",
+      "expectedOutcome": "Favorable Upgrade",
+      "commonKnowledgeBasis": "NBA spacing and assist creation raise team True Shooting %; positive BPM and lower turnover rate outperform empty high-usage scoring.",
+      "linkedTradeId": "repo-gen-09",
+      "supportingContext": ""
+    },
+    {
+      "id": "case-type-2",
+      "caseType": 2,
+      "title": "Case Type 2 — Rebounding & Ball Security Balance",
+      "priorKnowledgeHypothesis": "Trades exchanging turnover-prone scoring for stronger Offensive/Defensive Rebounding and Ball Security yield marginal-to-positive value for teams ranked in the bottom half of OREB%/DREB% or TOV%.",
+      "expectedOutcome": "Marginal / Neutral",
+      "commonKnowledgeBasis": "Possession battle gains (fewer turnovers + extra defensive rebounds) stabilize Net Rating even when headline star power looks lateral.",
+      "linkedTradeId": "screen-2026-001",
+      "supportingContext": ""
+    },
+    {
+      "id": "case-type-3",
+      "caseType": 3,
+      "title": "Case Type 3 — Salary Cap Apron & Talent-Match Trap",
+      "priorKnowledgeHypothesis": "A recognizable veteran swap that fails CBA salary matching (NEEDS_REVIEW / FAIL) or creates a wide negative |ΔBPM| gap and extra luxury-tax apron payroll should be downgraded from naive enthusiasm to Unfavorable.",
+      "expectedOutcome": "Unfavorable / Cap Trap",
+      "commonKnowledgeBasis": "Under the current NBA CBA, first/second-apron teams cannot absorb excess outgoing-vs-incoming salary, and older negative-BPM contracts restrict roster flexibility.",
+      "linkedTradeId": "repo-gen-02",
+      "supportingContext": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-c1-easy",
+      "caseId": "case-type-1",
+      "difficulty": "easy",
+      "baseQuery": "Based on the players swapped and general basketball knowledge, is this trade a Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap for the target team?",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-medium",
+      "caseId": "case-type-1",
+      "difficulty": "medium",
+      "baseQuery": "Compare how the incoming player addresses the team’s three-point volume, three-point accuracy, and playmaking weaknesses without worsening salary-cap flexibility.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-hard",
+      "caseId": "case-type-1",
+      "difficulty": "hard",
+      "baseQuery": "If the outgoing player scores more points per game but posts lower TS%, lower AST%, and higher turnover rate, reconcile raw box-score loss vs. efficiency and spacing gains.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c2-easy",
+      "caseId": "case-type-2",
+      "difficulty": "easy",
+      "baseQuery": "Does this swap improve roster balance across rebounding and ball security, or remain largely lateral (Marginal / Neutral)?",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-medium",
+      "caseId": "case-type-2",
+      "difficulty": "medium",
+      "baseQuery": "Weigh the possession value of Offensive/Defensive Rebounding % and Turnover % against any perimeter creation given up in this swap.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-hard",
+      "caseId": "case-type-2",
+      "difficulty": "hard",
+      "baseQuery": "When two rotation players have |ΔBPM| <= 0.5 but opposite skill profiles (rebounding vs. spacing), determine which team benefits more given current league-average splits.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c3-easy",
+      "caseId": "case-type-3",
+      "difficulty": "easy",
+      "baseQuery": "Evaluating both basketball talent and CBA salary-cap rules, should this trade be graded Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap?",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-medium",
+      "caseId": "case-type-3",
+      "difficulty": "medium",
+      "baseQuery": "Assess whether the incoming contract and Cap Δ violate apron constraints or widen |ΔBPM| enough to outweigh veteran name recognition.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-hard",
+      "caseId": "case-type-3",
+      "difficulty": "hard",
+      "baseQuery": "Reconcile a recognizable star/veteran name against poor prior-season BPM/PER, aging curve risk, and CBA apron restrictions to reach a final cap-adjusted verdict.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    }
+  ],
+  "modelRuns": [
+    {
+      "id": "run-gemma-4-26b-a4b-case-type-1-q-c1-easy-naive-r1",
+      "modelId": "gemma-4-26b-a4b",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The Knicks trade a defensive specialist for a young guard with significantly higher playmaking and scoring upside. This move directly addresses offensive fit improvements.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 12
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 3
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 30933,
+      "throughputPerSec": null
+    },
+    {
+      "id": "run-gemini-31-flash-lite-case-type-1-q-c1-easy-naive-r1",
+      "modelId": "gemini-31-flash-lite",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "This is a swap of two fringe rotation guards with minimal impact on either team's core competitive status. Neither player offers a significant enough upgrade to shift the needle for the Knicks or the Thunder.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 75,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 40964,
+      "throughputPerSec": null
+    },
+    {
+      "id": "run-gemma-4-31b-case-type-1-q-c1-easy-background_hypothesis-r1",
+      "modelId": "gemma-4-31b",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The acquisition of a perimeter shooter with a positive BPM delta improves team spacing and offensive efficiency. This aligns with the hypothesis that upgrading shooting and playmaking is a favorable fit.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 4
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 1
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 56112,
+      "throughputPerSec": null
+    },
+    {
+      "id": "run-gemini-31-flash-lite-case-type-1-q-c1-easy-background_hypothesis-r1",
+      "modelId": "gemini-31-flash-lite",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Jose Alvarado provides elite perimeter defense and high-IQ playmaking that upgrades the Knicks' depth relative to Mitchell's developing rookie profile. This trade improves overall offensive efficiency and spacing, aligning with the target team's competitive needs.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 12
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 3
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 1703,
+      "throughputPerSec": null
+    }
+  ],
   "critiques": [],
-  "testSplitRows": []
+  "testSplitRows": [
+    {
+      "id": "split-row-1",
+      "modelId": "gemma-4-26b-a4b",
+      "modelLabel": "gemma-4-26b-a4b-it (26B-A4B)",
+      "easyAccuracyPct": 95,
+      "easyTop1ConfPct": 85,
+      "hardAccuracyPct": null,
+      "hardTop1ConfPct": null,
+      "selfCreatedAccuracyPct": 95,
+      "selfCreatedTop1ConfPct": 85,
+      "notes": "Populated via Gemini offline fallback"
+    },
+    {
+      "id": "split-row-2",
+      "modelId": "gemma-4-31b",
+      "modelLabel": "gemma-4-31b-it (31B)",
+      "easyAccuracyPct": 100,
+      "easyTop1ConfPct": 95,
+      "hardAccuracyPct": null,
+      "hardTop1ConfPct": null,
+      "selfCreatedAccuracyPct": 100,
+      "selfCreatedTop1ConfPct": 95,
+      "notes": "Populated via Gemini offline fallback"
+    },
+    {
+      "id": "split-row-3",
+      "modelId": "gemini-31-flash-lite",
+      "modelLabel": "gemini-3.1-flash-lite (Flash-Lite)",
+      "easyAccuracyPct": 100,
+      "easyTop1ConfPct": 80,
+      "hardAccuracyPct": null,
+      "hardTop1ConfPct": null,
+      "selfCreatedAccuracyPct": 100,
+      "selfCreatedTop1ConfPct": 80,
+      "notes": "Populated via Gemini offline fallback"
+    },
+    {
+      "id": "split-row-4",
+      "modelId": "gemini-25-flash",
+      "modelLabel": "gemini-2.5-flash (Flash)",
+      "easyAccuracyPct": null,
+      "easyTop1ConfPct": null,
+      "hardAccuracyPct": null,
+      "hardTop1ConfPct": null,
+      "selfCreatedAccuracyPct": null,
+      "selfCreatedTop1ConfPct": null,
+      "notes": "Populated via Gemini offline fallback"
+    },
+    {
+      "id": "split-row-nonllm",
+      "modelId": "non-llm",
+      "modelLabel": "Team Non-LLM Model (Model 1 + Model 2 > 0)",
+      "easyAccuracyPct": 72.7,
+      "easyTop1ConfPct": 73.1,
+      "hardAccuracyPct": 66.7,
+      "hardTop1ConfPct": 73.1,
+      "selfCreatedAccuracyPct": 73.1,
+      "selfCreatedTop1ConfPct": 73.1,
+      "notes": "Historical precision from synced Model 1 + Model 2 > 0 validation"
+    }
+  ]
 }

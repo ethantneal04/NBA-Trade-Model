@@ -91,9 +91,9 @@ export function OverviewView({
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
               <span>NBA Trade Evaluation Platform</span>
               <span aria-hidden="true">·</span>
-              <span>Non-LLM + Multi-LLM Research Suite</span>
+              <span>Model 1 + Model 2 Non-LLM Suite</span>
               <span aria-hidden="true">·</span>
-              <span>Zero-Data Blank Scaffolding</span>
+              <span>Multi-LLM Benchmark Arena</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 text-balance max-w-2xl">
@@ -101,11 +101,14 @@ export function OverviewView({
             </h1>
 
             <p className="text-base text-slate-600 leading-relaxed max-w-2xl">
-              Every structural workflow, dataset schema, consensus analyzer,
-              conditioning ladder, and 18-minute workshop rubric is complete and
-              ready. All input datasets, non-LLM predictions, and pre-existing
-              LLM outputs remain blank until you upload CSV/JSON files or
-              populate the typed code hooks.
+              Synced read-only with the upstream{' '}
+              <code className="font-mono text-slate-800">
+                nba_trade_recommender
+              </code>{' '}
+              pipeline (Model 1 7-metric needs screen + BPM gate and Model 2
+              240-minute rotation quality ranker), paired with 2025–26 30-team
+              metrics, CBA salary screening, and Naive vs. Context-Conditioned
+              LLM ranking.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">

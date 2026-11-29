@@ -319,13 +319,55 @@ function avg(nums: number[]): number | null {
   return Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1));
 }
 
+const NBA_ID_TO_ABBR: Record<string, string> = {
+  '1610612737': 'ATL',
+  '1610612738': 'BOS',
+  '1610612751': 'BKN',
+  '1610612766': 'CHA',
+  '1610612741': 'CHI',
+  '1610612739': 'CLE',
+  '1610612742': 'DAL',
+  '1610612743': 'DEN',
+  '1610612765': 'DET',
+  '1610612744': 'GSW',
+  '1610612745': 'HOU',
+  '1610612754': 'IND',
+  '1610612746': 'LAC',
+  '1610612747': 'LAL',
+  '1610612763': 'MEM',
+  '1610612748': 'MIA',
+  '1610612749': 'MIL',
+  '1610612750': 'MIN',
+  '1610612740': 'NOP',
+  '1610612752': 'NYK',
+  '1610612760': 'OKC',
+  '1610612753': 'ORL',
+  '1610612755': 'PHI',
+  '1610612756': 'PHX',
+  '1610612757': 'POR',
+  '1610612758': 'SAC',
+  '1610612759': 'SAS',
+  '1610612761': 'TOR',
+  '1610612762': 'UTA',
+  '1610612764': 'WAS',
+};
+
 export function extractTeamMetricsFromTeamGamesCsv(
   rows: Record<string, string | number | null>[]
 ): Record<string, TeamMetricsProfile> {
   const grouped = new Map<string, Record<string, string | number | null>[]>();
   for (const row of rows) {
+    const teamIdRaw =
+      row.team_id !== null && row.team_id !== undefined
+        ? String(row.team_id).trim()
+        : '';
+    const mappedAbbr = NBA_ID_TO_ABBR[teamIdRaw];
     const abbrRaw =
-      row.team_abbreviation ?? row.team_abbr ?? row.abbreviation ?? row.team;
+      mappedAbbr ??
+      row.team_abbreviation ??
+      row.team_abbr ??
+      row.abbreviation ??
+      row.team;
     const nameRaw = row.team_name ?? row.team_display_name;
     const catalogMatch = NBA_TEAMS_CATALOG.find(
       (t) =>
@@ -353,18 +395,20 @@ export function extractTeamMetricsFromTeamGamesCsv(
       .filter(Boolean);
     const latestSeason =
       seasons.length > 0 ? seasons.sort()[seasons.length - 1] : '';
-    const seasonRows = latestSeason
-      ? teamRows.filter((r) => String(r.season ?? '') === latestSeason)
-      : teamRows;
+    const seasonRows = (
+      latestSeason
+        ? teamRows.filter((r) => String(r.season ?? '') === latestSeason)
+        : teamRows
+    ).sort((a, b) => String(a.game_date ?? '').localeCompare(String(b.game_date ?? '')));
 
     const ortgs = seasonRows
-      .map((r) => toFiniteNum(r.est_ortg ?? r.ortg ?? r.offensive_rating))
+      .map((r) => toFiniteNum(r.ortg_est ?? r.est_ortg ?? r.ortg ?? r.offensive_rating))
       .filter((n): n is number => n !== null);
     const drtgs = seasonRows
-      .map((r) => toFiniteNum(r.est_drtg ?? r.drtg ?? r.defensive_rating))
+      .map((r) => toFiniteNum(r.drtg_est ?? r.est_drtg ?? r.drtg ?? r.defensive_rating))
       .filter((n): n is number => n !== null);
     const paces = seasonRows
-      .map((r) => toFiniteNum(r.est_pace ?? r.pace))
+      .map((r) => toFiniteNum(r.pace_est ?? r.est_pace ?? r.pace))
       .filter((n): n is number => n !== null);
     const pts = seasonRows
       .map((r) => toFiniteNum(r.pts ?? r.points))
@@ -373,8 +417,49 @@ export function extractTeamMetricsFromTeamGamesCsv(
       .map((r) => toFiniteNum(r.opp_pts ?? r.opp_points))
       .filter((n): n is number => n !== null);
     const netRtgs = seasonRows
-      .map((r) => toFiniteNum(r.prior40_net_rtg ?? r.net_rating))
+      .map((r) => toFiniteNum(r.netrtg_est ?? r.prior40_net_rtg ?? r.net_rating))
       .filter((n): n is number => n !== null);
+    const tsVals = seasonRows
+      .map((r) => toFiniteNum(r.ts))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const efgVals = seasonRows
+      .map((r) => toFiniteNum(r.efg))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const threeParVals = seasonRows
+      .map((r) => toFiniteNum(r.three_par))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const astPctVals = seasonRows
+      .map((r) => toFiniteNum(r.ast_pct_proxy))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const tovPctVals = seasonRows
+      .map((r) => toFiniteNum(r.tov_pct_proxy))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const orebPctVals = seasonRows
+      .map((r) => toFiniteNum(r.oreb_pct))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const drebPctVals = seasonRows
+      .map((r) => toFiniteNum(r.dreb_pct))
+      .filter((n): n is number => n !== null)
+      .map((n) => (n <= 1 ? n * 100 : n));
+    const fg3aSum = seasonRows.reduce(
+      (acc, r) => acc + (toFiniteNum(r.fg3a) ?? 0),
+      0
+    );
+    const fg3mSum = seasonRows.reduce(
+      (acc, r) => acc + (toFiniteNum(r.fg3m) ?? 0),
+      0
+    );
+    const astSum = seasonRows.reduce(
+      (acc, r) => acc + (toFiniteNum(r.ast) ?? 0),
+      0
+    );
+    const avgTovPct = avg(tovPctVals);
 
     const avgOrtg = avg(ortgs);
     const avgDrtg = avg(drtgs);
@@ -388,6 +473,13 @@ export function extractTeamMetricsFromTeamGamesCsv(
     let losses = 0;
     let hasRecord = false;
     for (const r of seasonRows) {
+      const winFlag = toFiniteNum(r.win);
+      if (winFlag !== null) {
+        hasRecord = true;
+        if (winFlag >= 1) wins++;
+        else losses++;
+        continue;
+      }
       const p = toFiniteNum(r.pts);
       const op = toFiniteNum(r.opp_pts);
       if (p !== null && op !== null) {
@@ -397,22 +489,22 @@ export function extractTeamMetricsFromTeamGamesCsv(
       }
     }
 
-    const recentSlice = seasonRows.slice(-10);
+    const recentSlice = seasonRows.slice(-12);
     const trendSeries: TeamMetricSeriesPoint[] = recentSlice.map((r, idx) => {
-      const o = toFiniteNum(r.est_ortg ?? r.ortg ?? r.offensive_rating);
-      const d = toFiniteNum(r.est_drtg ?? r.drtg ?? r.defensive_rating);
+      const o = toFiniteNum(r.ortg_est ?? r.est_ortg ?? r.ortg ?? r.offensive_rating);
+      const d = toFiniteNum(r.drtg_est ?? r.est_drtg ?? r.drtg ?? r.defensive_rating);
       const net =
-        toFiniteNum(r.prior40_net_rtg ?? r.net_rating) ??
+        toFiniteNum(r.netrtg_est ?? r.prior40_net_rtg ?? r.net_rating) ??
         (o !== null && d !== null ? Number((o - d).toFixed(1)) : null);
       return {
         label:
           typeof r.game_date === 'string' && r.game_date.trim() !== ''
             ? r.game_date.trim()
             : `G${idx + 1}`,
-        offensiveRating: o,
-        defensiveRating: d,
-        netRating: net,
-        pace: toFiniteNum(r.est_pace ?? r.pace),
+        offensiveRating: o !== null ? Number(o.toFixed(1)) : null,
+        defensiveRating: d !== null ? Number(d.toFixed(1)) : null,
+        netRating: net !== null ? Number(net.toFixed(1)) : null,
+        pace: toFiniteNum(r.pace_est ?? r.est_pace ?? r.pace),
       };
     });
 
@@ -424,12 +516,32 @@ export function extractTeamMetricsFromTeamGamesCsv(
       abbreviation: catalogMatch?.abbreviation ?? teamId,
       season: latestSeason,
       status: 'populated',
+      gamesPlayed: seasonRows.length,
       offensiveRating: avgOrtg,
       defensiveRating: avgDrtg,
       netRating: computedNet,
       pace: avg(paces),
       pointsPerGame: avg(pts),
       oppPointsPerGame: avg(oppPts),
+      trueShootingPct: avg(tsVals),
+      efgPct: avg(efgVals),
+      threePointVolumePct: avg(threeParVals),
+      threePointAttemptsPerGame:
+        seasonRows.length > 0 && fg3aSum > 0
+          ? Number((fg3aSum / seasonRows.length).toFixed(1))
+          : null,
+      playmakingPct: avg(astPctVals),
+      assistsPerGame:
+        seasonRows.length > 0 && astSum > 0
+          ? Number((astSum / seasonRows.length).toFixed(1))
+          : null,
+      threePointAccuracyPct:
+        fg3aSum > 0 ? Number(((fg3mSum / fg3aSum) * 100).toFixed(1)) : null,
+      turnoverPct: avgTovPct,
+      ballSecurityPct:
+        avgTovPct !== null ? Number((100 - avgTovPct).toFixed(1)) : null,
+      offensiveReboundPct: avg(orebPctVals),
+      defensiveReboundPct: avg(drebPctVals),
       wins: hasRecord ? wins : null,
       losses: hasRecord ? losses : null,
       trendSeries,

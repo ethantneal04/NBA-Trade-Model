@@ -1,1 +1,3482 @@
-[]
+[
+  {
+    "teamId": "ATL",
+    "nbaTeamId": "1610612737",
+    "teamName": "Atlanta Hawks",
+    "abbreviation": "ATL",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 46,
+    "losses": 36,
+    "offensiveRating": 114.2,
+    "defensiveRating": 111.9,
+    "netRating": 2.3,
+    "pace": 103.3,
+    "pointsPerGame": 118.5,
+    "oppPointsPerGame": 116,
+    "trueShootingPct": 58.4,
+    "efgPct": 55.4,
+    "threePointVolumePct": 42.9,
+    "threePointAttemptsPerGame": 39.5,
+    "playmakingPct": 69.1,
+    "assistsPerGame": 30.1,
+    "threePointAccuracyPct": 37.1,
+    "turnoverPct": 11.7,
+    "ballSecurityPct": 88.3,
+    "offensiveReboundPct": 24.4,
+    "defensiveReboundPct": 74.5,
+    "payrollMillions": 187,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 120.4,
+        "defensiveRating": 105.1,
+        "netRating": 15.3,
+        "pace": 104.6
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 138.1,
+        "defensiveRating": 101.2,
+        "netRating": 36.9,
+        "pace": 105.7
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 115.6,
+        "defensiveRating": 114.7,
+        "netRating": 0.9,
+        "pace": 101.8
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 110.5,
+        "defensiveRating": 118,
+        "netRating": -7.6,
+        "pace": 92.3
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 125.3,
+        "defensiveRating": 115.1,
+        "netRating": 10.2,
+        "pace": 98.2
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 110.9,
+        "defensiveRating": 101,
+        "netRating": 9.9,
+        "pace": 101
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 116.8,
+        "defensiveRating": 90.8,
+        "netRating": 26.1,
+        "pace": 111.3
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 135.3,
+        "defensiveRating": 102.7,
+        "netRating": 32.6,
+        "pace": 104.2
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 109.4,
+        "defensiveRating": 112.5,
+        "netRating": -3.1,
+        "pace": 96
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 110.5,
+        "defensiveRating": 116.2,
+        "netRating": -5.7,
+        "pace": 105
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 121,
+        "defensiveRating": 99.6,
+        "netRating": 21.5,
+        "pace": 102.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 112.8,
+        "defensiveRating": 137.9,
+        "netRating": -25.1,
+        "pace": 103.7
+      }
+    ]
+  },
+  {
+    "teamId": "BOS",
+    "nbaTeamId": "1610612738",
+    "teamName": "Boston Celtics",
+    "abbreviation": "BOS",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 56,
+    "losses": 26,
+    "offensiveRating": 118.1,
+    "defensiveRating": 110.1,
+    "netRating": 8,
+    "pace": 97,
+    "pointsPerGame": 114.9,
+    "oppPointsPerGame": 107.2,
+    "trueShootingPct": 58.3,
+    "efgPct": 55.3,
+    "threePointVolumePct": 46.7,
+    "threePointAttemptsPerGame": 42.1,
+    "playmakingPct": 58.5,
+    "assistsPerGame": 24.6,
+    "threePointAccuracyPct": 36.7,
+    "turnoverPct": 10.5,
+    "ballSecurityPct": 89.5,
+    "offensiveReboundPct": 29.2,
+    "defensiveReboundPct": 75.7,
+    "payrollMillions": 187.5,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 91.8,
+        "defensiveRating": 101.7,
+        "netRating": -10,
+        "pace": 100.3
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 122.6,
+        "defensiveRating": 112.3,
+        "netRating": 10.3,
+        "pace": 97.1
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 118,
+        "defensiveRating": 110.5,
+        "netRating": 7.6,
+        "pace": 92.3
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 125.2,
+        "defensiveRating": 108.8,
+        "netRating": 16.5,
+        "pace": 91
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 101,
+        "defensiveRating": 110.9,
+        "netRating": -9.9,
+        "pace": 101
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 144.9,
+        "defensiveRating": 127.1,
+        "netRating": 17.7,
+        "pace": 101.5
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 140.7,
+        "defensiveRating": 106.8,
+        "netRating": 33.8,
+        "pace": 94.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 115.6,
+        "defensiveRating": 101.5,
+        "netRating": 14.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 123.5,
+        "defensiveRating": 111.5,
+        "netRating": 12,
+        "pace": 91.5
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 120,
+        "defensiveRating": 126.8,
+        "netRating": -6.8,
+        "pace": 88.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 134.1,
+        "defensiveRating": 109.9,
+        "netRating": 24.2,
+        "pace": 107.4
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 105.2,
+        "defensiveRating": 100.5,
+        "netRating": 4.7,
+        "pace": 107.4
+      }
+    ]
+  },
+  {
+    "teamId": "BKN",
+    "nbaTeamId": "1610612751",
+    "teamName": "Brooklyn Nets",
+    "abbreviation": "BKN",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 20,
+    "losses": 62,
+    "offensiveRating": 106.9,
+    "defensiveRating": 117.1,
+    "netRating": -10.1,
+    "pace": 98.8,
+    "pointsPerGame": 105.9,
+    "oppPointsPerGame": 115.9,
+    "trueShootingPct": 55.9,
+    "efgPct": 52,
+    "threePointVolumePct": 45.5,
+    "threePointAttemptsPerGame": 38.4,
+    "playmakingPct": 66.8,
+    "assistsPerGame": 25,
+    "threePointAccuracyPct": 34,
+    "turnoverPct": 13.7,
+    "ballSecurityPct": 86.3,
+    "offensiveReboundPct": 23.6,
+    "defensiveReboundPct": 74,
+    "payrollMillions": 152,
+    "capTierLabel": "Below Salary Cap",
+    "trendSeries": [
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 126.6,
+        "defensiveRating": 130.7,
+        "netRating": -4.2,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 89.9,
+        "defensiveRating": 121.6,
+        "netRating": -31.8,
+        "pace": 110.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 103.9,
+        "defensiveRating": 106.8,
+        "netRating": -2.9,
+        "pace": 102
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 99,
+        "defensiveRating": 116,
+        "netRating": -17,
+        "pace": 100
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 119.1,
+        "defensiveRating": 101.6,
+        "netRating": 17.5,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 90.6,
+        "defensiveRating": 123.2,
+        "netRating": -32.7,
+        "pace": 94.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 102.7,
+        "defensiveRating": 135.3,
+        "netRating": -32.6,
+        "pace": 104.2
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 121.3,
+        "defensiveRating": 115.3,
+        "netRating": 6,
+        "pace": 99.7
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 102.9,
+        "defensiveRating": 96.4,
+        "netRating": 6.4,
+        "pace": 93.3
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 89,
+        "defensiveRating": 116.4,
+        "netRating": -27.5,
+        "pace": 105.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 116.1,
+        "defensiveRating": 134.4,
+        "netRating": -18.3,
+        "pace": 93
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 100.7,
+        "defensiveRating": 135.6,
+        "netRating": -34.9,
+        "pace": 100.3
+      }
+    ]
+  },
+  {
+    "teamId": "CHA",
+    "nbaTeamId": "1610612766",
+    "teamName": "Charlotte Hornets",
+    "abbreviation": "CHA",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 44,
+    "losses": 38,
+    "offensiveRating": 116.7,
+    "defensiveRating": 111.8,
+    "netRating": 4.9,
+    "pace": 99.1,
+    "pointsPerGame": 116,
+    "oppPointsPerGame": 111.2,
+    "trueShootingPct": 58.9,
+    "efgPct": 55.2,
+    "threePointVolumePct": 48.7,
+    "threePointAttemptsPerGame": 43.3,
+    "playmakingPct": 64.3,
+    "assistsPerGame": 26.3,
+    "threePointAccuracyPct": 37.8,
+    "turnoverPct": 12.8,
+    "ballSecurityPct": 87.2,
+    "offensiveReboundPct": 30.5,
+    "defensiveReboundPct": 76.6,
+    "payrollMillions": 185.8,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 125.3,
+        "defensiveRating": 102.1,
+        "netRating": 23.2,
+        "pace": 99
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 134.1,
+        "defensiveRating": 90.1,
+        "netRating": 44,
+        "pace": 99.9
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 125.4,
+        "defensiveRating": 113.3,
+        "netRating": 12.1,
+        "pace": 90.9
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 117,
+        "defensiveRating": 121.1,
+        "netRating": -4.1,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 108.8,
+        "defensiveRating": 125.2,
+        "netRating": -16.5,
+        "pace": 91
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 123.2,
+        "defensiveRating": 90.6,
+        "netRating": 32.7,
+        "pace": 94.9
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 128.9,
+        "defensiveRating": 108.6,
+        "netRating": 20.3,
+        "pace": 98.5
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 131,
+        "defensiveRating": 109.6,
+        "netRating": 21.3,
+        "pace": 98.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 125.3,
+        "defensiveRating": 110.9,
+        "netRating": 14.4,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 111.5,
+        "defensiveRating": 123.5,
+        "netRating": -12,
+        "pace": 91.5
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 101.8,
+        "defensiveRating": 120.1,
+        "netRating": -18.3,
+        "pace": 98.3
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 116.4,
+        "defensiveRating": 101.6,
+        "netRating": 14.8,
+        "pace": 94.5
+      }
+    ]
+  },
+  {
+    "teamId": "CHI",
+    "nbaTeamId": "1610612741",
+    "teamName": "Chicago Bulls",
+    "abbreviation": "CHI",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 31,
+    "losses": 51,
+    "offensiveRating": 111,
+    "defensiveRating": 116.1,
+    "netRating": -5,
+    "pace": 104.3,
+    "pointsPerGame": 116.3,
+    "oppPointsPerGame": 121.5,
+    "trueShootingPct": 58,
+    "efgPct": 54.7,
+    "threePointVolumePct": 44.3,
+    "threePointAttemptsPerGame": 40.1,
+    "playmakingPct": 67.2,
+    "assistsPerGame": 28.5,
+    "threePointAccuracyPct": 35.6,
+    "turnoverPct": 12.7,
+    "ballSecurityPct": 87.3,
+    "offensiveReboundPct": 23.1,
+    "defensiveReboundPct": 75.5,
+    "payrollMillions": 177.9,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 119.5,
+        "defensiveRating": 112.3,
+        "netRating": 7.2,
+        "pace": 110.4
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 119.7,
+        "defensiveRating": 137.1,
+        "netRating": -17.5,
+        "pace": 114.5
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 103.7,
+        "defensiveRating": 120.2,
+        "netRating": -16.5,
+        "pace": 108.9
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 106.7,
+        "defensiveRating": 107.6,
+        "netRating": -0.9,
+        "pace": 116.2
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 110.3,
+        "defensiveRating": 124.8,
+        "netRating": -14.5,
+        "pace": 103.4
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 112.1,
+        "defensiveRating": 129,
+        "netRating": -16.9,
+        "pace": 112.4
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 97.1,
+        "defensiveRating": 137.5,
+        "netRating": -40.5,
+        "pace": 98.9
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 105.9,
+        "defensiveRating": 115.5,
+        "netRating": -9.6,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 118.3,
+        "defensiveRating": 89.9,
+        "netRating": 28.4,
+        "pace": 109.1
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 112.9,
+        "defensiveRating": 102.4,
+        "netRating": 10.4,
+        "pace": 105.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 95.8,
+        "defensiveRating": 118.1,
+        "netRating": -22.3,
+        "pace": 107.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 112.2,
+        "defensiveRating": 130.6,
+        "netRating": -18.4,
+        "pace": 114.1
+      }
+    ]
+  },
+  {
+    "teamId": "CLE",
+    "nbaTeamId": "1610612739",
+    "teamName": "Cleveland Cavaliers",
+    "abbreviation": "CLE",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 52,
+    "losses": 30,
+    "offensiveRating": 117,
+    "defensiveRating": 113,
+    "netRating": 4,
+    "pace": 101.8,
+    "pointsPerGame": 119.5,
+    "oppPointsPerGame": 115.4,
+    "trueShootingPct": 59.5,
+    "efgPct": 56.1,
+    "threePointVolumePct": 44.2,
+    "threePointAttemptsPerGame": 39.8,
+    "playmakingPct": 65.3,
+    "assistsPerGame": 28.3,
+    "threePointAccuracyPct": 36,
+    "turnoverPct": 11.7,
+    "ballSecurityPct": 88.3,
+    "offensiveReboundPct": 26.9,
+    "defensiveReboundPct": 74.4,
+    "payrollMillions": 211.9,
+    "capTierLabel": "Above 2nd Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 114.2,
+        "defensiveRating": 109,
+        "netRating": 5.1,
+        "pace": 97.2
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 141.3,
+        "defensiveRating": 136.1,
+        "netRating": 5.2,
+        "pace": 96.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 105.5,
+        "defensiveRating": 122.9,
+        "netRating": -17.4,
+        "pace": 97.6
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 134,
+        "defensiveRating": 115.1,
+        "netRating": 18.9,
+        "pace": 111.2
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 120.4,
+        "defensiveRating": 111.5,
+        "netRating": 8.9,
+        "pace": 101.3
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 116,
+        "defensiveRating": 130.4,
+        "netRating": -14.4,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 117.3,
+        "defensiveRating": 110.3,
+        "netRating": 7,
+        "pace": 100.6
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 118.7,
+        "defensiveRating": 109.6,
+        "netRating": 9.1,
+        "pace": 98.6
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 136.7,
+        "defensiveRating": 121.3,
+        "netRating": 15.4,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 116.2,
+        "defensiveRating": 110.5,
+        "netRating": 5.7,
+        "pace": 105
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 99.6,
+        "defensiveRating": 121,
+        "netRating": -21.5,
+        "pace": 102.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 127.7,
+        "defensiveRating": 114.9,
+        "netRating": 12.8,
+        "pace": 101.8
+      }
+    ]
+  },
+  {
+    "teamId": "DAL",
+    "nbaTeamId": "1610612742",
+    "teamName": "Dallas Mavericks",
+    "abbreviation": "DAL",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 26,
+    "losses": 56,
+    "offensiveRating": 109.2,
+    "defensiveRating": 114.6,
+    "netRating": -5.3,
+    "pace": 103.6,
+    "pointsPerGame": 114.1,
+    "oppPointsPerGame": 119.6,
+    "trueShootingPct": 56.4,
+    "efgPct": 52.7,
+    "threePointVolumePct": 35.5,
+    "threePointAttemptsPerGame": 31.9,
+    "playmakingPct": 60.4,
+    "assistsPerGame": 25.3,
+    "threePointAccuracyPct": 34.4,
+    "turnoverPct": 12.1,
+    "ballSecurityPct": 87.9,
+    "offensiveReboundPct": 23.2,
+    "defensiveReboundPct": 74.1,
+    "payrollMillions": 185.1,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 124.4,
+        "defensiveRating": 131,
+        "netRating": -6.6,
+        "pace": 95.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 113.7,
+        "defensiveRating": 118.9,
+        "netRating": -5.2,
+        "pace": 104.3
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 127.5,
+        "defensiveRating": 134.1,
+        "netRating": -6.6,
+        "pace": 105.9
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 96.3,
+        "defensiveRating": 89.5,
+        "netRating": 6.7,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 89.4,
+        "defensiveRating": 118,
+        "netRating": -28.5,
+        "pace": 105.1
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 91.8,
+        "defensiveRating": 114,
+        "netRating": -22.2,
+        "pace": 107.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 115.5,
+        "defensiveRating": 125.5,
+        "netRating": -10,
+        "pace": 110
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 128,
+        "defensiveRating": 122.3,
+        "netRating": 5.7,
+        "pace": 104.7
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 97.3,
+        "defensiveRating": 109.6,
+        "netRating": -12.3,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 110.8,
+        "defensiveRating": 116,
+        "netRating": -5.2,
+        "pace": 96.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 119.9,
+        "defensiveRating": 138.8,
+        "netRating": -19,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 130.6,
+        "defensiveRating": 112.2,
+        "netRating": 18.4,
+        "pace": 114.1
+      }
+    ]
+  },
+  {
+    "teamId": "DEN",
+    "nbaTeamId": "1610612743",
+    "teamName": "Denver Nuggets",
+    "abbreviation": "DEN",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 54,
+    "losses": 28,
+    "offensiveRating": 120.3,
+    "defensiveRating": 115.3,
+    "netRating": 5.1,
+    "pace": 100.2,
+    "pointsPerGame": 122.1,
+    "oppPointsPerGame": 116.9,
+    "trueShootingPct": 61.6,
+    "efgPct": 57.7,
+    "threePointVolumePct": 40.8,
+    "threePointAttemptsPerGame": 35.8,
+    "playmakingPct": 66.5,
+    "assistsPerGame": 29,
+    "threePointAccuracyPct": 39.6,
+    "turnoverPct": 10.9,
+    "ballSecurityPct": 89.1,
+    "offensiveReboundPct": 23.6,
+    "defensiveReboundPct": 75.3,
+    "payrollMillions": 191.6,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-20",
+        "offensiveRating": 128.6,
+        "defensiveRating": 122.3,
+        "netRating": 6.4,
+        "pace": 94.1
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 126.9,
+        "defensiveRating": 111,
+        "netRating": 15.9,
+        "pace": 100.9
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 128.5,
+        "defensiveRating": 126.5,
+        "netRating": 2.1,
+        "pace": 97.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 134.1,
+        "defensiveRating": 127.5,
+        "netRating": 6.6,
+        "pace": 105.9
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 127.1,
+        "defensiveRating": 121.4,
+        "netRating": 5.6,
+        "pace": 106.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 123.3,
+        "defensiveRating": 98.9,
+        "netRating": 24.5,
+        "pace": 94.1
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 122.9,
+        "defensiveRating": 110.6,
+        "netRating": 12.3,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 123.9,
+        "defensiveRating": 122.1,
+        "netRating": 1.8,
+        "pace": 99.4
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 129.3,
+        "defensiveRating": 124.6,
+        "netRating": 4.7,
+        "pace": 95.9
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 135.8,
+        "defensiveRating": 118.8,
+        "netRating": 17,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 122.7,
+        "defensiveRating": 103.4,
+        "netRating": 19.3,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 126.4,
+        "defensiveRating": 116.5,
+        "netRating": 9.9,
+        "pace": 101.3
+      }
+    ]
+  },
+  {
+    "teamId": "DET",
+    "nbaTeamId": "1610612765",
+    "teamName": "Detroit Pistons",
+    "abbreviation": "DET",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 60,
+    "losses": 22,
+    "offensiveRating": 115.6,
+    "defensiveRating": 107.5,
+    "netRating": 8.1,
+    "pace": 101.4,
+    "pointsPerGame": 117.8,
+    "oppPointsPerGame": 109.6,
+    "trueShootingPct": 58.3,
+    "efgPct": 54.6,
+    "threePointVolumePct": 34.5,
+    "threePointAttemptsPerGame": 30.9,
+    "playmakingPct": 64.1,
+    "assistsPerGame": 27.8,
+    "threePointAccuracyPct": 35.6,
+    "turnoverPct": 12.3,
+    "ballSecurityPct": 87.7,
+    "offensiveReboundPct": 30.9,
+    "defensiveReboundPct": 74.2,
+    "payrollMillions": 185.1,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 116.4,
+        "defensiveRating": 113.3,
+        "netRating": 3.1,
+        "pace": 97.1
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 114.7,
+        "defensiveRating": 115.6,
+        "netRating": -0.9,
+        "pace": 101.8
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 123.6,
+        "defensiveRating": 103.5,
+        "netRating": 20.1,
+        "pace": 104.3
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 109.5,
+        "defensiveRating": 87.4,
+        "netRating": 22.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 102.7,
+        "defensiveRating": 106.4,
+        "netRating": -3.7,
+        "pace": 97
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 127.7,
+        "defensiveRating": 116.7,
+        "netRating": 11.1,
+        "pace": 99.4
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 108.8,
+        "defensiveRating": 104,
+        "netRating": 4.8,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 125.5,
+        "defensiveRating": 100.6,
+        "netRating": 24.9,
+        "pace": 92.5
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 101.4,
+        "defensiveRating": 116.6,
+        "netRating": -15.2,
+        "pace": 105.5
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 142.3,
+        "defensiveRating": 115.3,
+        "netRating": 27,
+        "pace": 96.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 120.1,
+        "defensiveRating": 101.8,
+        "netRating": 18.3,
+        "pace": 98.3
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 126.4,
+        "defensiveRating": 115,
+        "netRating": 11.4,
+        "pace": 105.2
+      }
+    ]
+  },
+  {
+    "teamId": "GSW",
+    "nbaTeamId": "1610612744",
+    "teamName": "Golden State Warriors",
+    "abbreviation": "GSW",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 37,
+    "losses": 45,
+    "offensiveRating": 112.7,
+    "defensiveRating": 113.3,
+    "netRating": -0.6,
+    "pace": 101,
+    "pointsPerGame": 114.6,
+    "oppPointsPerGame": 115.2,
+    "trueShootingPct": 58.4,
+    "efgPct": 54.9,
+    "threePointVolumePct": 49.7,
+    "threePointAttemptsPerGame": 44.1,
+    "playmakingPct": 70.6,
+    "assistsPerGame": 28.9,
+    "threePointAccuracyPct": 35.6,
+    "turnoverPct": 13.3,
+    "ballSecurityPct": 86.7,
+    "offensiveReboundPct": 25.8,
+    "defensiveReboundPct": 72.9,
+    "payrollMillions": 205.1,
+    "capTierLabel": "Above 1st Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 105.1,
+        "defensiveRating": 120.4,
+        "netRating": -15.3,
+        "pace": 104.6
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 118.9,
+        "defensiveRating": 113.7,
+        "netRating": 5.2,
+        "pace": 104.3
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 106.8,
+        "defensiveRating": 103.9,
+        "netRating": 2.9,
+        "pace": 102
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 126.5,
+        "defensiveRating": 121.7,
+        "netRating": 4.8,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 98.9,
+        "defensiveRating": 123.3,
+        "netRating": -24.5,
+        "pace": 94.1
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 109.1,
+        "defensiveRating": 122.6,
+        "netRating": -13.5,
+        "pace": 103.6
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 110.3,
+        "defensiveRating": 117.3,
+        "netRating": -7,
+        "pace": 100.6
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 122,
+        "defensiveRating": 123.1,
+        "netRating": -1.1,
+        "pace": 95.1
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 114.6,
+        "defensiveRating": 109.4,
+        "netRating": 5.2,
+        "pace": 96
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 112.7,
+        "defensiveRating": 130.2,
+        "netRating": -17.5,
+        "pace": 91.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 113.9,
+        "defensiveRating": 119.6,
+        "netRating": -5.8,
+        "pace": 103.6
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 115.5,
+        "defensiveRating": 120.8,
+        "netRating": -5.3,
+        "pace": 95.2
+      }
+    ]
+  },
+  {
+    "teamId": "HOU",
+    "nbaTeamId": "1610612745",
+    "teamName": "Houston Rockets",
+    "abbreviation": "HOU",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 52,
+    "losses": 30,
+    "offensiveRating": 116.1,
+    "defensiveRating": 110.9,
+    "netRating": 5.3,
+    "pace": 98.2,
+    "pointsPerGame": 115.2,
+    "oppPointsPerGame": 110,
+    "trueShootingPct": 57.6,
+    "efgPct": 54.2,
+    "threePointVolumePct": 35,
+    "threePointAttemptsPerGame": 31.5,
+    "playmakingPct": 59.1,
+    "assistsPerGame": 25.4,
+    "threePointAccuracyPct": 36.4,
+    "turnoverPct": 12.6,
+    "ballSecurityPct": 87.4,
+    "offensiveReboundPct": 34.8,
+    "defensiveReboundPct": 74.5,
+    "payrollMillions": 199.8,
+    "capTierLabel": "Above 1st Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 112.3,
+        "defensiveRating": 119.5,
+        "netRating": -7.2,
+        "pace": 110.4
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 98.9,
+        "defensiveRating": 100.7,
+        "netRating": -1.8,
+        "pace": 98.9
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 123.1,
+        "defensiveRating": 112.7,
+        "netRating": 10.3,
+        "pace": 96.7
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 135,
+        "defensiveRating": 102.7,
+        "netRating": 32.2,
+        "pace": 99.3
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 124.7,
+        "defensiveRating": 105.6,
+        "netRating": 19.1,
+        "pace": 89
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 126.8,
+        "defensiveRating": 120.4,
+        "netRating": 6.4,
+        "pace": 93.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 135.3,
+        "defensiveRating": 102.5,
+        "netRating": 32.9,
+        "pace": 103.4
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 123.1,
+        "defensiveRating": 122,
+        "netRating": 1.1,
+        "pace": 95.1
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 118.9,
+        "defensiveRating": 104.9,
+        "netRating": 14,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 111,
+        "defensiveRating": 100.2,
+        "netRating": 10.8,
+        "pace": 101.8
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 131.8,
+        "defensiveRating": 135.8,
+        "netRating": -4,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 123,
+        "defensiveRating": 94.1,
+        "netRating": 28.9,
+        "pace": 107.3
+      }
+    ]
+  },
+  {
+    "teamId": "IND",
+    "nbaTeamId": "1610612754",
+    "teamName": "Indiana Pacers",
+    "abbreviation": "IND",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 19,
+    "losses": 63,
+    "offensiveRating": 109.1,
+    "defensiveRating": 116.9,
+    "netRating": -7.8,
+    "pace": 102.8,
+    "pointsPerGame": 112.4,
+    "oppPointsPerGame": 120.4,
+    "trueShootingPct": 56.8,
+    "efgPct": 53.3,
+    "threePointVolumePct": 42.2,
+    "threePointAttemptsPerGame": 37.6,
+    "playmakingPct": 67.8,
+    "assistsPerGame": 27.7,
+    "threePointAccuracyPct": 35.6,
+    "turnoverPct": 12.3,
+    "ballSecurityPct": 87.7,
+    "offensiveReboundPct": 21.7,
+    "defensiveReboundPct": 74.1,
+    "payrollMillions": 188.7,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 119.1,
+        "defensiveRating": 134.1,
+        "netRating": -15,
+        "pace": 99.9
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 127.9,
+        "defensiveRating": 125.9,
+        "netRating": 2,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 118.7,
+        "defensiveRating": 125.1,
+        "netRating": -6.4,
+        "pace": 109.5
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 109.5,
+        "defensiveRating": 110.4,
+        "netRating": -1,
+        "pace": 103.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 128.8,
+        "defensiveRating": 112.6,
+        "netRating": 16.2,
+        "pace": 104.8
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 129,
+        "defensiveRating": 112.1,
+        "netRating": 16.9,
+        "pace": 112.4
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 109.6,
+        "defensiveRating": 131,
+        "netRating": -21.3,
+        "pace": 98.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 109.6,
+        "defensiveRating": 118.7,
+        "netRating": -9.1,
+        "pace": 98.6
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 100.2,
+        "defensiveRating": 119.4,
+        "netRating": -19.3,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 116.4,
+        "defensiveRating": 89,
+        "netRating": 27.5,
+        "pace": 105.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 89.4,
+        "defensiveRating": 99.8,
+        "netRating": -10.5,
+        "pace": 105.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 115,
+        "defensiveRating": 126.4,
+        "netRating": -11.4,
+        "pace": 105.2
+      }
+    ]
+  },
+  {
+    "teamId": "LAC",
+    "nbaTeamId": "1610612746",
+    "teamName": "LA Clippers",
+    "abbreviation": "LAC",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 42,
+    "losses": 40,
+    "offensiveRating": 115.2,
+    "defensiveRating": 114.1,
+    "netRating": 1.1,
+    "pace": 98.3,
+    "pointsPerGame": 113.8,
+    "oppPointsPerGame": 112.6,
+    "trueShootingPct": 60.2,
+    "efgPct": 55.9,
+    "threePointVolumePct": 40.4,
+    "threePointAttemptsPerGame": 33.8,
+    "playmakingPct": 58.6,
+    "assistsPerGame": 23.7,
+    "threePointAccuracyPct": 36.8,
+    "turnoverPct": 12.5,
+    "ballSecurityPct": 87.5,
+    "offensiveReboundPct": 23.7,
+    "defensiveReboundPct": 72.9,
+    "payrollMillions": 191.9,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 131,
+        "defensiveRating": 124.4,
+        "netRating": 6.6,
+        "pace": 95.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 131.7,
+        "defensiveRating": 98,
+        "netRating": 33.7,
+        "pace": 97.9
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 125.7,
+        "defensiveRating": 99.3,
+        "netRating": 26.4,
+        "pace": 94.7
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 110.4,
+        "defensiveRating": 109.5,
+        "netRating": 1,
+        "pace": 103.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 127.1,
+        "defensiveRating": 113,
+        "netRating": 14,
+        "pace": 100
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 111.2,
+        "defensiveRating": 121.9,
+        "netRating": -10.7,
+        "pace": 93.5
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 99.5,
+        "defensiveRating": 118.5,
+        "netRating": -19.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 133.3,
+        "defensiveRating": 105.3,
+        "netRating": 28,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 109.6,
+        "defensiveRating": 97.3,
+        "netRating": 12.3,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 109.9,
+        "defensiveRating": 127.9,
+        "netRating": -18,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 101.2,
+        "defensiveRating": 121,
+        "netRating": -19.8,
+        "pace": 95.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 120.8,
+        "defensiveRating": 115.5,
+        "netRating": 5.3,
+        "pace": 95.2
+      }
+    ]
+  },
+  {
+    "teamId": "LAL",
+    "nbaTeamId": "1610612747",
+    "teamName": "Los Angeles Lakers",
+    "abbreviation": "LAL",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 53,
+    "losses": 29,
+    "offensiveRating": 116.2,
+    "defensiveRating": 114.4,
+    "netRating": 1.7,
+    "pace": 100,
+    "pointsPerGame": 116.3,
+    "oppPointsPerGame": 114.6,
+    "trueShootingPct": 60.9,
+    "efgPct": 57.3,
+    "threePointVolumePct": 39.4,
+    "threePointAttemptsPerGame": 32.9,
+    "playmakingPct": 61.5,
+    "assistsPerGame": 25.9,
+    "threePointAccuracyPct": 35.9,
+    "turnoverPct": 12.6,
+    "ballSecurityPct": 87.4,
+    "offensiveReboundPct": 23.9,
+    "defensiveReboundPct": 74.3,
+    "payrollMillions": 197.1,
+    "capTierLabel": "Above 1st Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 107.8,
+        "defensiveRating": 106.7,
+        "netRating": 1,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 113.3,
+        "defensiveRating": 116.4,
+        "netRating": -3.1,
+        "pace": 97.1
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 125.1,
+        "defensiveRating": 118.7,
+        "netRating": 6.4,
+        "pace": 109.5
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 116,
+        "defensiveRating": 99,
+        "netRating": 17,
+        "pace": 100
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 118.2,
+        "defensiveRating": 99.4,
+        "netRating": 18.7,
+        "pace": 101.6
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 130.4,
+        "defensiveRating": 116,
+        "netRating": 14.4,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 93.4,
+        "defensiveRating": 135.2,
+        "netRating": -41.8,
+        "pace": 102.8
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 122.3,
+        "defensiveRating": 128,
+        "netRating": -5.7,
+        "pace": 104.7
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 90.2,
+        "defensiveRating": 127.6,
+        "netRating": -37.3,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 130.2,
+        "defensiveRating": 112.7,
+        "netRating": 17.5,
+        "pace": 91.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 111.9,
+        "defensiveRating": 80.9,
+        "netRating": 31,
+        "pace": 90.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 125.1,
+        "defensiveRating": 102.2,
+        "netRating": 22.9,
+        "pace": 104.7
+      }
+    ]
+  },
+  {
+    "teamId": "MEM",
+    "nbaTeamId": "1610612763",
+    "teamName": "Memphis Grizzlies",
+    "abbreviation": "MEM",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 25,
+    "losses": 57,
+    "offensiveRating": 110.5,
+    "defensiveRating": 116.3,
+    "netRating": -5.8,
+    "pace": 103.6,
+    "pointsPerGame": 114.7,
+    "oppPointsPerGame": 120.7,
+    "trueShootingPct": 57,
+    "efgPct": 53.3,
+    "threePointVolumePct": 43.6,
+    "threePointAttemptsPerGame": 39.5,
+    "playmakingPct": 67.3,
+    "assistsPerGame": 27.8,
+    "threePointAccuracyPct": 35.3,
+    "turnoverPct": 12.7,
+    "ballSecurityPct": 87.3,
+    "offensiveReboundPct": 24.7,
+    "defensiveReboundPct": 70.9,
+    "payrollMillions": 160.3,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 101.2,
+        "defensiveRating": 138.1,
+        "netRating": -36.9,
+        "pace": 105.7
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 96.3,
+        "defensiveRating": 120.9,
+        "netRating": -24.6,
+        "pace": 101.7
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 112.7,
+        "defensiveRating": 123.1,
+        "netRating": -10.3,
+        "pace": 96.7
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 107.6,
+        "defensiveRating": 106.7,
+        "netRating": 0.9,
+        "pace": 116.2
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 103.8,
+        "defensiveRating": 129.5,
+        "netRating": -25.7,
+        "pace": 101.2
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 123.5,
+        "defensiveRating": 134.9,
+        "netRating": -11.4,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 94.8,
+        "defensiveRating": 126.4,
+        "netRating": -31.6,
+        "pace": 101.2
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 111.7,
+        "defensiveRating": 127.3,
+        "netRating": -15.5,
+        "pace": 102.9
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 121.3,
+        "defensiveRating": 136.7,
+        "netRating": -15.4,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 118.8,
+        "defensiveRating": 135.8,
+        "netRating": -17,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 83.3,
+        "defensiveRating": 121.3,
+        "netRating": -37.9,
+        "pace": 121.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 94.1,
+        "defensiveRating": 123,
+        "netRating": -28.9,
+        "pace": 107.3
+      }
+    ]
+  },
+  {
+    "teamId": "MIA",
+    "nbaTeamId": "1610612748",
+    "teamName": "Miami Heat",
+    "abbreviation": "MIA",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 43,
+    "losses": 39,
+    "offensiveRating": 114.5,
+    "defensiveRating": 112.4,
+    "netRating": 2.1,
+    "pace": 105.4,
+    "pointsPerGame": 120.9,
+    "oppPointsPerGame": 118.5,
+    "trueShootingPct": 58,
+    "efgPct": 54.2,
+    "threePointVolumePct": 40.6,
+    "threePointAttemptsPerGame": 37.9,
+    "playmakingPct": 66.3,
+    "assistsPerGame": 29,
+    "threePointAccuracyPct": 36.1,
+    "turnoverPct": 11.2,
+    "ballSecurityPct": 88.8,
+    "offensiveReboundPct": 25.4,
+    "defensiveReboundPct": 74.9,
+    "payrollMillions": 157.3,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 126.9,
+        "defensiveRating": 127.9,
+        "netRating": -1,
+        "pace": 96.1
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 100.9,
+        "defensiveRating": 123.6,
+        "netRating": -22.7,
+        "pace": 110.1
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 122.9,
+        "defensiveRating": 105.5,
+        "netRating": 17.4,
+        "pace": 97.6
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 115.1,
+        "defensiveRating": 134,
+        "netRating": -18.9,
+        "pace": 111.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 112.6,
+        "defensiveRating": 128.8,
+        "netRating": -16.2,
+        "pace": 104.8
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 116,
+        "defensiveRating": 106.3,
+        "netRating": 9.8,
+        "pace": 102.5
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 127.1,
+        "defensiveRating": 144.9,
+        "netRating": -17.7,
+        "pace": 101.5
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 137.9,
+        "defensiveRating": 123.3,
+        "netRating": 14.5,
+        "pace": 110.3
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 91.6,
+        "defensiveRating": 116.7,
+        "netRating": -25.1,
+        "pace": 103.7
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 119.9,
+        "defensiveRating": 134.7,
+        "netRating": -14.7,
+        "pace": 95.1
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 134.9,
+        "defensiveRating": 112.7,
+        "netRating": 22.2,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 137.9,
+        "defensiveRating": 112.8,
+        "netRating": 25.1,
+        "pace": 103.7
+      }
+    ]
+  },
+  {
+    "teamId": "MIL",
+    "nbaTeamId": "1610612749",
+    "teamName": "Milwaukee Bucks",
+    "abbreviation": "MIL",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 32,
+    "losses": 50,
+    "offensiveRating": 111.1,
+    "defensiveRating": 117.5,
+    "netRating": -6.4,
+    "pace": 99.1,
+    "pointsPerGame": 110.6,
+    "oppPointsPerGame": 116.8,
+    "trueShootingPct": 58.9,
+    "efgPct": 56.5,
+    "threePointVolumePct": 45.7,
+    "threePointAttemptsPerGame": 39.1,
+    "playmakingPct": 63.3,
+    "assistsPerGame": 25.8,
+    "threePointAccuracyPct": 38.7,
+    "turnoverPct": 13.3,
+    "ballSecurityPct": 86.7,
+    "offensiveReboundPct": 21.1,
+    "defensiveReboundPct": 74.1,
+    "payrollMillions": 182.4,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 98,
+        "defensiveRating": 131.7,
+        "netRating": -33.7,
+        "pace": 97.9
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 98.8,
+        "defensiveRating": 129.8,
+        "netRating": -31,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 95.7,
+        "defensiveRating": 128,
+        "netRating": -32.3,
+        "pace": 99.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 113,
+        "defensiveRating": 127.1,
+        "netRating": -14,
+        "pace": 100
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 114,
+        "defensiveRating": 91.8,
+        "netRating": 22.2,
+        "pace": 107.9
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 120.4,
+        "defensiveRating": 126.8,
+        "netRating": -6.4,
+        "pace": 93.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 106.8,
+        "defensiveRating": 140.7,
+        "netRating": -33.8,
+        "pace": 94.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 127.3,
+        "defensiveRating": 111.7,
+        "netRating": 15.5,
+        "pace": 102.9
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 96.4,
+        "defensiveRating": 102.9,
+        "netRating": -6.4,
+        "pace": 93.3
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 115.3,
+        "defensiveRating": 142.3,
+        "netRating": -27,
+        "pace": 96.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 134.4,
+        "defensiveRating": 116.1,
+        "netRating": 18.3,
+        "pace": 93
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 103,
+        "defensiveRating": 122.4,
+        "netRating": -19.4,
+        "pace": 103
+      }
+    ]
+  },
+  {
+    "teamId": "MIN",
+    "nbaTeamId": "1610612750",
+    "teamName": "Minnesota Timberwolves",
+    "abbreviation": "MIN",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 49,
+    "losses": 33,
+    "offensiveRating": 114.5,
+    "defensiveRating": 111.5,
+    "netRating": 3,
+    "pace": 102.5,
+    "pointsPerGame": 118,
+    "oppPointsPerGame": 114.6,
+    "trueShootingPct": 59.2,
+    "efgPct": 55.9,
+    "threePointVolumePct": 42,
+    "threePointAttemptsPerGame": 37.2,
+    "playmakingPct": 61.2,
+    "assistsPerGame": 26.1,
+    "threePointAccuracyPct": 37,
+    "turnoverPct": 12.4,
+    "ballSecurityPct": 87.6,
+    "offensiveReboundPct": 25.7,
+    "defensiveReboundPct": 73.7,
+    "payrollMillions": 196,
+    "capTierLabel": "Above 1st Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-20",
+        "offensiveRating": 101.8,
+        "defensiveRating": 105.7,
+        "netRating": -3.9,
+        "pace": 102.2
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 101.7,
+        "defensiveRating": 91.8,
+        "netRating": 10,
+        "pace": 100.3
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 100.7,
+        "defensiveRating": 98.9,
+        "netRating": 1.8,
+        "pace": 98.9
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 87.4,
+        "defensiveRating": 109.5,
+        "netRating": -22.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 118,
+        "defensiveRating": 89.4,
+        "netRating": 28.5,
+        "pace": 105.1
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 104,
+        "defensiveRating": 108.8,
+        "netRating": -4.8,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 98.5,
+        "defensiveRating": 110,
+        "netRating": -11.5,
+        "pace": 104.6
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 110.9,
+        "defensiveRating": 125.3,
+        "netRating": -14.4,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 119.4,
+        "defensiveRating": 100.2,
+        "netRating": 19.3,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 116.9,
+        "defensiveRating": 128.6,
+        "netRating": -11.7,
+        "pace": 102.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 135.8,
+        "defensiveRating": 131.8,
+        "netRating": 4,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 120.2,
+        "defensiveRating": 114.7,
+        "netRating": 5.5,
+        "pace": 109.8
+      }
+    ]
+  },
+  {
+    "teamId": "NOP",
+    "nbaTeamId": "1610612740",
+    "teamName": "New Orleans Pelicans",
+    "abbreviation": "NOP",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 26,
+    "losses": 56,
+    "offensiveRating": 112,
+    "defensiveRating": 116.6,
+    "netRating": -4.6,
+    "pace": 102.4,
+    "pointsPerGame": 115.5,
+    "oppPointsPerGame": 120,
+    "trueShootingPct": 56.8,
+    "efgPct": 52.7,
+    "threePointVolumePct": 35.5,
+    "threePointAttemptsPerGame": 32.1,
+    "playmakingPct": 59.6,
+    "assistsPerGame": 25.1,
+    "threePointAccuracyPct": 34.7,
+    "turnoverPct": 11.7,
+    "ballSecurityPct": 88.3,
+    "offensiveReboundPct": 27,
+    "defensiveReboundPct": 71.4,
+    "payrollMillions": 190.9,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-19",
+        "offensiveRating": 109.5,
+        "defensiveRating": 103.3,
+        "netRating": 6.3,
+        "pace": 95.9
+      },
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 109,
+        "defensiveRating": 114.2,
+        "netRating": -5.1,
+        "pace": 97.2
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 122.5,
+        "defensiveRating": 127.8,
+        "netRating": -5.3,
+        "pace": 94.7
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 103.5,
+        "defensiveRating": 123.6,
+        "netRating": -20.1,
+        "pace": 104.3
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 104.5,
+        "defensiveRating": 117.3,
+        "netRating": -12.8,
+        "pace": 101.5
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 102.7,
+        "defensiveRating": 135,
+        "netRating": -32.2,
+        "pace": 99.3
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 105.3,
+        "defensiveRating": 117.2,
+        "netRating": -11.9,
+        "pace": 100.7
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 113,
+        "defensiveRating": 117,
+        "netRating": -4,
+        "pace": 100
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 102,
+        "defensiveRating": 105.8,
+        "netRating": -3.8,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 128.6,
+        "defensiveRating": 112.9,
+        "netRating": 15.7,
+        "pace": 121.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 109.9,
+        "defensiveRating": 134.1,
+        "netRating": -24.2,
+        "pace": 107.4
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 114.7,
+        "defensiveRating": 120.2,
+        "netRating": -5.5,
+        "pace": 109.8
+      }
+    ]
+  },
+  {
+    "teamId": "NYK",
+    "nbaTeamId": "1610612752",
+    "teamName": "New York Knicks",
+    "abbreviation": "NYK",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 53,
+    "losses": 29,
+    "offensiveRating": 117.4,
+    "defensiveRating": 111.1,
+    "netRating": 6.3,
+    "pace": 98.8,
+    "pointsPerGame": 116.5,
+    "oppPointsPerGame": 110.1,
+    "trueShootingPct": 59,
+    "efgPct": 55.7,
+    "threePointVolumePct": 42.8,
+    "threePointAttemptsPerGame": 38.2,
+    "playmakingPct": 64.3,
+    "assistsPerGame": 27.4,
+    "threePointAccuracyPct": 37.3,
+    "turnoverPct": 11.5,
+    "ballSecurityPct": 88.5,
+    "offensiveReboundPct": 29.3,
+    "defensiveReboundPct": 76.7,
+    "payrollMillions": 207,
+    "capTierLabel": "Above 1st Apron",
+    "trendSeries": [
+      {
+        "label": "2026-03-20",
+        "offensiveRating": 97.1,
+        "defensiveRating": 96.1,
+        "netRating": 1,
+        "pace": 95.7
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 142.1,
+        "defensiveRating": 110.7,
+        "netRating": 31.4,
+        "pace": 102
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 127.8,
+        "defensiveRating": 122.5,
+        "netRating": 5.3,
+        "pace": 94.7
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 113.3,
+        "defensiveRating": 125.4,
+        "netRating": -12.1,
+        "pace": 90.9
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 108,
+        "defensiveRating": 119.9,
+        "netRating": -11.9,
+        "pace": 92.6
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 105.6,
+        "defensiveRating": 124.7,
+        "netRating": -19.1,
+        "pace": 89
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 134.9,
+        "defensiveRating": 123.5,
+        "netRating": 11.4,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 137.5,
+        "defensiveRating": 97.1,
+        "netRating": 40.5,
+        "pace": 98.9
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 112.5,
+        "defensiveRating": 109.4,
+        "netRating": 3.1,
+        "pace": 96
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 126.8,
+        "defensiveRating": 120,
+        "netRating": 6.8,
+        "pace": 88.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 122,
+        "defensiveRating": 103.4,
+        "netRating": 18.5,
+        "pace": 91.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 101.6,
+        "defensiveRating": 116.4,
+        "netRating": -14.8,
+        "pace": 94.5
+      }
+    ]
+  },
+  {
+    "teamId": "OKC",
+    "nbaTeamId": "1610612760",
+    "teamName": "Oklahoma City Thunder",
+    "abbreviation": "OKC",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 64,
+    "losses": 18,
+    "offensiveRating": 116.8,
+    "defensiveRating": 105.9,
+    "netRating": 10.9,
+    "pace": 101,
+    "pointsPerGame": 119,
+    "oppPointsPerGame": 107.9,
+    "trueShootingPct": 59.9,
+    "efgPct": 56.1,
+    "threePointVolumePct": 42.6,
+    "threePointAttemptsPerGame": 37.9,
+    "playmakingPct": 59.8,
+    "assistsPerGame": 25.8,
+    "threePointAccuracyPct": 36.5,
+    "turnoverPct": 10.8,
+    "ballSecurityPct": 89.2,
+    "offensiveReboundPct": 22.3,
+    "defensiveReboundPct": 74.4,
+    "payrollMillions": 189.1,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 127.5,
+        "defensiveRating": 107.2,
+        "netRating": 20.3,
+        "pace": 103.6
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 122.8,
+        "defensiveRating": 102.8,
+        "netRating": 20,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 112.3,
+        "defensiveRating": 122.6,
+        "netRating": -10.3,
+        "pace": 97.1
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 120.2,
+        "defensiveRating": 103.7,
+        "netRating": 16.5,
+        "pace": 108.9
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 119.9,
+        "defensiveRating": 108,
+        "netRating": 11.9,
+        "pace": 92.6
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 106.4,
+        "defensiveRating": 102.7,
+        "netRating": 3.7,
+        "pace": 97
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 135.2,
+        "defensiveRating": 93.4,
+        "netRating": 41.8,
+        "pace": 102.8
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 136,
+        "defensiveRating": 103.4,
+        "netRating": 32.6,
+        "pace": 107.3
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 127.6,
+        "defensiveRating": 90.2,
+        "netRating": 37.3,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 127.9,
+        "defensiveRating": 109.9,
+        "netRating": 18,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 103.4,
+        "defensiveRating": 122.7,
+        "netRating": -19.3,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 102.2,
+        "defensiveRating": 133.9,
+        "netRating": -31.7,
+        "pace": 100.8
+      }
+    ]
+  },
+  {
+    "teamId": "ORL",
+    "nbaTeamId": "1610612753",
+    "teamName": "Orlando Magic",
+    "abbreviation": "ORL",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 45,
+    "losses": 37,
+    "offensiveRating": 112.7,
+    "defensiveRating": 112.2,
+    "netRating": 0.6,
+    "pace": 102.1,
+    "pointsPerGame": 115.7,
+    "oppPointsPerGame": 115.1,
+    "trueShootingPct": 57.6,
+    "efgPct": 53.1,
+    "threePointVolumePct": 38.6,
+    "threePointAttemptsPerGame": 34.1,
+    "playmakingPct": 64.7,
+    "assistsPerGame": 26.5,
+    "threePointAccuracyPct": 34.3,
+    "turnoverPct": 12,
+    "ballSecurityPct": 88,
+    "offensiveReboundPct": 25,
+    "defensiveReboundPct": 75.6,
+    "payrollMillions": 189.9,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 125.9,
+        "defensiveRating": 127.9,
+        "netRating": -2,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 136.1,
+        "defensiveRating": 141.3,
+        "netRating": -5.2,
+        "pace": 96.2
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 128.6,
+        "defensiveRating": 124.4,
+        "netRating": 4.3,
+        "pace": 94.1
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 80.9,
+        "defensiveRating": 129.3,
+        "netRating": -48.4,
+        "pace": 107.5
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 102,
+        "defensiveRating": 98.5,
+        "netRating": 3.5,
+        "pace": 112.7
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 90.8,
+        "defensiveRating": 116.8,
+        "netRating": -26.1,
+        "pace": 111.3
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 125.5,
+        "defensiveRating": 115.5,
+        "netRating": 10,
+        "pace": 110
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 105.8,
+        "defensiveRating": 102,
+        "netRating": 3.8,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 116.6,
+        "defensiveRating": 101.4,
+        "netRating": 15.2,
+        "pace": 105.5
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 128.6,
+        "defensiveRating": 116.9,
+        "netRating": 11.7,
+        "pace": 102.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 118.1,
+        "defensiveRating": 95.8,
+        "netRating": 22.3,
+        "pace": 107.5
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 100.5,
+        "defensiveRating": 105.2,
+        "netRating": -4.7,
+        "pace": 107.4
+      }
+    ]
+  },
+  {
+    "teamId": "PHI",
+    "nbaTeamId": "1610612755",
+    "teamName": "Philadelphia 76ers",
+    "abbreviation": "PHI",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 45,
+    "losses": 37,
+    "offensiveRating": 112.9,
+    "defensiveRating": 113,
+    "netRating": -0.2,
+    "pace": 101.6,
+    "pointsPerGame": 115.9,
+    "oppPointsPerGame": 116.1,
+    "trueShootingPct": 57.2,
+    "efgPct": 53,
+    "threePointVolumePct": 39.1,
+    "threePointAttemptsPerGame": 35.3,
+    "playmakingPct": 58.9,
+    "assistsPerGame": 24.6,
+    "threePointAccuracyPct": 34.9,
+    "turnoverPct": 11.4,
+    "ballSecurityPct": 88.6,
+    "offensiveReboundPct": 26.2,
+    "defensiveReboundPct": 72.5,
+    "payrollMillions": 194.7,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 118.5,
+        "defensiveRating": 109.1,
+        "netRating": 9.4,
+        "pace": 106.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 102.8,
+        "defensiveRating": 122.8,
+        "netRating": -20,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 137.1,
+        "defensiveRating": 119.7,
+        "netRating": 17.5,
+        "pace": 114.5
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 121.1,
+        "defensiveRating": 117,
+        "netRating": 4.1,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 106.3,
+        "defensiveRating": 116,
+        "netRating": -9.8,
+        "pace": 102.6
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 143.3,
+        "defensiveRating": 122.7,
+        "netRating": 20.6,
+        "pace": 106.8
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 110,
+        "defensiveRating": 98.5,
+        "netRating": 11.5,
+        "pace": 104.6
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 100.6,
+        "defensiveRating": 125.5,
+        "netRating": -24.9,
+        "pace": 92.5
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 105.5,
+        "defensiveRating": 118.9,
+        "netRating": -13.4,
+        "pace": 96.7
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 100.2,
+        "defensiveRating": 111,
+        "netRating": -10.8,
+        "pace": 101.8
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 99.8,
+        "defensiveRating": 89.4,
+        "netRating": 10.5,
+        "pace": 105.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 122.4,
+        "defensiveRating": 103,
+        "netRating": 19.4,
+        "pace": 103
+      }
+    ]
+  },
+  {
+    "teamId": "PHX",
+    "nbaTeamId": "1610612756",
+    "teamName": "Phoenix Suns",
+    "abbreviation": "PHX",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 45,
+    "losses": 37,
+    "offensiveRating": 113.1,
+    "defensiveRating": 111.7,
+    "netRating": 1.4,
+    "pace": 99.2,
+    "pointsPerGame": 112.6,
+    "oppPointsPerGame": 111.1,
+    "trueShootingPct": 56.8,
+    "efgPct": 53.7,
+    "threePointVolumePct": 45.3,
+    "threePointAttemptsPerGame": 40.8,
+    "playmakingPct": 60.1,
+    "assistsPerGame": 24.6,
+    "threePointAccuracyPct": 36.1,
+    "turnoverPct": 12,
+    "ballSecurityPct": 88,
+    "offensiveReboundPct": 28.9,
+    "defensiveReboundPct": 71.9,
+    "payrollMillions": 188.1,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 111,
+        "defensiveRating": 114.2,
+        "netRating": -3.2,
+        "pace": 94.6
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 124.9,
+        "defensiveRating": 102,
+        "netRating": 22.9,
+        "pace": 96
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 126.5,
+        "defensiveRating": 128.5,
+        "netRating": -2.1,
+        "pace": 97.2
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 129.1,
+        "defensiveRating": 105,
+        "netRating": 24.1,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 129.5,
+        "defensiveRating": 103.8,
+        "netRating": 25.7,
+        "pace": 101.2
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 98.5,
+        "defensiveRating": 102,
+        "netRating": -3.5,
+        "pace": 112.7
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 108.6,
+        "defensiveRating": 128.9,
+        "netRating": -20.3,
+        "pace": 98.5
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 115.5,
+        "defensiveRating": 105.9,
+        "netRating": 9.6,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 104.9,
+        "defensiveRating": 118.9,
+        "netRating": -14,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 116,
+        "defensiveRating": 110.8,
+        "netRating": 5.2,
+        "pace": 96.6
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 80.9,
+        "defensiveRating": 111.9,
+        "netRating": -31,
+        "pace": 90.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 133.9,
+        "defensiveRating": 102.2,
+        "netRating": 31.7,
+        "pace": 100.8
+      }
+    ]
+  },
+  {
+    "teamId": "POR",
+    "nbaTeamId": "1610612757",
+    "teamName": "Portland Trail Blazers",
+    "abbreviation": "POR",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 42,
+    "losses": 40,
+    "offensiveRating": 111.9,
+    "defensiveRating": 112,
+    "netRating": -0.2,
+    "pace": 102.9,
+    "pointsPerGame": 115.5,
+    "oppPointsPerGame": 115.8,
+    "trueShootingPct": 57,
+    "efgPct": 53.4,
+    "threePointVolumePct": 46.9,
+    "threePointAttemptsPerGame": 42.2,
+    "playmakingPct": 61.6,
+    "assistsPerGame": 25.1,
+    "threePointAccuracyPct": 34.3,
+    "turnoverPct": 14,
+    "ballSecurityPct": 86,
+    "offensiveReboundPct": 31.3,
+    "defensiveReboundPct": 72.7,
+    "payrollMillions": 189.2,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-20",
+        "offensiveRating": 105.7,
+        "defensiveRating": 101.8,
+        "netRating": 3.9,
+        "pace": 102.2
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 111,
+        "defensiveRating": 126.9,
+        "netRating": -15.9,
+        "pace": 100.9
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 121.6,
+        "defensiveRating": 89.9,
+        "netRating": 31.8,
+        "pace": 110.2
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 129.8,
+        "defensiveRating": 98.8,
+        "netRating": 31,
+        "pace": 100.2
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 89.5,
+        "defensiveRating": 96.3,
+        "netRating": -6.7,
+        "pace": 103.9
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 119.6,
+        "defensiveRating": 85.5,
+        "netRating": 34,
+        "pace": 102.9
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 121.9,
+        "defensiveRating": 111.2,
+        "netRating": 10.7,
+        "pace": 93.5
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 117.2,
+        "defensiveRating": 105.3,
+        "netRating": 11.9,
+        "pace": 100.7
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 124.6,
+        "defensiveRating": 129.3,
+        "netRating": -4.7,
+        "pace": 95.9
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 99.6,
+        "defensiveRating": 110.5,
+        "netRating": -10.9,
+        "pace": 101.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 121,
+        "defensiveRating": 101.2,
+        "netRating": 19.8,
+        "pace": 95.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 122.5,
+        "defensiveRating": 110.4,
+        "netRating": 12,
+        "pace": 99.6
+      }
+    ]
+  },
+  {
+    "teamId": "SAC",
+    "nbaTeamId": "1610612758",
+    "teamName": "Sacramento Kings",
+    "abbreviation": "SAC",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 22,
+    "losses": 60,
+    "offensiveRating": 109.3,
+    "defensiveRating": 119.2,
+    "netRating": -9.9,
+    "pace": 101.2,
+    "pointsPerGame": 111,
+    "oppPointsPerGame": 121,
+    "trueShootingPct": 56,
+    "efgPct": 52.5,
+    "threePointVolumePct": 33.9,
+    "threePointAttemptsPerGame": 30.2,
+    "playmakingPct": 61.5,
+    "assistsPerGame": 25.5,
+    "threePointAccuracyPct": 34,
+    "turnoverPct": 12.2,
+    "ballSecurityPct": 87.8,
+    "offensiveReboundPct": 25.9,
+    "defensiveReboundPct": 73.5,
+    "payrollMillions": 193.3,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-19",
+        "offensiveRating": 114.9,
+        "defensiveRating": 135.4,
+        "netRating": -20.5,
+        "pace": 102.7
+      },
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 130.7,
+        "defensiveRating": 126.6,
+        "netRating": 4.2,
+        "pace": 96.4
+      },
+      {
+        "label": "2026-03-24",
+        "offensiveRating": 90.1,
+        "defensiveRating": 134.1,
+        "netRating": -44,
+        "pace": 99.9
+      },
+      {
+        "label": "2026-03-26",
+        "offensiveRating": 124.4,
+        "defensiveRating": 128.6,
+        "netRating": -4.3,
+        "pace": 94.1
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 115.1,
+        "defensiveRating": 125.3,
+        "netRating": -10.2,
+        "pace": 98.2
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 101.6,
+        "defensiveRating": 119.1,
+        "netRating": -17.5,
+        "pace": 97.4
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 125.6,
+        "defensiveRating": 117.4,
+        "netRating": 8.2,
+        "pace": 97.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 117,
+        "defensiveRating": 113,
+        "netRating": 4,
+        "pace": 100
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 105.3,
+        "defensiveRating": 133.3,
+        "netRating": -28,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 109.4,
+        "defensiveRating": 114.6,
+        "netRating": -5.2,
+        "pace": 96
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 119.6,
+        "defensiveRating": 113.9,
+        "netRating": 5.8,
+        "pace": 103.6
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 110.4,
+        "defensiveRating": 122.5,
+        "netRating": -12,
+        "pace": 99.6
+      }
+    ]
+  },
+  {
+    "teamId": "SAS",
+    "nbaTeamId": "1610612759",
+    "teamName": "San Antonio Spurs",
+    "abbreviation": "SAS",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 62,
+    "losses": 20,
+    "offensiveRating": 117.5,
+    "defensiveRating": 109.3,
+    "netRating": 8.1,
+    "pace": 101.8,
+    "pointsPerGame": 119.8,
+    "oppPointsPerGame": 111.5,
+    "trueShootingPct": 59.5,
+    "efgPct": 55.9,
+    "threePointVolumePct": 42.2,
+    "threePointAttemptsPerGame": 37.9,
+    "playmakingPct": 64.6,
+    "assistsPerGame": 28.1,
+    "threePointAccuracyPct": 35.9,
+    "turnoverPct": 11.2,
+    "ballSecurityPct": 88.8,
+    "offensiveReboundPct": 26.2,
+    "defensiveReboundPct": 77.3,
+    "payrollMillions": 188.5,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 134.1,
+        "defensiveRating": 119.1,
+        "netRating": 15,
+        "pace": 99.9
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 123.6,
+        "defensiveRating": 100.9,
+        "netRating": 22.7,
+        "pace": 110.1
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 120.9,
+        "defensiveRating": 96.3,
+        "netRating": 24.6,
+        "pace": 101.7
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 128,
+        "defensiveRating": 95.7,
+        "netRating": 32.3,
+        "pace": 99.2
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 124.8,
+        "defensiveRating": 110.3,
+        "netRating": 14.5,
+        "pace": 103.4
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 122.6,
+        "defensiveRating": 109.1,
+        "netRating": 13.5,
+        "pace": 103.6
+      },
+      {
+        "label": "2026-04-02",
+        "offensiveRating": 118.5,
+        "defensiveRating": 99.5,
+        "netRating": 19.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 122.1,
+        "defensiveRating": 123.9,
+        "netRating": -1.8,
+        "pace": 99.4
+      },
+      {
+        "label": "2026-04-06",
+        "offensiveRating": 118.9,
+        "defensiveRating": 105.5,
+        "netRating": 13.4,
+        "pace": 96.7
+      },
+      {
+        "label": "2026-04-08",
+        "offensiveRating": 110.5,
+        "defensiveRating": 99.6,
+        "netRating": 10.9,
+        "pace": 101.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 138.8,
+        "defensiveRating": 119.9,
+        "netRating": 19,
+        "pace": 100.1
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 116.5,
+        "defensiveRating": 126.4,
+        "netRating": -9.9,
+        "pace": 101.3
+      }
+    ]
+  },
+  {
+    "teamId": "TOR",
+    "nbaTeamId": "1610612761",
+    "teamName": "Toronto Raptors",
+    "abbreviation": "TOR",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 46,
+    "losses": 36,
+    "offensiveRating": 113.8,
+    "defensiveRating": 111.3,
+    "netRating": 2.6,
+    "pace": 100.1,
+    "pointsPerGame": 114.6,
+    "oppPointsPerGame": 111.8,
+    "trueShootingPct": 58.1,
+    "efgPct": 54.6,
+    "threePointVolumePct": 36.3,
+    "threePointAttemptsPerGame": 32.1,
+    "playmakingPct": 69.2,
+    "assistsPerGame": 29.5,
+    "threePointAccuracyPct": 35.4,
+    "turnoverPct": 11.5,
+    "ballSecurityPct": 88.5,
+    "offensiveReboundPct": 25.5,
+    "defensiveReboundPct": 74,
+    "payrollMillions": 191.6,
+    "capTierLabel": "Taxpayer (< 1st Apron)",
+    "trendSeries": [
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 131.7,
+        "defensiveRating": 116.9,
+        "netRating": 14.7,
+        "pace": 108.6
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 99.3,
+        "defensiveRating": 125.7,
+        "netRating": -26.4,
+        "pace": 94.7
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 117.3,
+        "defensiveRating": 104.5,
+        "netRating": 12.8,
+        "pace": 101.5
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 129.3,
+        "defensiveRating": 80.9,
+        "netRating": 48.4,
+        "pace": 107.5
+      },
+      {
+        "label": "2026-03-31",
+        "offensiveRating": 116.7,
+        "defensiveRating": 127.7,
+        "netRating": -11.1,
+        "pace": 99.4
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 117.4,
+        "defensiveRating": 125.6,
+        "netRating": -8.2,
+        "pace": 97.9
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 126.4,
+        "defensiveRating": 94.8,
+        "netRating": 31.6,
+        "pace": 101.2
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 101.5,
+        "defensiveRating": 115.6,
+        "netRating": -14.1,
+        "pace": 99.5
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 116.7,
+        "defensiveRating": 91.6,
+        "netRating": 25.1,
+        "pace": 103.7
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 134.7,
+        "defensiveRating": 119.9,
+        "netRating": 14.7,
+        "pace": 95.1
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 103.4,
+        "defensiveRating": 122,
+        "netRating": -18.5,
+        "pace": 91.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 135.6,
+        "defensiveRating": 100.7,
+        "netRating": 34.9,
+        "pace": 100.3
+      }
+    ]
+  },
+  {
+    "teamId": "UTA",
+    "nbaTeamId": "1610612762",
+    "teamName": "Utah Jazz",
+    "abbreviation": "UTA",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 22,
+    "losses": 60,
+    "offensiveRating": 111.9,
+    "defensiveRating": 119.9,
+    "netRating": -8,
+    "pace": 104.3,
+    "pointsPerGame": 117.6,
+    "oppPointsPerGame": 126,
+    "trueShootingPct": 57.5,
+    "efgPct": 53.6,
+    "threePointVolumePct": 40.2,
+    "threePointAttemptsPerGame": 36.7,
+    "playmakingPct": 69.6,
+    "assistsPerGame": 29.6,
+    "threePointAccuracyPct": 34.5,
+    "turnoverPct": 12.8,
+    "ballSecurityPct": 87.2,
+    "offensiveReboundPct": 26.2,
+    "defensiveReboundPct": 72.9,
+    "payrollMillions": 175.7,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-21",
+        "offensiveRating": 109.1,
+        "defensiveRating": 118.5,
+        "netRating": -9.4,
+        "pace": 106.4
+      },
+      {
+        "label": "2026-03-23",
+        "offensiveRating": 116.9,
+        "defensiveRating": 131.7,
+        "netRating": -14.7,
+        "pace": 108.6
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 100.2,
+        "defensiveRating": 121.2,
+        "netRating": -21,
+        "pace": 109.8
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 121.4,
+        "defensiveRating": 127.1,
+        "netRating": -5.6,
+        "pace": 106.2
+      },
+      {
+        "label": "2026-03-28",
+        "offensiveRating": 105,
+        "defensiveRating": 129.1,
+        "netRating": -24.1,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 111.5,
+        "defensiveRating": 120.4,
+        "netRating": -8.9,
+        "pace": 101.3
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 110.6,
+        "defensiveRating": 122.9,
+        "netRating": -12.3,
+        "pace": 105.8
+      },
+      {
+        "label": "2026-04-03",
+        "offensiveRating": 102.5,
+        "defensiveRating": 135.3,
+        "netRating": -32.9,
+        "pace": 103.4
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 103.4,
+        "defensiveRating": 136,
+        "netRating": -32.6,
+        "pace": 107.3
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 112.9,
+        "defensiveRating": 128.6,
+        "netRating": -15.7,
+        "pace": 121.3
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 121.3,
+        "defensiveRating": 83.3,
+        "netRating": 37.9,
+        "pace": 121.2
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 102.2,
+        "defensiveRating": 125.1,
+        "netRating": -22.9,
+        "pace": 104.7
+      }
+    ]
+  },
+  {
+    "teamId": "WAS",
+    "nbaTeamId": "1610612764",
+    "teamName": "Washington Wizards",
+    "abbreviation": "WAS",
+    "season": "2025-26",
+    "status": "populated",
+    "gamesPlayed": 82,
+    "wins": 17,
+    "losses": 65,
+    "offensiveRating": 108.8,
+    "defensiveRating": 120.4,
+    "netRating": -11.6,
+    "pace": 103.4,
+    "pointsPerGame": 112.9,
+    "oppPointsPerGame": 124.9,
+    "trueShootingPct": 56.6,
+    "efgPct": 53.5,
+    "threePointVolumePct": 40.3,
+    "threePointAttemptsPerGame": 36.4,
+    "playmakingPct": 59.9,
+    "assistsPerGame": 25,
+    "threePointAccuracyPct": 35.9,
+    "turnoverPct": 13.2,
+    "ballSecurityPct": 86.8,
+    "offensiveReboundPct": 24.1,
+    "defensiveReboundPct": 70.2,
+    "payrollMillions": 187.1,
+    "capTierLabel": "Over Cap / Non-Tax",
+    "trendSeries": [
+      {
+        "label": "2026-03-22",
+        "offensiveRating": 110.7,
+        "defensiveRating": 142.1,
+        "netRating": -31.4,
+        "pace": 102
+      },
+      {
+        "label": "2026-03-25",
+        "offensiveRating": 121.2,
+        "defensiveRating": 100.2,
+        "netRating": 21,
+        "pace": 109.8
+      },
+      {
+        "label": "2026-03-27",
+        "offensiveRating": 121.7,
+        "defensiveRating": 126.5,
+        "netRating": -4.8,
+        "pace": 103.5
+      },
+      {
+        "label": "2026-03-29",
+        "offensiveRating": 85.5,
+        "defensiveRating": 119.6,
+        "netRating": -34,
+        "pace": 102.9
+      },
+      {
+        "label": "2026-03-30",
+        "offensiveRating": 99.4,
+        "defensiveRating": 118.2,
+        "netRating": -18.7,
+        "pace": 101.6
+      },
+      {
+        "label": "2026-04-01",
+        "offensiveRating": 122.7,
+        "defensiveRating": 143.3,
+        "netRating": -20.6,
+        "pace": 106.8
+      },
+      {
+        "label": "2026-04-04",
+        "offensiveRating": 123.3,
+        "defensiveRating": 137.9,
+        "netRating": -14.5,
+        "pace": 110.3
+      },
+      {
+        "label": "2026-04-05",
+        "offensiveRating": 115.3,
+        "defensiveRating": 121.3,
+        "netRating": -6,
+        "pace": 99.7
+      },
+      {
+        "label": "2026-04-07",
+        "offensiveRating": 89.9,
+        "defensiveRating": 118.3,
+        "netRating": -28.4,
+        "pace": 109.1
+      },
+      {
+        "label": "2026-04-09",
+        "offensiveRating": 102.4,
+        "defensiveRating": 112.9,
+        "netRating": -10.4,
+        "pace": 105.4
+      },
+      {
+        "label": "2026-04-10",
+        "offensiveRating": 112.7,
+        "defensiveRating": 134.9,
+        "netRating": -22.2,
+        "pace": 103.8
+      },
+      {
+        "label": "2026-04-12",
+        "offensiveRating": 114.9,
+        "defensiveRating": 127.7,
+        "netRating": -12.8,
+        "pace": 101.8
+      }
+    ]
+  }
+]
