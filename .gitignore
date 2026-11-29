@@ -19,4 +19,9 @@ Desktop.ini
 
 # Web app environment
 node_modules/
+build/
 dist/
+coverage/
+*.log
+.hf_usage_ledger.json
+.gemini_usage_ledger.json
