@@ -1,0 +1,4 @@
+# Optional figure and documentation-table tools.
+-r requirements.txt
+matplotlib==3.7.0
+tabulate==0.8.10

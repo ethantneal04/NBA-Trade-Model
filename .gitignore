@@ -1,18 +1,44 @@
-# Downloaded inputs stay local; the finished CSV datasets are tracked.
+# External data: redistribution has not been cleared. Keep local copies.
 /.nba_preprocessing_cache/
-
-# R session and editor files
+/data collection/datasets/
+/data collection/*.csv
+/data collection/*.json
+/nba_trade_recommender/preprocessing/sources/
+# Environments, caches and build artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+*.tmp
+*.temp
+*.bak
+*.log
 .Rhistory
 .RData
 .Ruserdata
 .Rproj.user/
 .vscode/
 .idea/
-
-# Local credentials and operating-system files
+# Credentials and local configuration
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Retained redundant aggregate plots are local; the README uses the consolidated table.
+/nba_trade_recommender/assets/figures/validation.png
+/nba_trade_recommender/assets/figures/composition_errors.png

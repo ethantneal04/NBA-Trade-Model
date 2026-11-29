@@ -1,36 +1,9 @@
-# NBA Trade Model
+# NBA trade recommendation project
 
-## Data
+Model 1 screens one-for-one player exchanges using prior-season BPM and team needs. Model 2 projects player minutes, calculates minutes-weighted BPM quality changes and ranks those candidates.
 
-NBA regular-season data for seasons ending in 2010 through 2026, collected from
-NBA and Basketball Reference sources using `hoopR`. The year refers to the end
-of the season: 2010 means 2009-10.
+See [the recommender README](nba_trade_recommender/README.md) for the team-input Quick Start, Model 1 and Model 2 methodologies, worked examples and validation results.
 
-| Dataset | Contents | Rows |
-| --- | --- | ---: |
-| Player games | Box scores, previous-40-appearance stats, bios and prior-season metrics | 429,172 |
-| Team games | Team box scores, estimated ratings and previous-40-game stats | 40,696 |
-| Player stints | Consecutive spells with a team and validated advanced statistics | 10,034 |
-| Player-team seasons | Combined team-season records, including repeated spells with the same team | 10,025 |
+The public candidate contains production source code, tests, final documentation and figures. External datasets and caches are intentionally excluded pending redistribution review. See [local data setup and publication blockers](nba_trade_recommender/README.md#publication-and-local-data) before attempting to run the examples or publish this repository. The historical snapshot ends April 12, 2026.
 
-### Get the data
-
-The finished CSVs are in [`data collection/datasets/`](data%20collection/datasets/).
-
-To generate the CSVs yourself, open R or RStudio with this project folder as your
-working directory:
-
-1. Install the required packages once:
-
-   ```r
-   install.packages(c("hoopR", "dplyr", "tibble"))
-   ```
-
-2. Run the preprocessing script:
-
-   ```r
-   source("data collection/load_base_data_final.R", encoding = "UTF-8")
-   ```
-
-The script saves all four CSVs in `data collection/datasets/`. The first
-run needs internet access; later runs reuse the downloaded source cache.
+The retained R collection/preprocessing script is `data collection/load_base_data_final.R`. Production is Python; see `requirements.txt`, or `requirements-research.txt` for optional figure/documentation dependencies. No software license has been selected.
