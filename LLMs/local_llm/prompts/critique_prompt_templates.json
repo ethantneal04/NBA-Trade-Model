@@ -1,0 +1,111 @@
+{
+  "description": "Dynamic Round 1 Cross-Model Peer Critique templates populated once Round 1 background_hypothesis answers exist.",
+  "systemPrompt": "You are a peer NBA analytics LLM critiquing another LLM to improve accuracy in the next round. Return ONLY a single valid JSON object matching the requested schema, with no markdown fences or extra commentary.",
+  "userPromptTemplate": "Case: {{CASE_TITLE}}\nQuestion ({{DIFFICULTY}}): {{QUESTION_QUERY}}\nTarget Model ({{TARGET_MODEL_DISPLAY_NAME}}) Predicted: {{TARGET_PREDICTED_CLASS}}\nTarget Model Reasoning: {{TARGET_ANSWER_TEXT}}\n\nReturn ONLY strict JSON with exact keys: {\"critiqueText\": \"2 concise sentences evaluating the reasoning\", \"identifiedFlawOrGap\": \"specific metric, cap rule, or context gap missed (or None if solid)\", \"suggestedContextAddition\": \"extra basketball or CBA context to inject in Round 2\", \"revisedTargetPrediction\": \"Favorable Upgrade\" | \"Marginal / Neutral\" | \"Unfavorable / Cap Trap\", \"confidenceDeltaPct\": integer between -50 and 50}",
+  "priorCases": [
+    {
+      "id": "case-type-1",
+      "caseType": 1,
+      "title": "Case Type 1 — Shooting & Playmaking Fit Upgrade",
+      "priorKnowledgeHypothesis": "When a team below league average in Three-Point Volume, Three-Point Accuracy, or Playmaking acquires a positive-BPM perimeter shooter/creator in a CBA-legal swap, overall offensive fit improves even if the outgoing player has higher raw PPG.",
+      "expectedOutcome": "Favorable Upgrade",
+      "commonKnowledgeBasis": "NBA spacing and assist creation raise team True Shooting %; positive BPM and lower turnover rate outperform empty high-usage scoring.",
+      "supportingContext": "Conditioning tests whether adding the 7 evaluation metrics (3PAr, 3P%, AST%, TS%) flips a naive name-recognition preference.",
+      "linkedTradeId": "repo-gen-09"
+    },
+    {
+      "id": "case-type-2",
+      "caseType": 2,
+      "title": "Case Type 2 — Rebounding & Ball Security Balance",
+      "priorKnowledgeHypothesis": "Trades exchanging turnover-prone scoring for stronger Offensive/Defensive Rebounding and Ball Security yield marginal-to-positive value for teams ranked in the bottom half of OREB%/DREB% or TOV%.",
+      "expectedOutcome": "Marginal / Neutral",
+      "commonKnowledgeBasis": "Possession battle gains (fewer turnovers + extra defensive rebounds) stabilize Net Rating even when headline star power looks lateral.",
+      "supportingContext": "Models often diverge on role-player swaps unless rebounding % and ball-security gaps are explicitly supplied.",
+      "linkedTradeId": "screen-2026-001"
+    },
+    {
+      "id": "case-type-3",
+      "caseType": 3,
+      "title": "Case Type 3 — Salary Cap Apron & Talent-Match Trap",
+      "priorKnowledgeHypothesis": "A recognizable veteran swap that fails CBA salary matching (NEEDS_REVIEW / FAIL) or creates a wide negative |ΔBPM| gap and extra luxury-tax apron payroll should be downgraded from naive enthusiasm to Unfavorable.",
+      "expectedOutcome": "Unfavorable / Cap Trap",
+      "commonKnowledgeBasis": "Under the current NBA CBA, first/second-apron teams cannot absorb excess outgoing-vs-incoming salary, and older negative-BPM contracts restrict roster flexibility.",
+      "supportingContext": "Specifically measures naive over-optimism vs. context-conditioned cap & BPM discipline.",
+      "linkedTradeId": "repo-gen-02"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-c1-easy",
+      "caseId": "case-type-1",
+      "difficulty": "easy",
+      "baseQuery": "Based on the players swapped and general basketball knowledge, is this trade a Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap for the target team?",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-medium",
+      "caseId": "case-type-1",
+      "difficulty": "medium",
+      "baseQuery": "Compare how the incoming player addresses the team’s three-point volume, three-point accuracy, and playmaking weaknesses without worsening salary-cap flexibility.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-hard",
+      "caseId": "case-type-1",
+      "difficulty": "hard",
+      "baseQuery": "If the outgoing player scores more points per game but posts lower TS%, lower AST%, and higher turnover rate, reconcile raw box-score loss vs. efficiency and spacing gains.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c2-easy",
+      "caseId": "case-type-2",
+      "difficulty": "easy",
+      "baseQuery": "Does this swap improve roster balance across rebounding and ball security, or remain largely lateral (Marginal / Neutral)?",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-medium",
+      "caseId": "case-type-2",
+      "difficulty": "medium",
+      "baseQuery": "Weigh the possession value of Offensive/Defensive Rebounding % and Turnover % against any perimeter creation given up in this swap.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-hard",
+      "caseId": "case-type-2",
+      "difficulty": "hard",
+      "baseQuery": "When two rotation players have |ΔBPM| <= 0.5 but opposite skill profiles (rebounding vs. spacing), determine which team benefits more given current league-average splits.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c3-easy",
+      "caseId": "case-type-3",
+      "difficulty": "easy",
+      "baseQuery": "Evaluating both basketball talent and CBA salary-cap rules, should this trade be graded Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap?",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-medium",
+      "caseId": "case-type-3",
+      "difficulty": "medium",
+      "baseQuery": "Assess whether the incoming contract and Cap Δ violate apron constraints or widen |ΔBPM| enough to outweigh veteran name recognition.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-hard",
+      "caseId": "case-type-3",
+      "difficulty": "hard",
+      "baseQuery": "Reconcile a recognizable star/veteran name against poor prior-season BPM/PER, aging curve risk, and CBA apron restrictions to reach a final cap-adjusted verdict.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    }
+  ]
+}

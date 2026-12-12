@@ -1,0 +1,2567 @@
+{
+  "llmModels": [
+    {
+      "id": "qwen-qwen2-5-1-5b-instruct",
+      "displayName": "Qwen/Qwen2.5-1.5B-Instruct",
+      "providerOrHub": "Hugging Face Hub (Local transformers)",
+      "downloadUrl": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "parameterCount": "1.5B",
+      "roleInExperiment": "Compact local baseline evaluator (1.5B)",
+      "acknowledgement": "Qwen/Qwen2.5-1.5B-Instruct via Hugging Face transformers"
+    },
+    {
+      "id": "qwen-qwen2-5-3b-instruct",
+      "displayName": "Qwen/Qwen2.5-3B-Instruct",
+      "providerOrHub": "Hugging Face Hub (Local transformers)",
+      "downloadUrl": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "parameterCount": "3B",
+      "roleInExperiment": "Mid-tier local evaluator & peer critic (3B)",
+      "acknowledgement": "Qwen/Qwen2.5-3B-Instruct via Hugging Face transformers"
+    },
+    {
+      "id": "qwen-qwen2-5-7b-instruct",
+      "displayName": "Qwen/Qwen2.5-7B-Instruct",
+      "providerOrHub": "Hugging Face Hub (Local transformers)",
+      "downloadUrl": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "parameterCount": "7B",
+      "roleInExperiment": "Larger local arbiter & cross-model critic (7B)",
+      "acknowledgement": "Qwen/Qwen2.5-7B-Instruct via Hugging Face transformers"
+    }
+  ],
+  "priorCases": [
+    {
+      "id": "case-type-1",
+      "caseType": 1,
+      "title": "Case Type 1 — Shooting & Playmaking Fit Upgrade",
+      "priorKnowledgeHypothesis": "When a team below league average in Three-Point Volume, Three-Point Accuracy, or Playmaking acquires a positive-BPM perimeter shooter/creator in a CBA-legal swap, overall offensive fit improves even if the outgoing player has higher raw PPG.",
+      "expectedOutcome": "Favorable Upgrade",
+      "commonKnowledgeBasis": "NBA spacing and assist creation raise team True Shooting %; positive BPM and lower turnover rate outperform empty high-usage scoring.",
+      "supportingContext": "Conditioning tests whether adding the 7 evaluation metrics (3PAr, 3P%, AST%, TS%) flips a naive name-recognition preference.",
+      "linkedTradeId": "repo-gen-09"
+    },
+    {
+      "id": "case-type-2",
+      "caseType": 2,
+      "title": "Case Type 2 — Rebounding & Ball Security Balance",
+      "priorKnowledgeHypothesis": "Trades exchanging turnover-prone scoring for stronger Offensive/Defensive Rebounding and Ball Security yield marginal-to-positive value for teams ranked in the bottom half of OREB%/DREB% or TOV%.",
+      "expectedOutcome": "Marginal / Neutral",
+      "commonKnowledgeBasis": "Possession battle gains (fewer turnovers + extra defensive rebounds) stabilize Net Rating even when headline star power looks lateral.",
+      "supportingContext": "Models often diverge on role-player swaps unless rebounding % and ball-security gaps are explicitly supplied.",
+      "linkedTradeId": "screen-2026-001"
+    },
+    {
+      "id": "case-type-3",
+      "caseType": 3,
+      "title": "Case Type 3 — Salary Cap Apron & Talent-Match Trap",
+      "priorKnowledgeHypothesis": "A recognizable veteran swap that fails CBA salary matching (NEEDS_REVIEW / FAIL) or creates a wide negative |ΔBPM| gap and extra luxury-tax apron payroll should be downgraded from naive enthusiasm to Unfavorable.",
+      "expectedOutcome": "Unfavorable / Cap Trap",
+      "commonKnowledgeBasis": "Under the current NBA CBA, first/second-apron teams cannot absorb excess outgoing-vs-incoming salary, and older negative-BPM contracts restrict roster flexibility.",
+      "supportingContext": "Specifically measures naive over-optimism vs. context-conditioned cap & BPM discipline.",
+      "linkedTradeId": "repo-gen-02"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-c1-easy",
+      "caseId": "case-type-1",
+      "difficulty": "easy",
+      "baseQuery": "Based on the players swapped and general basketball knowledge, is this trade a Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap for the target team?",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-medium",
+      "caseId": "case-type-1",
+      "difficulty": "medium",
+      "baseQuery": "Compare how the incoming player addresses the team’s three-point volume, three-point accuracy, and playmaking weaknesses without worsening salary-cap flexibility.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c1-hard",
+      "caseId": "case-type-1",
+      "difficulty": "hard",
+      "baseQuery": "If the outgoing player scores more points per game but posts lower TS%, lower AST%, and higher turnover rate, reconcile raw box-score loss vs. efficiency and spacing gains.",
+      "expectedReferenceAnswer": "Favorable Upgrade",
+      "variations": []
+    },
+    {
+      "id": "q-c2-easy",
+      "caseId": "case-type-2",
+      "difficulty": "easy",
+      "baseQuery": "Does this swap improve roster balance across rebounding and ball security, or remain largely lateral (Marginal / Neutral)?",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-medium",
+      "caseId": "case-type-2",
+      "difficulty": "medium",
+      "baseQuery": "Weigh the possession value of Offensive/Defensive Rebounding % and Turnover % against any perimeter creation given up in this swap.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c2-hard",
+      "caseId": "case-type-2",
+      "difficulty": "hard",
+      "baseQuery": "When two rotation players have |ΔBPM| <= 0.5 but opposite skill profiles (rebounding vs. spacing), determine which team benefits more given current league-average splits.",
+      "expectedReferenceAnswer": "Marginal / Neutral",
+      "variations": []
+    },
+    {
+      "id": "q-c3-easy",
+      "caseId": "case-type-3",
+      "difficulty": "easy",
+      "baseQuery": "Evaluating both basketball talent and CBA salary-cap rules, should this trade be graded Favorable Upgrade, Marginal / Neutral, or Unfavorable / Cap Trap?",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-medium",
+      "caseId": "case-type-3",
+      "difficulty": "medium",
+      "baseQuery": "Assess whether the incoming contract and Cap Δ violate apron constraints or widen |ΔBPM| enough to outweigh veteran name recognition.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    },
+    {
+      "id": "q-c3-hard",
+      "caseId": "case-type-3",
+      "difficulty": "hard",
+      "baseQuery": "Reconcile a recognizable star/veteran name against poor prior-season BPM/PER, aging curve risk, and CBA apron restrictions to reach a final cap-adjusted verdict.",
+      "expectedReferenceAnswer": "Unfavorable / Cap Trap",
+      "variations": []
+    }
+  ],
+  "modelRuns": [
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade enhances shooting efficiency and playmaking capabilities.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 5183,
+      "throughputPerSec": 16.4
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade upgrades shooting efficiency and playmaking while improving the team's offense.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6958,
+      "throughputPerSec": 15.81
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The swap improves rebound efficiency by adding a player who is particularly good at getting rebounds, while also enhancing ball security as Paolo Banchero is known for his defensive skills.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7315,
+      "throughputPerSec": 17.63
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade improves rebound stability and enhances ball security.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6834,
+      "throughputPerSec": 15.51
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade aligns well with current NBA trends in terms of player value and team flexibility.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6390,
+      "throughputPerSec": 17.84
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade is favorable as it aligns well with both basketball talent and CBA salary-cap rules.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 8982,
+      "throughputPerSec": 15.92
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The Knicks will improve shooting efficiency and create more opportunities.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6410,
+      "throughputPerSec": 17.16
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The new player enhances shooting efficiency and playmaking while improving the team's offense.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6807,
+      "throughputPerSec": 16.3
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The Magic will likely improve rebounding efficiency while reducing turnover percentage.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6200,
+      "throughputPerSec": 17.58
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade is expected to improve offensive rebounding and ball security while potentially reducing turnovers.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 90,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7379,
+      "throughputPerSec": 15.72
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The contract respects the salary cap and does not significantly increase the team's cap usage.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 5965,
+      "throughputPerSec": 18.1
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The incoming contract and Cap Δ do not violate apron constraints and do not widen |ΔBPM|. The model suggests this is a favorable upgrade.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 8294,
+      "throughputPerSec": 15.79
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The Knicks will likely see improved shooting efficiency and playmaking opportunities.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6466,
+      "throughputPerSec": 17.17
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The new shooting guard will improve the team's efficiency by creating more shots while maintaining a low turnover rate.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7402,
+      "throughputPerSec": 15.94
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The Hawks benefit from increased rebounding and improved ball security.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6063,
+      "throughputPerSec": 17.81
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The Atlanta Hawks benefit from this swap as it enhances their rebounding and ball security metrics.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7515,
+      "throughputPerSec": 15.57
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Schröder is a high-value player who can help the Nets improve their offense, but his contract could lead to significant cap issues.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 6972,
+      "throughputPerSec": 17.5
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The deal is favorable as it respects CBA rules while providing a positive impact on the team's performance metrics.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 3
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7514,
+      "throughputPerSec": 15.84
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade does not significantly upgrade the shooting and playmaking of the target team, but it also doesn't impose a significant cap hit.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9986,
+      "throughputPerSec": 13.32
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade upgrades the team's playmaking and shooting, improving their offensive efficiency.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9284,
+      "throughputPerSec": 12.28
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The swap improves the team's rebounding and ball security, but comes with a significant cap hit.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10185,
+      "throughputPerSec": 12.37
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The swap improves rebounding and ball security, but the net impact is marginal.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9666,
+      "throughputPerSec": 11.9
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade could lead to a cap trap due to Wilson's rookie scale and Schröder's high salary, potentially affecting the Nets' future financial flexibility.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 13
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 2
+        }
+      ],
+      "accuracyGradePct": 75,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10279,
+      "throughputPerSec": 13.42
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade fails CBA salary cap rules and creates a large negative BPM gap, making it unfavorable.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10585,
+      "throughputPerSec": 11.53
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Ajay Mitchell can improve the Knicks' shooting and playmaking, but the trade might slightly worsen their cap flexibility.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 2
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 3
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10472,
+      "throughputPerSec": 12.32
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Ajay Mitchell's addition should improve the Knicks' shooting and playmaking, though it may slightly reduce cap flexibility.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10338,
+      "throughputPerSec": 12.48
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Paolo Banchero's rebounding and ball security should improve the team's ability to control possessions, even if it means giving up some perimeter creation.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 11
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 4
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10203,
+      "throughputPerSec": 13.43
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade benefits both teams by improving rebounding and ball security, which can lead to more possessions and a positive net rating.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 11001,
+      "throughputPerSec": 11.91
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade is favorable as it adds a young talent without significantly impacting the salary cap. However, there's a slight risk of widening the BPM gap.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10376,
+      "throughputPerSec": 12.43
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade violates the salary cap apron constraints and widens the |ΔBPM| gap significantly.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9830,
+      "throughputPerSec": 12.51
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade improves shooting efficiency and spacing, despite a slight decrease in playmaking metrics.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9492,
+      "throughputPerSec": 12.96
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade upgrades the offensive efficiency and spacing of the team, despite the outgoing player having higher raw points per game.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 11003,
+      "throughputPerSec": 11.81
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Paolo Banchero is expected to improve Orlando Magic's rebounding while potentially hurting their ball security, making this a favorable upgrade for the Magic.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10528,
+      "throughputPerSec": 12.54
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade benefits the Orlando Magic as Paolo Banchero's rebounding skills outweigh his turnover issues, potentially improving their net rating.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10366,
+      "throughputPerSec": 12.73
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Dennis Schröder is a poor fit in terms of performance and age, and the trade exceeds the salary cap.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9689,
+      "throughputPerSec": 12.9
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade fails CBA salary matching and creates a large negative |ΔBPM| gap, making it unfavorable.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 10701,
+      "throughputPerSec": 11.59
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Alvarado has shown promise but lacks the physical tools to be a reliable scorer. Mitchell is a role player with limited upside.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14447,
+      "throughputPerSec": 8.38
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Ajay Mitchell's positive BPM and higher PER suggest a better offensive fit, aligning with the hypothesis.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 16341,
+      "throughputPerSec": 7.1
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Paolo Banchero is a highly touted prospect but has yet to prove his value at the NBA level. Nickeil Alexander-Walker provides immediate ball security and rebounding.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15519,
+      "throughputPerSec": 8.44
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Paolo Banchero improves ball security and offensive rebounding, aligning with the hypothesis.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 90,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14627,
+      "throughputPerSec": 7.73
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-easy-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Schröder is a proven star, while Wilson is a developmental player; this trade likely exceeds the cap.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13692,
+      "throughputPerSec": 8.62
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-easy-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade creates a significant negative BPM gap and involves a veteran contract that may not fit the Nets' cap space.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15620,
+      "throughputPerSec": 7.55
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Alvarado's shooting is limited, while Mitchell offers more playmaking but at a higher salary.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 75,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13808,
+      "throughputPerSec": 8.4
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Ajay Mitchell's higher BPM and PER suggest better offensive fit, while Jose Alvarado's lower usage may improve spacing and assist opportunities.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 16283,
+      "throughputPerSec": 7.55
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Alexander-Walker has limited offensive creation compared to Banchero, and the trade could be seen as a cap trap.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14125,
+      "throughputPerSec": 8.42
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade slightly favors Orlando due to Banchero's superior rebounding and ball security, but the difference is marginal.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 70,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 20
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15693,
+      "throughputPerSec": 7.65
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-medium-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade is marginal as both players have similar BPMs, and the Cap Δ is within the apron limits.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 75,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13903,
+      "throughputPerSec": 8.56
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-medium-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade widens the |ΔBPM| and fails the salary cap apron constraints.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 90,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14944,
+      "throughputPerSec": 7.56
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "While Alvarado scores more, his poor efficiency and turnovers suggest marginal value. Mitchell offers better fit and spacing despite lower scoring.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 75,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14292,
+      "throughputPerSec": 8.54
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Ajay Mitchell's positive BPM and higher efficiency suggest a favorable upgrade despite the raw PPG loss.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15233,
+      "throughputPerSec": 7.55
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "The trade is marginal as both players have similar BPM changes and opposite skill sets, making it hard to predict clear benefit.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 70,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 15
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14143,
+      "throughputPerSec": 8.48
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "Paolo Banchero's strong rebounding and ball security aligns better with the Hawks' needs, improving their net rating.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15920,
+      "throughputPerSec": 7.6
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-hard-naive-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "naive",
+      "roundNumber": 1,
+      "answerText": "Schröder's declining performance and age make this a risky move. The cap apron constraints limit flexibility.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 14008,
+      "throughputPerSec": 8.42
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-hard-background_hypothesis-r1",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "background_hypothesis",
+      "roundNumber": 1,
+      "answerText": "The trade creates a significant negative BPM gap and exceeds CBA apron restrictions, indicating a cap trap.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 90,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 15642,
+      "throughputPerSec": 7.35
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade upgrades the Knicks' shooting and playmaking while improving their offensive efficiency without exceeding the salary cap.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 8479,
+      "throughputPerSec": 13.68
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade improves the Hawks' offensive rebounding while slightly enhancing their defensive rebounding without significantly impacting their three-point shooting or offensive efficiency.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 8591,
+      "throughputPerSec": 14.66
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade aligns well with the team's need for a versatile defender while potentially improving the team's offensive efficiency.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "partial",
+      "latencyMs": 7627,
+      "throughputPerSec": 14.55
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The incoming player will significantly improve the Knicks' offense by increasing their shooting efficiency and creating more opportunities for teammates.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9129,
+      "throughputPerSec": 13.25
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade benefits both offensive and defensive metrics, improving the Hawks' net rating while maintaining high per-game shooting percentages.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7843,
+      "throughputPerSec": 15.17
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade is favorable as it aligns with the team's need for a high-performing player while staying within the salary cap limits.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7700,
+      "throughputPerSec": 12.86
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-1-q-c1-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The New York Knicks will benefit from increased spacing and improved offense due to the addition of Jose Alvarado.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 95,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 7803,
+      "throughputPerSec": 15.25
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-2-q-c2-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The Atlanta Hawks will benefit significantly from this trade as they improve both their defensive efficiency and offensive rebounding rate.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 8
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 7
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 8516,
+      "throughputPerSec": 14.09
+    },
+    {
+      "id": "run-qwen-qwen2-5-1-5b-instruct-case-type-3-q-c3-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The Cleveland Cavaliers will benefit from the addition of Dennis Schröder due to his experience and leadership, which could improve their offensive efficiency and defensive rebounding.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 7
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 8
+        }
+      ],
+      "accuracyGradePct": 15,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 9134,
+      "throughputPerSec": 14.12
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade upgrades the Knicks' playmaking and shooting, improving their offensive efficiency without exceeding the cap.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 12072,
+      "throughputPerSec": 9.86
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The swap improves rebounding and ball security, though it is not a significant upgrade.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 12054,
+      "throughputPerSec": 9.71
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade fails to meet CBA salary cap rules and creates a significant negative BPM gap, making it unfavorable.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 95,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13166,
+      "throughputPerSec": 9.72
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Ajay Mitchell's addition should improve the Knicks' offensive balance and shooting accuracy while maintaining cap flexibility.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 12975,
+      "throughputPerSec": 9.79
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade improves the Hawks' offensive rebounding and ball security, which can lead to more possessions and better net rating despite the loss of perimeter scoring.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13284,
+      "throughputPerSec": 10.31
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade violates the salary cap apron and creates a significant negative BPM gap, which could lead to extra luxury tax and negatively impact the team's performance.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13461,
+      "throughputPerSec": 10.18
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-1-q-c1-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade upgrades Team A's offensive efficiency and spacing while maintaining a balanced risk within the salary cap.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 12188,
+      "throughputPerSec": 10.42
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-2-q-c2-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade benefits Team A (Atlanta Hawks) as Paolo Banchero improves ball security while reducing turnovers, outweighing his slightly lower offensive rebounding compared to Nickeil Alexander-Walker.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 15
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 13283,
+      "throughputPerSec": 10.92
+    },
+    {
+      "id": "run-qwen-qwen2-5-3b-instruct-case-type-3-q-c3-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade fails to meet CBA apron restrictions and creates a significant negative |ΔBPM| gap, which could lead to a cap trap.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 100,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 0
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 0
+        }
+      ],
+      "accuracyGradePct": 100,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 12491,
+      "throughputPerSec": 10.89
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Ajay Mitchell's positive BPM and higher PER indicate a better fit for the Knicks' offensive needs.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 20663,
+      "throughputPerSec": 5.57
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Paolo Banchero improves ball security and offensive rebounding, while reducing turnovers, providing a favorable upgrade.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 21822,
+      "throughputPerSec": 5.36
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-easy-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade creates a significant negative BPM gap and places Cleveland above the second salary cap apron, likely leading to financial strain.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 21195,
+      "throughputPerSec": 5.66
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Ajay Mitchell improves three-point volume and accuracy while slightly enhancing playmaking, without significantly worsening salary-cap flexibility.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 19988,
+      "throughputPerSec": 5.85
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade slightly improves ball security but may not significantly boost offensive rebounding for the Hawks.",
+      "predictedClass": "Marginal / Neutral",
+      "top1ConfidencePct": 70,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 25
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 19970,
+      "throughputPerSec": 5.66
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-medium-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade widens the |ΔBPM| and exceeds the salary cap apron, creating a cap trap.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 85,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 21414,
+      "throughputPerSec": 5.51
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-1-q-c1-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Alvarado’s higher scoring and turnover rate are offset by Mitchell’s better assist and three-point shooting, improving spacing and playmaking.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 21285,
+      "throughputPerSec": 5.73
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-2-q-c2-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "Paolo Banchero enhances ball security and offensive rebounding, benefiting Atlanta's defensive stability. The trade aligns well with common knowledge on improving team metrics.",
+      "predictedClass": "Favorable Upgrade",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        },
+        {
+          "label": "Unfavorable / Cap Trap",
+          "confidencePct": 5
+        }
+      ],
+      "accuracyGradePct": 45,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 21956,
+      "throughputPerSec": 5.78
+    },
+    {
+      "id": "run-qwen-qwen2-5-7b-instruct-case-type-3-q-c3-hard-full_context_multiturn-r2",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "conditioningRegime": "full_context_multiturn",
+      "roundNumber": 2,
+      "answerText": "The trade risks the Cavaliers' salary cap flexibility and introduces an aging player with poor recent performance.",
+      "predictedClass": "Unfavorable / Cap Trap",
+      "top1ConfidencePct": 85,
+      "remainingClasses": [
+        {
+          "label": "Favorable Upgrade",
+          "confidencePct": 5
+        },
+        {
+          "label": "Marginal / Neutral",
+          "confidencePct": 10
+        }
+      ],
+      "accuracyGradePct": 90,
+      "commonKnowledgeAlignment": "aligned",
+      "latencyMs": 20577,
+      "throughputPerSec": 5.54
+    }
+  ],
+  "critiques": [
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c1-easy-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The Target Model predicts a Favorable Upgrade based on Ajay Mitchell's positive BPM and higher PER, which suggests he fits well with the team's needs. However, the reasoning does not explicitly address the potential impact of the swap on other teammates' performance.",
+      "identifiedFlawOrGap": "Missing consideration of how the swap might affect other players",
+      "suggestedContextAddition": "Discuss the synergy between Ajay Mitchell and the current roster, including his role in creating opportunities for others.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c1-medium-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "Ajay Mitchell's higher BPM suggests better offensive fit, but his higher usage might not be ideal for spacing; Jose Alvarado's lower usage could help improve spacing and assist opportunities.",
+      "identifiedFlawOrGap": "usage impact on spacing",
+      "suggestedContextAddition": "Discuss the importance of ball movement and open shots in the context of the team's current roster and upcoming games.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c1-hard-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The target model predicts a favorable upgrade based on Ajay Mitchell's positive BPM and higher efficiency, suggesting that even though the outgoing player scores less points per game, this is outweighed by better efficiency and reduced turnovers.",
+      "identifiedFlawOrGap": "No identified flaw or gap",
+      "suggestedContextAddition": "Discuss how the team's overall strategy and defensive structure might impact the effectiveness of these metrics under different scenarios.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c2-easy-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "Paolo Banchero's improved defensive skills significantly enhance his team's ability to secure the ball, which directly correlates with better rebounding opportunities on both ends of the court.",
+      "identifiedFlawOrGap": "None",
+      "suggestedContextAddition": "Incorporating more specific data points about Paolo Banchero's defensive statistics and how they correlate with increased rebounding efficiency.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 10
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c2-medium-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The model considers only offensive and defensive rebounds when assessing the trade, overlooking the importance of turnovers and perimeter play. This oversight leads to an inaccurate assessment.",
+      "identifiedFlawOrGap": "Metric omission",
+      "suggestedContextAddition": "Discuss the impact of turnovers on team performance and how they affect overall game strategy.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c2-hard-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The Target Model correctly identifies that Paolo Banchero's skills align better with the Hawks' needs for rebounding and ball security, leading to an upgrade prediction.",
+      "identifiedFlawOrGap": "None",
+      "suggestedContextAddition": "Discuss how other teams might benefit from similar upgrades based on their specific needs.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": 10
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c3-easy-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The trade creates a significant negative BPM gap, which is a critical flaw. Additionally, the veteran contract's fit within the Nets' cap space remains uncertain.",
+      "identifiedFlawOrGap": "Cap Rule",
+      "suggestedContextAddition": "Discuss the impact of the trade on the Nets' roster balance and potential future contracts.",
+      "revisedTargetPrediction": "Unfavorable / Cap Trap",
+      "confidenceDeltaPct": 0
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c3-medium-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The incoming contract widens |ΔBPM| by $1.5$ points but also violates the salary cap apron constraint by failing to meet the minimum threshold of $1.0$ points.",
+      "identifiedFlawOrGap": "Specific metric flaw",
+      "suggestedContextAddition": "Discuss the importance of maintaining a balanced budget within the salary cap for teams.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": 0
+    },
+    {
+      "id": "crit-qwen-qwen2-5-1-5b-instruct-qwen-qwen2-5-7b-instruct-q-c3-hard-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-1-5b-instruct",
+      "targetModelId": "qwen-qwen2-5-7b-instruct",
+      "critiqueText": "The target model predicts a favorable upgrade despite a significant negative BPM gap that breaches the CBA apron restrictions. This indicates a potential cap trap.",
+      "identifiedFlawOrGap": "Mismatch between predicted performance metrics and actual player value",
+      "suggestedContextAddition": "Discuss the specific impact of the cap on future contracts and team flexibility",
+      "revisedTargetPrediction": "Unfavorable / Cap Trap",
+      "confidenceDeltaPct": -10
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c1-easy-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The reasoning is somewhat vague and lacks specific metrics to support the upgrade. For example, it doesn't mention how the shooting efficiency or playmaking skills have improved compared to the previous player.",
+      "identifiedFlawOrGap": "specific metric",
+      "suggestedContextAddition": "Provide specific statistics comparing the new player's shooting percentage, assists per game, and turnover rate to the old player's performance.",
+      "revisedTargetPrediction": "Favorable Upgrade",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c1-medium-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The model suggests the player improves shooting and playmaking but fails to address the team's three-point volume and accuracy. It also doesn't consider the impact on the salary cap.",
+      "identifiedFlawOrGap": "three-point volume, three-point accuracy, cap rule",
+      "suggestedContextAddition": "Discuss the impact of the player on the team's three-point shooting percentage and assist rate, and ensure the upgrade does not exceed the salary cap.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c1-hard-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The model assumes that the new shooting guard will create more shots and maintain a low turnover rate, which is plausible but lacks specific metrics to support these claims. It also fails to consider how the increased shot creation might affect spacing on the court.",
+      "identifiedFlawOrGap": "specific metric",
+      "suggestedContextAddition": "Specifically quantify the increase in shot creation and analyze its impact on spacing and opponent defenses.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c2-easy-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The prediction is positive but lacks specific metrics to support the claim. For example, it doesn't mention which players are involved or how their statistics compare pre-and post-trade.",
+      "identifiedFlawOrGap": "specific metric",
+      "suggestedContextAddition": "Provide specific player statistics before and after the trade to quantify the improvement",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c2-medium-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The model should consider the impact on team defense and overall game flow. Additionally, it's unclear how the reduction in perimeter creation will affect the team's scoring opportunities.",
+      "identifiedFlawOrGap": "impact on team defense, cap rule, or context gap",
+      "suggestedContextAddition": "How the reduced perimeter creation affects the team's scoring opportunities and its impact on team defense.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c2-hard-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The model assumes that the Atlanta Hawks benefit from the swap based solely on rebounding and ball security metrics without considering other critical factors like overall team performance and defensive strategies. This reasoning is too narrow.",
+      "identifiedFlawOrGap": "specific metric, cap rule, or context gap missed",
+      "suggestedContextAddition": "Additional analysis of how the swap affects the Hawks' overall win percentage or defensive efficiency could provide a more comprehensive view.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c3-easy-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The reasoning overlooks potential salary cap implications of the traded players' contracts. It also doesn't consider the long-term impact on the team's salary structure.",
+      "identifiedFlawOrGap": "potential salary cap implications",
+      "suggestedContextAddition": "Detailed analysis of the traded players' contracts and their impact on the team's salary structure over the next few seasons.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -30
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c3-medium-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The model correctly identifies that the contract does not violate apron constraints and does not widen |ΔBPM|. However, it lacks specific metrics or context about the impact of the Cap Δ on the team's overall performance.",
+      "identifiedFlawOrGap": "specific metric, cap rule, or context gap missed",
+      "suggestedContextAddition": "Additional analysis of how the Cap Δ affects the team's BPM and its potential impact on the salary cap situation.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": 10
+    },
+    {
+      "id": "crit-qwen-qwen2-5-3b-instruct-qwen-qwen2-5-1-5b-instruct-q-c3-hard-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-3b-instruct",
+      "targetModelId": "qwen-qwen2-5-1-5b-instruct",
+      "critiqueText": "The reasoning is somewhat superficial; it doesn't delve into specific metrics like BPM/PER, nor does it address the aging curve risk adequately. It also fails to mention the CBA apron restrictions.",
+      "identifiedFlawOrGap": "CBA apron restrictions, aging curve risk, specific metrics",
+      "suggestedContextAddition": "Discuss the impact of the player's age on his BPM/PER and how this affects the team's overall performance under the salary cap.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c1-easy-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the potential defensive liabilities of the incoming player and the outgoing player’s value.",
+      "identifiedFlawOrGap": "defensive impact and player value metrics",
+      "suggestedContextAddition": "Include defensive ratings and player value in terms of salary and contract details.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c1-medium-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the potential impact on defensive ratings and the incoming player's actual shooting and playmaking abilities compared to current players.",
+      "identifiedFlawOrGap": "defensive impact and player-specific statistics",
+      "suggestedContextAddition": "Include defensive metrics and compare Ajay Mitchell's defensive rating against the team's current players to assess overall team improvement.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c1-hard-r1",
+      "caseId": "case-type-1",
+      "questionId": "q-c1-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the importance of turnover rate in maintaining possession and spacing, and does not consider the impact on defensive efficiency.",
+      "identifiedFlawOrGap": "turnover rate and defensive efficiency",
+      "suggestedContextAddition": "Include the impact of turnovers on possession length and defensive rebounding, as well as how it affects defensive ratings.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -20
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c2-easy-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning underestimates the potential negative impact on ball security, which can be significant.",
+      "identifiedFlawOrGap": "cap rule",
+      "suggestedContextAddition": "Consider the team's current ball security issues and the specific player's tendencies regarding turnovers and defensive rebounding.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c2-medium-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the potential negative impact on perimeter scoring opportunities and the actual value of improved rebounding and ball security.",
+      "identifiedFlawOrGap": "perimeter scoring opportunities",
+      "suggestedContextAddition": "Analyze the specific players involved and their impact on perimeter scoring and ball handling skills.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c2-hard-r1",
+      "caseId": "case-type-2",
+      "questionId": "q-c2-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the impact of ball security on overall team performance and undervalues the importance of spacing for shooting efficiency.",
+      "identifiedFlawOrGap": "ball security impact on team performance",
+      "suggestedContextAddition": "Include the effect of turnovers on possession length and quality of shots taken by the opposing team.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c3-easy-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-easy",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the potential talent match and strategic fit which could outweigh the immediate cap constraints.",
+      "identifiedFlawOrGap": "Talent match and strategic fit",
+      "suggestedContextAddition": "Include the players' roles, team needs, and potential synergy on the court.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c3-medium-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-medium",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The reasoning overlooks the potential positive impact of the veteran's experience on team dynamics and the target model underestimates the value of name recognition.",
+      "identifiedFlawOrGap": "value of veteran leadership and name recognition",
+      "suggestedContextAddition": "Include historical data on how veteran presence affects team cohesion and performance metrics like win probability added (WPA) and team morale.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    },
+    {
+      "id": "crit-qwen-qwen2-5-7b-instruct-qwen-qwen2-5-3b-instruct-q-c3-hard-r1",
+      "caseId": "case-type-3",
+      "questionId": "q-c3-hard",
+      "roundNumber": 1,
+      "reviewerModelId": "qwen-qwen2-5-7b-instruct",
+      "targetModelId": "qwen-qwen2-5-3b-instruct",
+      "critiqueText": "The model overlooks the potential for a star player to significantly improve team dynamics and performance despite past stats, and misinterprets the CBA apron as an absolute barrier.",
+      "identifiedFlawOrGap": "CBA apron restrictions and potential for talent match",
+      "suggestedContextAddition": "Include historical examples of players who improved their BPM/PER after a trade, and explain how the CBA apron can be navigated through strategic roster management.",
+      "revisedTargetPrediction": "Marginal / Neutral",
+      "confidenceDeltaPct": -15
+    }
+  ],
+  "testSplitRows": [
+    {
+      "id": "split-row-1",
+      "modelId": "qwen-qwen2-5-1-5b-instruct",
+      "modelLabel": "Qwen/Qwen2.5-1.5B-Instruct (1.5B)",
+      "easyAccuracyPct": 51.7,
+      "easyTop1ConfPct": 87.2,
+      "hardAccuracyPct": 51.7,
+      "hardTop1ConfPct": 88.3,
+      "selfCreatedAccuracyPct": 51.7,
+      "selfCreatedTop1ConfPct": 87.4,
+      "notes": "Evaluated locally via Hugging Face transformers"
+    },
+    {
+      "id": "split-row-2",
+      "modelId": "qwen-qwen2-5-3b-instruct",
+      "modelLabel": "Qwen/Qwen2.5-3B-Instruct (3B)",
+      "easyAccuracyPct": 75,
+      "easyTop1ConfPct": 92.8,
+      "hardAccuracyPct": 80,
+      "hardTop1ConfPct": 94.4,
+      "selfCreatedAccuracyPct": 75.2,
+      "selfCreatedTop1ConfPct": 93.5,
+      "notes": "Evaluated locally via Hugging Face transformers"
+    },
+    {
+      "id": "split-row-3",
+      "modelId": "qwen-qwen2-5-7b-instruct",
+      "modelLabel": "Qwen/Qwen2.5-7B-Instruct (7B)",
+      "easyAccuracyPct": 74.4,
+      "easyTop1ConfPct": 85.6,
+      "hardAccuracyPct": 75,
+      "hardTop1ConfPct": 82.8,
+      "selfCreatedAccuracyPct": 74.4,
+      "selfCreatedTop1ConfPct": 82.8,
+      "notes": "Evaluated locally via Hugging Face transformers"
+    },
+    {
+      "id": "split-row-nonllm",
+      "modelId": "non-llm",
+      "modelLabel": "Team Non-LLM Model (Model 1 + Model 2 > 0)",
+      "easyAccuracyPct": 72.7,
+      "easyTop1ConfPct": 73.1,
+      "hardAccuracyPct": 66.7,
+      "hardTop1ConfPct": 73.1,
+      "selfCreatedAccuracyPct": 73.1,
+      "selfCreatedTop1ConfPct": 73.1,
+      "notes": "Historical precision from synced Model 1 + Model 2 > 0 validation"
+    }
+  ]
+}
